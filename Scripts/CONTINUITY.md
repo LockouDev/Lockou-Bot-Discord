@@ -9,7 +9,7 @@
 
 ## Git e GitHub
 - Repositório: `LockouDev/Lockou-Bot-Discord` (público; antigo nome `Kroman`). Remote local já aponta para o nome novo
-- Últimos commits enviados: `0eff86f` (Authorizations fora do Utils + /devex bonito) e `195e68e` (32 idiomas + README). `master` local = `origin/master`
+- Últimos commits enviados: `0eff86f` (Authorizations fora do Utils + /devex bonito), `195e68e` (32 idiomas + README), `314392f` (CONTINUITY) e `9aece03` (imposto dos EUA + layout do /devex). `master` local = `origin/master`
 - **Nunca** colocar `Co-Authored-By: Claude` nos commits (dono pediu; está na memória do projeto). Os 2 commits que tinham a linha foram reescritos e enviados com force push
 - O Git deste Windows não tem nome/e-mail configurados: commitar com `git -c user.name="Lockou" -c user.email="<e-mail do último commit>"` (pegar com `git log -1 --format=%ae`)
 - Não commitar IP da VPS nem caminho de chave (repo é público). `.env`, `deploy.json`, `Utils/` e `Registro/` estão no `.gitignore`
@@ -22,6 +22,8 @@
 - No Windows as bandeiras emoji aparecem como letras (BR, US); é limitação do Windows, não do README
 
 ## Deploy
+- A VPS e o GitHub às vezes dão timeout (internet instável); repetir uma vez resolve
+- Agentes tradutores gravaram os JSON com json.dump: as linhas em branco entre grupos sumiram, conteúdo igual
 - `bun run deploy` envia só o que mudou (hash), apaga no servidor o que sumiu, checa sintaxe, roda `bun install` se package.json mudar e reinicia no pm2
 - Config em `deploy.json` (gitignored). Usa o ssh do Git (`C:\Program Files\Git\usr\bin\ssh.exe`) porque o ssh do Windows recusa a chave da VPS (permissões abertas; caminho em `deploy.json`)
 - `Registro/` nunca é enviado (autorizações reais ficam no servidor)
@@ -83,6 +85,6 @@
 - Textos novos (`devex.option.*`, `devex.taxChoice.*`, `devex.tax*`) nos 32 idiomas
 
 ## Pendências
-- Dono testar no Discord: `/gerarpix` (cobrança real), `/devex` (embed novo), `/banner`, `/converter`, `/roupa` e os comandos com o Discord em outro idioma
+- Dono testar no Discord: `/devex` no PC e no celular (layout novo e opções `imposto_eua` / `vendas_eua`), `/gerarpix` (cobrança real), `/banner`, `/converter`, `/roupa` e os comandos com o Discord em outro idioma
 - Confirmar se a taxa fixa de -5 USD e a FX Fee do `/devex` ainda valem
 - Contributors do GitHub: conferir se o cache limpou
