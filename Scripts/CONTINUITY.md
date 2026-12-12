@@ -57,8 +57,11 @@
 - Aviso quando o valor está abaixo do mínimo de 30.000 Robux Ganhos
 - Textos novos só em pt-BR e en-US; outros idiomas caem no en-US
 
+## Utils e /devex visual (2026-12-12)
+- `Utils/authorizations.ts` virou `Services/Authorizations.ts` (no git); autorizar, ia.disabled e pagar.disabled importam de lá. Nada ativo importa mais `Utils/` (o resto são scripts soltos, continuam fora do git)
+- /devex: embed novo com autor + ícone do Robux, valor da taxa padrão em destaque (`#` na descrição), 3 taxas lado a lado com o valor em dólar embaixo (`-#`), câmbio usado com bandeira, descontos aplicados, barra de progresso até 30.000 Robux, cor verde (atingiu o mínimo) ou laranja (abaixo), rodapé curto e horário
+
 ## Pendências
 - Dono testar no Discord: `/gerarpix` (cobrança real), `/devex`, `/banner`, `/converter`, `/roupa`
 - Confirmar se a taxa fixa de -5 USD e a FX Fee do `/devex` ainda valem
-- `Utils/` está no .gitignore mas é importado por `autorizar.ts` (um clone novo do GitHub não liga o bot)
 - Contributors do GitHub: conferir se o cache limpou

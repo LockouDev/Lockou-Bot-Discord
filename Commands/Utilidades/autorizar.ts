@@ -9,7 +9,7 @@ import {
     type Authorization,
     loadAuthorizations,
     saveAuthorizations,
-} from '../../Utils/authorizations'
+} from '../../Services/Authorizations'
 
 const AuthorizedCommands = [
     'ia',

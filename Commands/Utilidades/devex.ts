@@ -11,6 +11,12 @@ import {
 const ExchangeCache: Map<string, { rate: number, timestamp: number }> = new Map();
 const CACHE_DURATION = 1000 * 60 * 60 * 24; // 1 Dia
 
+const CurrencyFlags: Record<string, string> = {
+    brl: '🇧🇷', usd: '🇺🇸', eur: '🇪🇺', gbp: '🇬🇧', jpy: '🇯🇵', aud: '🇦🇺', cad: '🇨🇦', chf: '🇨🇭',
+    cny: '🇨🇳', sek: '🇸🇪', nzd: '🇳🇿', mxn: '🇲🇽', sgd: '🇸🇬', hkd: '🇭🇰', nok: '🇳🇴', krw: '🇰🇷',
+    try: '🇹🇷', inr: '🇮🇳', zar: '🇿🇦', pln: '🇵🇱', dkk: '🇩🇰', vnd: '🇻🇳', aed: '🇦🇪',
+};
+
 const Translations: Record<string, Record<string, string>> = {
     id: {
         exchangeSelected: 'Pertukaran yang Dipilih:',
@@ -76,7 +82,15 @@ const Translations: Record<string, Record<string, string>> = {
         legacyRate: 'Legacy balance, before Sep 5, 2025 (0.0035)',
         minimumNote: 'Minimum to cash out: 30,000 Earned Robux',
         belowMinimum: 'Below the 30,000 Earned Robux minimum to cash out',
-        us18Note: 'The US 18+ rate only applies to developer products, passes, subscriptions and private servers bought by age-verified US players in eligible experiences',
+        us18Note: 'US 18+: only purchases by age-verified US players in eligible experiences',
+        standardShort: 'Standard',
+        us18Short: 'US 18+',
+        legacyShort: 'Legacy',
+        earnedRobux: 'Earned Robux',
+        exchangeRateLabel: 'Exchange rate',
+        minimumReached: '30,000 Robux minimum reached, ready to cash out',
+        robuxMissing: 'left to cash out',
+        headlineNote: 'Value at the standard rate, which applies to most Earned Robux',
     },
     'es-ES': {
         exchangeSelected: 'Cambio Seleccionado:',
@@ -208,13 +222,21 @@ const Translations: Record<string, Record<string, string>> = {
         fxFee: 'FX Fee',
         tax: 'Taxa',
         enabled: 'Ativada',
-        devExCalculator: 'Calculadora DevEx Roblox',
+        devExCalculator: 'Calculadora DevEx do Roblox',
         standardRate: 'Taxa padrão (0,0038)',
         us18Rate: 'EUA 18+ verificados (0,0054)',
         legacyRate: 'Saldo antigo, antes de 05/09/2025 (0,0035)',
         minimumNote: 'Mínimo para sacar: 30.000 Robux Ganhos',
         belowMinimum: 'Abaixo do mínimo de 30.000 Robux Ganhos para sacar',
-        us18Note: 'A taxa EUA 18+ vale só para produtos, passes, assinaturas e servidores privados comprados por jogadores dos EUA com idade verificada, em jogos elegíveis',
+        us18Note: 'EUA 18+: só compras de jogadores dos EUA com idade verificada em jogos elegíveis',
+        standardShort: 'Padrão',
+        us18Short: 'EUA 18+',
+        legacyShort: 'Antiga',
+        earnedRobux: 'Robux Ganhos',
+        exchangeRateLabel: 'Câmbio usado',
+        minimumReached: 'Mínimo de 30.000 Robux atingido, já dá para sacar',
+        robuxMissing: 'faltando para sacar',
+        headlineNote: 'Valor na taxa padrão, a que vale para a maioria dos Robux Ganhos',
     },
     ro: {
         exchangeSelected: 'Schimb Valutar Selectat:',
@@ -785,77 +807,89 @@ const Command = {
                 return ConvertedValue * ExchangeRate;
             };
 
-            const Formatter = new Intl.NumberFormat(Interaction.locale || 'en-US', {
-
+            const Formatter = new Intl.NumberFormat(Locale, {
                 style: 'currency',
                 currency: Cambio.toUpperCase(),
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
-
             });
 
-            const Fields = [
+            const UsdFormatter = new Intl.NumberFormat(Locale, {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+            });
 
-                {
-                    name: GetTranslation(Locale, 'exchangeSelected'),
-                    value: Cambio.toUpperCase(),
-                    inline: true
+            const RobuxEmoji = '<:Robux:1311957287178469447>';
+            const RobuxIcon = 'https://cdn.discordapp.com/emojis/1311957287178469447.png';
+            const IsUsd = Cambio === 'usd';
+            const Flag = CurrencyFlags[Cambio] ?? '💱';
+            const RateFormatter = new Intl.NumberFormat(Locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 
-                },
+            const FormatResult = (Rate: number): string => {
+                const Local = Convert(Rate);
+                const Line = `**${Formatter.format(Local)}**`;
+                return IsUsd ? Line : `${Line}\n-# ${UsdFormatter.format(Local / ExchangeRate)}`;
+            };
 
-                {
+            const RateStyles: Record<string, { Icon: string; Short: string }> = {
+                standardRate: { Icon: '💵', Short: 'standardShort' },
+                us18Rate: { Icon: '🇺🇸', Short: 'us18Short' },
+                legacyRate: { Icon: '🕰️', Short: 'legacyShort' },
+            };
 
-                    name: GetTranslation(Locale, 'enteredValue'),
-                    value: `<:Robux:1311957287178469447> ${Valor.toLocaleString(Locale)}`,
-                    inline: true
+            const Fields = Rates.map((Rate) => ({
+                name: `${RateStyles[Rate.Key].Icon} ${GetTranslation(Locale, RateStyles[Rate.Key].Short)} · \`${Rate.Value.toLocaleString(Locale, { minimumFractionDigits: 4 })}\``,
+                value: FormatResult(Rate.Value),
+                inline: true,
+            }));
 
-                },
+            const Details: string[] = [];
 
-            ];
+            if (!IsUsd) {
+                Details.push(`💱 ${GetTranslation(Locale, 'exchangeRateLabel')}: \`1 USD = ${Flag} ${RateFormatter.format(ExchangeRate)} ${Cambio.toUpperCase()}\``);
+            }
 
             if (ApplyTaxa) {
-
-                Fields.push({
-
-                    name: GetTranslation(Locale, 'tax'),
-                    value: '-$5',
-                    inline: true
-
-                });
-
+                Details.push(`🧾 ${GetTranslation(Locale, 'tax')}: \`${UsdFormatter.format(-5)}\``);
             }
 
-            if (ApplyFxFee) {
-
-                Fields.push({
-
-                    name: GetTranslation(Locale, 'fxFee'),
-                    value: GetTranslation(Locale, 'enabled'),
-                    inline: true
-
-                });
-
+            if (ApplyFxFee && !IsUsd) {
+                Details.push(`🏦 ${GetTranslation(Locale, 'fxFee')}: \`2,5% / 1,9%\``);
             }
 
-            for (const Rate of Rates) {
-                Fields.push({
-                    name: GetTranslation(Locale, Rate.Key),
-                    value: `**${Formatter.format(Convert(Rate.Value))}**`,
-                    inline: false,
-                });
+            const MinimumRobux = 30000;
+            let MinimumLine: string;
+
+            if (Valor >= MinimumRobux) {
+                MinimumLine = `✅ ${GetTranslation(Locale, 'minimumReached')}`;
+            } else {
+                const Progress = Math.max(0, Math.min(1, Valor / MinimumRobux));
+                const Filled = Math.round(Progress * 10);
+                const Bar = '🟩'.repeat(Filled) + '⬛'.repeat(10 - Filled);
+                MinimumLine = `⚠️ ${GetTranslation(Locale, 'belowMinimum')}\n${Bar} **${Math.floor(Progress * 100)}%** · ${RobuxEmoji} ${(MinimumRobux - Valor).toLocaleString(Locale)} ${GetTranslation(Locale, 'robuxMissing')}`;
             }
 
-            const MinimumText = Valor < 30000
-                ? `⚠️ ${GetTranslation(Locale, 'belowMinimum')}`
-                : GetTranslation(Locale, 'minimumNote');
+            Details.push(MinimumLine);
+
+            const Description = [
+                `${RobuxEmoji} **${Valor.toLocaleString(Locale)}** ${GetTranslation(Locale, 'earnedRobux')}  ➜  ${Flag} **${Cambio.toUpperCase()}**`,
+                `# ${Formatter.format(Convert(0.0038))}`,
+                `-# ${GetTranslation(Locale, 'headlineNote')}`,
+            ].join('\n');
 
             const Embed = new EmbedBuilder()
-
-                .setColor('#98F768')
-                .setTitle('<:Robux:1311957287178469447> Roblox DevEx Calculator')
-                .addFields(Fields)
-                .setDescription(MinimumText)
-                .setFooter({ text: GetTranslation(Locale, 'us18Note') });
+                .setColor(Valor >= MinimumRobux ? 0x00B06F : 0xF5A623)
+                .setAuthor({ name: GetTranslation(Locale, 'devExCalculator'), iconURL: RobuxIcon })
+                .setThumbnail(RobuxIcon)
+                .setDescription(Description)
+                .addFields(
+                    ...Fields,
+                    { name: '​', value: Details.join('\n'), inline: false },
+                )
+                .setFooter({ text: `ℹ️ ${GetTranslation(Locale, 'us18Note')}` })
+                .setTimestamp();
 
             await Respond({ embeds: [Embed] });
 

@@ -5,7 +5,7 @@ import {
     MessageFlags,
     SlashCommandBuilder,
 } from 'discord.js'
-import { isUserAuthorized } from '../../Utils/authorizations'
+import { isUserAuthorized } from '../../Services/Authorizations'
 
 const OpenRouterEndpoint = 'https://openrouter.ai/api/v1/chat/completions'
 const Model = 'stealth/ox-alpha'

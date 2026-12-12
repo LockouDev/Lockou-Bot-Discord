@@ -8,7 +8,7 @@
 import { execFile } from 'node:child_process'
 import Path from 'node:path'
 import { promisify } from 'node:util'
-import { isUserAuthorized } from '../../Utils/authorizations'
+import { isUserAuthorized } from '../../Services/Authorizations'
 
 const ExecFileAsync = promisify(execFile)
 const ScriptPath = Path.join(process.cwd(), 'Utils', 'Pagamento.py')
