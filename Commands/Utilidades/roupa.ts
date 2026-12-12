@@ -35,7 +35,7 @@ function getAssetTypeLabel(assetTypeId: number): string {
 }
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
-    const response = await fetch(url, init);
+    const response = await fetch(url, { signal: AbortSignal.timeout(10_000), ...init });
 
     if (!response.ok) {
         throw new Error(`GET ${url} retornou ${response.status}`);
@@ -44,21 +44,32 @@ async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
     return (await response.json()) as T;
 }
 
-async function getText(url: string, init?: RequestInit): Promise<string> {
-    const response = await fetch(url, init);
+function fetchAsset(assetId: number): Promise<Response> {
+    return fetch(`https://assetdelivery.roblox.com/v1/asset/?id=${assetId}`, {
+        headers: {
+            Cookie: `.ROBLOSECURITY=${RobloxCookie}`,
+            Referer: 'https://www.roblox.com/',
+            'User-Agent': 'Mozilla/5.0',
+        },
+        signal: AbortSignal.timeout(10_000),
+    });
+}
+
+async function getAssetText(assetId: number): Promise<string> {
+    const response = await fetchAsset(assetId);
 
     if (!response.ok) {
-        throw new Error(`GET ${url} retornou ${response.status}`);
+        throw new Error(`O Roblox devolveu ${response.status} para o asset ${assetId}`);
     }
 
     return await response.text();
 }
 
-async function getBuffer(url: string, init?: RequestInit): Promise<Buffer> {
-    const response = await fetch(url, init);
+async function getAssetBuffer(assetId: number): Promise<Buffer> {
+    const response = await fetchAsset(assetId);
 
     if (!response.ok) {
-        throw new Error(`GET ${url} retornou ${response.status}`);
+        throw new Error(`O Roblox devolveu ${response.status} para o asset ${assetId}`);
     }
 
     return Buffer.from(await response.arrayBuffer());
@@ -100,23 +111,25 @@ async function resolveClothingImage(catalogId: number): Promise<{
     templateAssetId: number;
     templateBuffer: Buffer;
 }> {
-    const details = await getJson<CatalogDetails>(`https://economy.roblox.com/v2/assets/${catalogId}/details`);
+    if (!RobloxCookie) {
+        throw new Error('COOKIE nao configurado no ambiente');
+    }
+
+    const [details, assetBody] = await Promise.all([
+        getJson<CatalogDetails>(`https://economy.roblox.com/v2/assets/${catalogId}/details`),
+        getAssetText(catalogId).catch((error) => {
+            console.warn('[ROUPA] Falha ao baixar o XML da roupa:', error);
+            return null;
+        }),
+    ]);
 
     if (![11, 12].includes(details.AssetTypeId)) {
         throw new Error('Esse ID nao e de uma roupa classica (Shirt ou Pants)');
     }
 
-    if (!RobloxCookie) {
-        throw new Error('COOKIE nao configurado no ambiente');
+    if (!assetBody) {
+        throw new Error('Nao foi possivel baixar os dados da roupa');
     }
-
-    const assetBody = await getText(`https://assetdelivery.roblox.com/v1/asset/?id=${catalogId}`, {
-        headers: {
-            Cookie: `.ROBLOSECURITY=${RobloxCookie}`,
-            Referer: 'https://www.roblox.com/',
-            'User-Agent': 'Mozilla/5.0',
-        },
-    });
 
     const templateAssetId = extractTemplateAssetId(assetBody, details.AssetTypeId);
 
@@ -124,13 +137,7 @@ async function resolveClothingImage(catalogId: number): Promise<{
         throw new Error('Nao foi possivel localizar o template da roupa');
     }
 
-    const templateBuffer = await getBuffer(`https://assetdelivery.roblox.com/v1/asset/?id=${templateAssetId}`, {
-        headers: {
-            Cookie: `.ROBLOSECURITY=${RobloxCookie}`,
-            Referer: 'https://www.roblox.com/',
-            'User-Agent': 'Mozilla/5.0',
-        },
-    });
+    const templateBuffer = await getAssetBuffer(templateAssetId);
 
     return {
         details,

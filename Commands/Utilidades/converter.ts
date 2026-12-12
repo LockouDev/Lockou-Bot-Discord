@@ -186,7 +186,7 @@ const Command = {
             const TokenParam = Token ? `?token=${encodeURIComponent(Token)}` : '';
             const ApiUrl = `https://economia.awesomeapi.com.br/json/last/${SourceCode}-${LocalCode}${TokenParam}`;
 
-            const Response = await fetch(ApiUrl);
+            const Response = await fetch(ApiUrl, { signal: AbortSignal.timeout(8_000) });
             if (Response.status === 429) {
                 const Cached = GetCachedQuote(CacheKey);
                 if (Cached) {

@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { Client, IntentsBitField, MessageFlags, Options } from 'discord.js';
+import { Client, IntentsBitField, MessageFlags, Options, Partials } from 'discord.js';
 import CommandsHandler from './Handler/commands';
 import EventsHandler from './Handler/events';
 import { RunUtf8Guard } from './Handler/Utf8Guard';
@@ -56,45 +56,47 @@ function IsIgnorableInteractionError(Error: any): boolean {
 }
 
 const ClientInstance = new Client({
-    intents: [
-        IntentsBitField.Flags.DirectMessages,
-        IntentsBitField.Flags.Guilds,
-    ],
+    // Só comandos de barra: não precisa receber mensagens nem guardar membros, mensagens ou presenças
+    intents: [IntentsBitField.Flags.Guilds],
+    partials: [Partials.Channel],
     makeCache: Options.cacheWithLimits({
         ...Options.DefaultMakeCacheSettings,
         ApplicationCommandManager: 0,
         ApplicationEmojiManager: 0,
         AutoModerationRuleManager: 0,
         BaseGuildEmojiManager: 0,
-        DMMessageManager: 5,
+        DMMessageManager: 0,
         EntitlementManager: 0,
         GuildBanManager: 0,
         GuildEmojiManager: 0,
         GuildForumThreadManager: 0,
         GuildInviteManager: 0,
-        GuildMemberManager: 0,
-        GuildMessageManager: 10,
+        GuildMemberManager: {
+            maxSize: 0,
+            keepOverLimit: (Member) => Member.id === Member.client.user.id,
+        },
+        GuildMessageManager: 0,
         GuildScheduledEventManager: 0,
         GuildStickerManager: 0,
         GuildTextThreadManager: 0,
-        MessageManager: 20,
+        MessageManager: 0,
         PresenceManager: 0,
         ReactionManager: 0,
         ReactionUserManager: 0,
         StageInstanceManager: 0,
         ThreadManager: 0,
         ThreadMemberManager: 0,
-        UserManager: 100,
+        UserManager: {
+            maxSize: 0,
+            keepOverLimit: (User) => User.id === User.client.user.id,
+        },
         VoiceStateManager: 0,
     }),
     sweepers: {
-        messages: {
-            interval: 300,
-            lifetime: 600,
-        },
-        threads: {
+        ...Options.DefaultSweeperSettings,
+        users: {
             interval: 3600,
-            lifetime: 1800,
+            filter: () => (User) => User.id !== User.client.user?.id,
         },
     },
 }) as BotClient;

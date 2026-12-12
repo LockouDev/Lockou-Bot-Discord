@@ -84,7 +84,7 @@ const Command = {
 
             if (!User && Id) {
                 try {
-                    User = await Client.users.fetch(Id);
+                    User = await Client.users.fetch(Id, { force: true });
                 } catch {
                     await Respond({
                         content: 'Não encontrei nenhum usuário com esse ID',
@@ -97,7 +97,7 @@ const Command = {
                 User = Interaction.user;
             }
 
-            const FetchedUser = await Client.users.fetch(User.id, { force: true });
+            const FetchedUser = User.banner !== undefined ? User : await Client.users.fetch(User.id, { force: true });
             const IsAnimatedBanner = Boolean(FetchedUser.banner?.startsWith('a_'));
             let BannerUrl = FetchedUser.bannerURL({ size: 1024, extension: IsAnimatedBanner ? 'gif' : 'png' });
             if (!BannerUrl && IsAnimatedBanner) {

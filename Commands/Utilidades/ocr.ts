@@ -11,7 +11,13 @@ import {
 import Dotenv from 'dotenv';
 import Path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Sharp from 'sharp';
+import {
+    IMAGE_INPUT_OPTIONS,
+    MAX_IMAGE_BYTES,
+    loadSharp,
+    downloadImage,
+    tryAcquireImageJob,
+} from '../../Services/ImageProcessing';
 
 type OcrParsedResult = {
     ParsedText?: string | null;
@@ -87,13 +93,7 @@ async function prepareOcrFile(attachment: Attachment): Promise<{
     contentType: string;
     wasCompressed: boolean;
 }> {
-    const fileResponse = await fetch(attachment.url);
-
-    if (!fileResponse.ok) {
-        throw new Error('Não foi possível baixar a imagem enviada');
-    }
-
-    const originalBuffer = Buffer.from(await fileResponse.arrayBuffer());
+    const originalBuffer = await downloadImage(attachment.url);
 
     if (originalBuffer.byteLength <= MAX_FILE_SIZE_BYTES) {
         return {
@@ -108,41 +108,41 @@ async function prepareOcrFile(attachment: Attachment): Promise<{
         throw new Error('PDFs acima de 1 MB precisam ser reduzidos antes do envio');
     }
 
-    const compressionProfiles = [
-        { size: 2_400, quality: 90 },
-        { size: 2_000, quality: 85 },
-        { size: 1_600, quality: 80 },
-        { size: 1_200, quality: 75 },
-        { size: 1_000, quality: 70 },
-    ];
-
     try {
-        for (const profile of compressionProfiles) {
-            const compressedBuffer = await Sharp(originalBuffer, {
-                limitInputPixels: 40_000_000,
+        const Sharp = await loadSharp();
+        let compressedBuffer = await Sharp(originalBuffer, IMAGE_INPUT_OPTIONS)
+            .rotate()
+            .resize({
+                width: 2_000,
+                height: 2_000,
+                fit: 'inside',
+                withoutEnlargement: true,
             })
-                .rotate()
-                .resize({
-                    width: profile.size,
-                    height: profile.size,
-                    fit: 'inside',
-                    withoutEnlargement: true,
-                })
-                .flatten({ background: '#FFFFFF' })
-                .jpeg({ quality: profile.quality, mozjpeg: true })
-                .toBuffer();
+            .flatten({ background: '#FFFFFF' })
+            .jpeg({ quality: 85 })
+            .toBuffer();
 
-            if (compressedBuffer.byteLength <= MAX_FILE_SIZE_BYTES) {
-                return {
-                    buffer: compressedBuffer,
-                    filename: 'ocr-imagem.jpg',
-                    contentType: 'image/jpeg',
-                    wasCompressed: true,
-                };
-            }
+        if (compressedBuffer.byteLength > MAX_FILE_SIZE_BYTES) {
+            const smaller = await Sharp(compressedBuffer, IMAGE_INPUT_OPTIONS)
+                .resize({ width: 1_200, height: 1_200, fit: 'inside', withoutEnlargement: true })
+                .jpeg({ quality: 70 })
+                .toBuffer();
+            compressedBuffer.fill(0);
+            compressedBuffer = smaller;
+        }
+
+        if (compressedBuffer.byteLength <= MAX_FILE_SIZE_BYTES) {
+            return {
+                buffer: compressedBuffer,
+                filename: 'ocr-imagem.jpg',
+                contentType: 'image/jpeg',
+                wasCompressed: true,
+            };
         }
     } catch {
-        throw new Error('Não foi possível otimizar essa imagem para o OCR');
+        throw new Error('Não foi possível otimizar essa imagem, envie uma versão de até 12 megapixels');
+    } finally {
+        originalBuffer.fill(0);
     }
 
     throw new Error('A imagem continua maior que 1 MB mesmo após a otimização');
@@ -238,9 +238,23 @@ const Command = {
             return;
         }
 
-        await interaction.deferReply();
+        if (attachment.size > MAX_IMAGE_BYTES) {
+            await interaction.reply({ content: 'Envie um arquivo de até 10 MB', flags: MessageFlags.Ephemeral });
+            return;
+        }
+
+        const releaseImageJob = tryAcquireImageJob();
+
+        if (!releaseImageJob) {
+            await interaction.reply({
+                content: 'Já estou processando outra imagem, aguarde um momento e tente novamente',
+                flags: MessageFlags.Ephemeral,
+            });
+            return;
+        }
 
         try {
+            await interaction.deferReply();
             const result = await extractText(attachment, apiKey);
             const parsedText = result.text;
             const isLongText = parsedText.length > 3_700;
@@ -278,6 +292,8 @@ const Command = {
                         .setDescription(message),
                 ],
             });
+        } finally {
+            releaseImageJob();
         }
     },
 };

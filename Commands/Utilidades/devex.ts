@@ -71,6 +71,12 @@ const Translations: Record<string, Record<string, string>> = {
         tax: 'Tax',
         enabled: 'Enabled',
         devExCalculator: 'Roblox DevEx Calculator',
+        standardRate: 'Standard rate (0.0038)',
+        us18Rate: 'Verified US 18+ (0.0054)',
+        legacyRate: 'Legacy balance, before Sep 5, 2025 (0.0035)',
+        minimumNote: 'Minimum to cash out: 30,000 Earned Robux',
+        belowMinimum: 'Below the 30,000 Earned Robux minimum to cash out',
+        us18Note: 'The US 18+ rate only applies to developer products, passes, subscriptions and private servers bought by age-verified US players in eligible experiences',
     },
     'es-ES': {
         exchangeSelected: 'Cambio Seleccionado:',
@@ -203,6 +209,12 @@ const Translations: Record<string, Record<string, string>> = {
         tax: 'Taxa',
         enabled: 'Ativada',
         devExCalculator: 'Calculadora DevEx Roblox',
+        standardRate: 'Taxa padrão (0,0038)',
+        us18Rate: 'EUA 18+ verificados (0,0054)',
+        legacyRate: 'Saldo antigo, antes de 05/09/2025 (0,0035)',
+        minimumNote: 'Mínimo para sacar: 30.000 Robux Ganhos',
+        belowMinimum: 'Abaixo do mínimo de 30.000 Robux Ganhos para sacar',
+        us18Note: 'A taxa EUA 18+ vale só para produtos, passes, assinaturas e servidores privados comprados por jogadores dos EUA com idade verificada, em jogos elegíveis',
     },
     ro: {
         exchangeSelected: 'Schimb Valutar Selectat:',
@@ -533,53 +545,6 @@ const Command = {
         )
 
         .addBooleanOption(Option =>
-            Option.setName('old_conversion_rate')
-                .setNameLocalizations({
-                    id: 'conversao_antiga', da: 'gammel_kurs', de: 'alter_kurs', 'en-GB': 'old_conversion_rate', 'en-US': 'old_conversion_rate',
-                    'es-ES': 'conversion_antigua', 'es-419': 'conversion_antigua', fr: 'conversion_ancienne', hr: 'stara_stopa',
-                    it: 'conversione_vecchia', lt: 'senas_kursas', hu: 'régi_árfolyam', nl: 'oude_koers', no: 'gammel_kurs',
-                    pl: 'stara_konwersja', 'pt-BR': 'conversao_antiga', ro: 'rata_veche', fi: 'vanha_kurssi', 'sv-SE': 'gammal_kurs',
-                    vi: 'tygia_cu', tr: 'eski_kur', cs: 'stara_mira', el: 'παλιά_ισοτιμία', bg: 'стар_курс',
-                    ru: 'старый_курс', uk: 'старий_курс', hi: 'पुरानी_दर', th: 'อัตราเก่า', 'zh-CN': '旧汇率', ja: '旧為替レート', 'zh-TW': '舊匯率', ko: '이전_환율',
-                })
-                .setDescription('Usar conversão antiga (0.0035)')
-                .setDescriptionLocalizations({
-                    id: 'Gunakan konversi lama (0.0035)',
-                    da: 'Brug gammel konverteringsrate (0.0035)',
-                    de: 'Alte Konversionsrate verwenden (0.0035)',
-                    'en-GB': 'Use old conversion rate (0.0035)',
-                    'en-US': 'Use old conversion rate (0.0035)',
-                    'es-ES': 'Usar conversión antigua (0.0035)',
-                    'es-419': 'Usar conversión antigua (0.0035)',
-                    fr: 'Utiliser l’ancienne conversion (0.0035)',
-                    hr: 'Koristite staru konverziju (0.0035)',
-                    it: 'Usa la vecchia conversione (0.0035)',
-                    lt: 'Naudoti seną konversijos kursą (0.0035)',
-                    hu: 'Régi konverzió használata (0.0035)',
-                    nl: 'Oude conversieratio gebruiken (0.0035)',
-                    no: 'Bruk gammel konverteringsrate (0.0035)',
-                    pl: 'Użyj starej konwersji (0.0035)',
-                    'pt-BR': 'Usar conversão antiga (0.0035)',
-                    ro: 'Folosește conversia veche (0.0035)',
-                    fi: 'Käytä vanhaa muuntokurssia (0.0035)',
-                    'sv-SE': 'Använd gammal konverteringskurs (0.0035)',
-                    vi: 'Sử dụng tỷ lệ chuyển đổi cũ (0.0035)',
-                    tr: 'Eski dönüştürme oranını kullan (0.0035)',
-                    cs: 'Použít starou konverzi (0.0035)',
-                    el: 'Χρήση παλιάς μετατροπής (0.0035)',
-                    bg: 'Използвайте старата конверсия (0.0035)',
-                    ru: 'Использовать старую конверсию (0.0035)',
-                    uk: 'Використовувати стару конверсію (0.0035)',
-                    hi: 'पुराना रूपांतरण दर उपयोग करें (0.0035)',
-                    th: 'ใช้การแปลงเก่า (0.0035)',
-                    'zh-CN': '使用旧转换率 (0.0035)',
-                    ja: '古い換算率を使用 (0.0035)',
-                    'zh-TW': '使用舊轉換率 (0.0035)',
-                    ko: '이전 환율 사용 (0.0035)',
-                })
-        )
-
-        .addBooleanOption(Option =>
             Option.setName('taxa')
                 .setNameLocalizations({
                     id: 'biaya', da: 'afgift', de: 'gebühr', 'en-GB': 'tax', 'en-US': 'tax', 'es-ES': 'tarifa',
@@ -702,7 +667,6 @@ const Command = {
 
         const Cambio = Interaction.options.getString('cambio');
         const Valor = Interaction.options.getInteger('valor');
-        const OldRate = Interaction.options.getBoolean('old_conversion_rate') || false;
         const ApplyTaxa = Interaction.options.getBoolean('taxa') || false;
         const ApplyFxFee = Interaction.options.getBoolean('fx_fee') || false;
         const Locale = Interaction.locale || 'en-US';
@@ -750,7 +714,6 @@ const Command = {
                 return;
             }
 
-            const ConversionRate = OldRate ? 0.0035 : 0.0038;
             let ExchangeRate = 1;
 
             if (Cambio !== 'usd') {
@@ -776,7 +739,7 @@ const Command = {
 
                     const Url = `https://economia.awesomeapi.com.br/json/last/${CurrencyPair}${TokenParam}`;
 
-                    const Response = await fetch(Url);
+                    const Response = await fetch(Url, { signal: AbortSignal.timeout(8_000) });
 
                     if (!Response.ok) {
                         throw new Error(`Erro na API (${Response.status}): ${Response.statusText}`);
@@ -800,18 +763,27 @@ const Command = {
                 }
             }
 
-            let ConvertedValue = Valor * ConversionRate;
+            // Taxas oficiais do DevEx (create.roblox.com/docs/production/monetization/developer-exchange)
+            const Rates = [
+                { Key: 'standardRate', Value: 0.0038 },
+                { Key: 'us18Rate', Value: 0.0054 },
+                { Key: 'legacyRate', Value: 0.0035 },
+            ];
 
-            if (ApplyTaxa) ConvertedValue -= 5;
+            const Convert = (Rate: number): number => {
+                let ConvertedValue = Valor * Rate;
 
-            if (ApplyFxFee && Cambio !== 'usd') {
-                const FxFeeRate = ConvertedValue <= 4999.99 ? 0.025 : 0.019;
-                ConvertedValue -= ConvertedValue * FxFeeRate;
-            }
+                if (ApplyTaxa) ConvertedValue -= 5;
 
-            if (ConvertedValue < 0) ConvertedValue = 0;
+                if (ApplyFxFee && Cambio !== 'usd') {
+                    const FxFeeRate = ConvertedValue <= 4999.99 ? 0.025 : 0.019;
+                    ConvertedValue -= ConvertedValue * FxFeeRate;
+                }
 
-            ConvertedValue *= ExchangeRate;
+                if (ConvertedValue < 0) ConvertedValue = 0;
+
+                return ConvertedValue * ExchangeRate;
+            };
 
             const Formatter = new Intl.NumberFormat(Interaction.locale || 'en-US', {
 
@@ -834,24 +806,12 @@ const Command = {
                 {
 
                     name: GetTranslation(Locale, 'enteredValue'),
-                    value: `<:Robux:1311957287178469447> ${Valor.toLocaleString()}`,
+                    value: `<:Robux:1311957287178469447> ${Valor.toLocaleString(Locale)}`,
                     inline: true
 
                 },
 
             ];
-
-            if (OldRate) {
-
-                Fields.push({
-
-                    name: GetTranslation(Locale, 'oldConversion'),
-                    value: GetTranslation(Locale, 'enabled'),
-                    inline: true
-
-                });
-
-            }
 
             if (ApplyTaxa) {
 
@@ -877,19 +837,25 @@ const Command = {
 
             }
 
-            Fields.push({
+            for (const Rate of Rates) {
+                Fields.push({
+                    name: GetTranslation(Locale, Rate.Key),
+                    value: `**${Formatter.format(Convert(Rate.Value))}**`,
+                    inline: false,
+                });
+            }
 
-                name: GetTranslation(Locale, 'result'),
-                value: `${Formatter.format(ConvertedValue)}`,
-                inline: false,
-
-            });
+            const MinimumText = Valor < 30000
+                ? `⚠️ ${GetTranslation(Locale, 'belowMinimum')}`
+                : GetTranslation(Locale, 'minimumNote');
 
             const Embed = new EmbedBuilder()
 
                 .setColor('#98F768')
                 .setTitle('<:Robux:1311957287178469447> Roblox DevEx Calculator')
-                .addFields(Fields);
+                .addFields(Fields)
+                .setDescription(MinimumText)
+                .setFooter({ text: GetTranslation(Locale, 'us18Note') });
 
             await Respond({ embeds: [Embed] });
 

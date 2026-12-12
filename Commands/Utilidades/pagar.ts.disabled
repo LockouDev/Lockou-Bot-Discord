@@ -324,7 +324,7 @@ function extractEligibility(data: any, userId: number): PayoutEligibilityResult 
 }
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
-    const response = await fetch(url, init)
+    const response = await fetch(url, { signal: AbortSignal.timeout(10_000), ...init })
 
     if (!response.ok) {
         throw new Error(`GET ${url} retornou ${response.status}`)
@@ -383,8 +383,16 @@ async function getPayoutEligibility(userId: number): Promise<PayoutEligibilityRe
             headers: {
                 Cookie: `.ROBLOSECURITY=${Cookie}`,
             },
+            signal: AbortSignal.timeout(10_000),
         },
-    )
+    ).catch(() => null)
+
+    if (!response) {
+        return {
+            eligible: null,
+            raw: 'Elegibilidade não respondeu a tempo',
+        }
+    }
 
     if (!response.ok) {
         return {
@@ -503,15 +511,20 @@ const Command = {
             let robloxUser: RobloxUser | null = null
             let avatarUrl: string | null = null
 
+            let eligibility: PayoutEligibilityResult | null = null
+
             try {
                 robloxUser = await resolveRobloxUser(Player)
-                avatarUrl = await getRobloxAvatarHeadshot(robloxUser.id)
+                const userId = robloxUser.id;
+                [avatarUrl, eligibility] = await Promise.all([
+                    getRobloxAvatarHeadshot(userId).catch(() => null),
+                    getPayoutEligibility(userId),
+                ])
             } catch (profileError) {
                 console.warn('[PAGAR] Não foi possível carregar perfil Roblox do destinatário:', profileError)
             }
 
-            if (robloxUser) {
-                const eligibility = await getPayoutEligibility(robloxUser.id)
+            if (robloxUser && eligibility) {
 
                 if (eligibility.eligible === false) {
                     await Interaction.editReply({

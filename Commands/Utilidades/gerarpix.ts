@@ -111,25 +111,29 @@ const Command = {
         try {
             await Interaction.deferReply();
 
-            const { MercadoPagoConfig, Payment: MercadoPagoPayment } = await import('mercadopago');
-
-            const PaymentClient = new MercadoPagoConfig({
-                accessToken: AccessToken,
-                options: { timeout: 5000 },
-            });
-
-            const PaymentInstance = new MercadoPagoPayment(PaymentClient);
-
-            const Response = await PaymentInstance.create({
-                body: {
+            // Chamada direta à API do Mercado Pago, sem o SDK, para economizar memória
+            const ApiResponse = await fetch('https://api.mercadopago.com/v1/payments', {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${AccessToken}`,
+                    'Content-Type': 'application/json',
+                    'X-Idempotency-Key': Interaction.id,
+                },
+                body: JSON.stringify({
                     transaction_amount: Amount,
                     description: Description,
                     payment_method_id: 'pix',
                     payer: { email: PayerEmail },
-                },
+                }),
+                signal: AbortSignal.timeout(10_000),
             });
 
-            const TransactionData = (Response as any)?.point_of_interaction?.transaction_data;
+            const Response = (await ApiResponse.json().catch(() => null)) as any;
+            if (!ApiResponse.ok) {
+                throw new Error(`Mercado Pago retornou ${ApiResponse.status}: ${Response?.message ?? 'sem detalhes'}`);
+            }
+
+            const TransactionData = Response?.point_of_interaction?.transaction_data;
             const QrCodeBase64 = TransactionData?.qr_code_base64 as string | undefined;
             const CopyPasteCode = TransactionData?.qr_code as string | undefined;
 

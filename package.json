@@ -2,6 +2,10 @@
   "name": "lockou-bot",
   "module": "index.ts",
   "type": "module",
+  "scripts": {
+    "deploy": "bun Scripts/deploy.ts",
+    "deploy:watch": "bun Scripts/deploy.ts --watch"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
@@ -13,6 +17,7 @@
     "axios": "^1.15.0",
     "discord.js": "^14.26.3",
     "dotenv": "^17.4.2",
+    "exifr": "^7.1.3",
     "fs": "^0.0.1-security",
     "mime": "^4.1.0",
     "noblox.js": "^9.0.0",
