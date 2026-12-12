@@ -24,7 +24,7 @@ Perfis completos de jogadores, calculadora de DevEx com as taxas de 2026, roupas
 
 ## <img src="https://cdn.discordapp.com/emojis/1315623596730880001.png" width="24"> Por que ele é insano
 
-| | |
+| Recurso | Na prática |
 |---|---|
 | ⚡ **Rápido de verdade** | Perfil completo de um jogador do Roblox em ~0,3 s, com uma única chamada à API de perfil |
 | 🪶 **Leve** | Roda com ~85 MB de RAM: só os comandos de barra, sem cache inútil, bibliotecas pesadas carregadas só quando alguém usa |
@@ -126,14 +126,14 @@ Envie uma imagem ou PDF e o bot extrai todo o texto, imagens grandes são compri
 ## ⚙️ Por dentro
 
 ```mermaid
-flowchart LR
-    U[👤 Usuário digita /comando] --> D[Discord]
-    D --> B[⚡ Lockou-Bot<br>Bun + discord.js]
-    B --> R[🟥 APIs do Roblox]
-    B --> G[🧠 Gemini]
-    B --> C[💱 Cotações]
-    B --> O[📄 OCR]
-    R --> E[✨ Embed com a resposta]
+flowchart TD
+    U["👤 Usuário digita /comando"] --> D["💬 Discord"]
+    D --> B["⚡ Lockou-Bot · Bun + discord.js"]
+    B --> R["🟥 APIs do Roblox"]
+    B --> G["🧠 Gemini"]
+    B --> C["💱 Cotações"]
+    B --> O["📄 OCR"]
+    R --> E["✨ Embed com a resposta"]
     G --> E
     C --> E
     O --> E
