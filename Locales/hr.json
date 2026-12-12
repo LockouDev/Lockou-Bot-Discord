@@ -11,18 +11,15 @@
     "common.downloadFailed": "Nije moguće preuzeti poslanu sliku",
     "common.waitTitle": "Samo trenutak",
     "common.busyImage": "Već obrađujem drugu sliku, pričekaj malo i pokušaj ponovno",
-
     "ping.name": "ping",
     "ping.description": "Provjeri moj ping!",
     "ping.reply": "Bok **{user}**, moj ping je `{ping}ms`",
-
     "porcentagem.name": "postotak",
     "porcentagem.description": "Saznaj cijenu Roblox Gamepassa da nakon naknade od 30% dobiješ željeni iznos",
     "porcentagem.option.valor.name": "vrijednost",
     "porcentagem.option.valor.description": "Koliko Robuxa želiš dobiti",
     "porcentagem.invalid": "❌ Unesi brojčanu vrijednost",
     "porcentagem.title": "Cijena Gamepassa za primanje {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Pogledaj avatar korisnika",
     "avatar.option.usuario.name": "korisnik",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Nisam pronašao nijednog korisnika s tim ID-om",
     "avatar.title": "Avatar korisnika {user}",
     "avatar.error": "Pogreška pri prikazu avatara, pokušaj ponovno kasnije",
-
     "banner.name": "banner",
     "banner.description": "Pogledaj banner korisnika",
     "banner.option.usuario.name": "korisnik",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** nema banner",
     "banner.title": "Banner korisnika {user}",
     "banner.error": "Pogreška pri prikazu bannera, pokušaj ponovno kasnije",
-
     "converter.name": "pretvori",
     "converter.description": "Pretvori jednu valutu u drugu po trenutačnom tečaju",
     "converter.option.moeda_local.name": "u_valutu",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "API za tečaj je dosegao ograničenje, pokušaj ponovno za nekoliko sekundi",
     "converter.noQuote": "Nije moguće dohvatiti tečaj za ovu valutu",
     "converter.error": "Došlo je do pogreške pri dohvaćanju tečaja",
-
     "devex.standardRate": "Standardni tečaj (0,0038)",
     "devex.us18Rate": "Potvrđeni SAD 18+ (0,0054)",
     "devex.legacyRate": "Stari saldo, prije 5. rujna 2025. (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Dosegnut minimum od 30.000 Robuxa, spremno za isplatu",
     "devex.robuxMissing": "nedostaje do isplate",
     "devex.headlineNote": "Vrijednost po standardnom tečaju, koji vrijedi za većinu zarađenih Robuxa",
-
+    "devex.option.imposto.name": "porez_sad",
+    "devex.option.imposto.description": "Američki porez koji Roblox zadržava od DevEx-a (ovisi o tvojoj zemlji i poreznom obrascu)",
+    "devex.option.vendas.name": "prodaja_sad",
+    "devex.option.vendas.description": "Postotak tvojih Robuxa koji je došao od igrača iz SAD-a (zadano 100%)",
+    "devex.taxChoice.0": "0% · Kreator iz SAD-a s W-9 ili ugovorom od 0%",
+    "devex.taxChoice.10": "10% na prodaju u SAD-u · porezni ugovor",
+    "devex.taxChoice.15": "15% na prodaju u SAD-u · porezni ugovor",
+    "devex.taxChoice.30": "30% na prodaju u SAD-u · bez ugovora (npr. Brazil)",
+    "devex.taxChoice.backup24": "24% na sve · porezni podaci nedostaju ili nisu ispravni",
+    "devex.taxOnUsSales": "Zadržani američki porez: `{rate}` na `{share}` zarade (igrači iz SAD-a)",
+    "devex.taxOnTotal": "Zadržani američki porez: `{rate}` na cijelu isplatu (nedostaju porezni podaci)",
+    "devex.taxReminder": "Roblox sada zadržava od 0% do 30% američkog poreza na zaradu od igrača iz SAD-a (Brazil: 30%, bez ugovora), koristi `{option}` da ga uključiš",
     "procurar.name": "traži",
     "procurar.description": "Potraži igrača na Robloxu!",
     "procurar.option.player.name": "igrač",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Igra",
     "procurar.presence.studio": "U Studiju",
     "procurar.error": "Došlo je do pogreške pri dohvaćanju podataka, pokušaj ponovno kasnije",
-
     "roupa.name": "odjeća",
     "roupa.description": "Dohvati 2D sliku klasične Roblox odjeće",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE nije postavljen na poslužitelju",
     "roupa.failed": "Nije moguće dohvatiti ovu odjeću",
     "roupa.reason": "Razlog",
-
     "doar.name": "doniraj",
     "doar.description": "Načini doniranja Lockouu",
     "doar.title": "Donacije za Lockoua",
     "doar.subtitle": "Klikni gumbe ispod da kopiraš Pix ključeve",
-
     "ocr.name": "ocr",
     "ocr.description": "Pročitaj tekst sa slike ili iz PDF-a",
     "ocr.option.imagem.name": "slika",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Dosegnuto je ograničenje zahtjeva za OCR.space, pokušaj ponovno kasnije",
     "ocr.apiNoReason": "API nije naveo razlog",
     "ocr.apiHttp": "API je vratio HTTP {status}",
-
     "localizar.name": "lociraj",
     "localizar.description": "Pokušaj otkriti gdje je fotografija snimljena pomoću GPS-a ili AI-ja",
     "localizar.option.imagem.name": "slika",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini je vratio odgovor koji nije moguće pročitati",
     "localizar.error.incomplete": "Gemini je vratio nepotpune podatke o lokaciji",
     "localizar.error.noAnalysis": "Gemini nije vratio analizu za ovu sliku",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Generiraj Pix plaćanje",
     "gerarpix.option.valor.name": "iznos",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix kopiraj i zalijepi",
     "gerarpix.paymentDescription": "Opis plaćanja",
     "gerarpix.error": "Došlo je do pogreške pri generiranju Pix plaćanja, pokušaj ponovno kasnije",
-
     "autorizar.name": "ovlasti",
     "autorizar.description": "Upravljaj dopuštenjima za osjetljive naredbe",
     "autorizar.sub.adicionar.name": "dodaj",

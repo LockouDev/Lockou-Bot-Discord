@@ -11,18 +11,15 @@
     "common.downloadFailed": "Không thể tải ảnh đã gửi",
     "common.waitTitle": "Chờ một chút nhé",
     "common.busyImage": "Mình đang xử lý một ảnh khác, đợi một chút rồi thử lại nhé",
-
     "ping.name": "ping",
     "ping.description": "Xem ping của mình!",
     "ping.reply": "Chào **{user}**, ping của mình là `{ping}ms`",
-
     "porcentagem.name": "phần_trăm",
     "porcentagem.description": "Tìm giá Gamepass Roblox để nhận đủ một số tiền sau khi trừ phí 30%",
     "porcentagem.option.valor.name": "giá_trị",
     "porcentagem.option.valor.description": "Số Robux bạn muốn nhận",
     "porcentagem.invalid": "❌ Vui lòng nhập một giá trị số",
     "porcentagem.title": "Giá Gamepass để nhận {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Xem avatar của một người dùng",
     "avatar.option.usuario.name": "người_dùng",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Mình không tìm thấy người dùng nào có ID đó",
     "avatar.title": "Avatar của {user}",
     "avatar.error": "Lỗi khi hiển thị avatar, hãy thử lại sau",
-
     "banner.name": "banner",
     "banner.description": "Xem banner của một người dùng",
     "banner.option.usuario.name": "người_dùng",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** không có banner",
     "banner.title": "Banner của {user}",
     "banner.error": "Lỗi khi hiển thị banner, hãy thử lại sau",
-
     "converter.name": "quy_đổi",
     "converter.description": "Quy đổi từ tiền tệ này sang tiền tệ khác theo tỷ giá hiện tại",
     "converter.option.moeda_local.name": "tiền_đích",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "API tỷ giá đang bị giới hạn, hãy thử lại sau vài giây",
     "converter.noQuote": "Không lấy được tỷ giá cho loại tiền này",
     "converter.error": "Đã xảy ra lỗi khi lấy tỷ giá",
-
     "devex.standardRate": "Tỷ giá tiêu chuẩn (0,0038)",
     "devex.us18Rate": "Mỹ 18+ đã xác minh (0,0054)",
     "devex.legacyRate": "Số dư cũ, trước ngày 05/09/2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Đã đạt mức tối thiểu 30.000 Robux, có thể rút ngay",
     "devex.robuxMissing": "nữa là rút được",
     "devex.headlineNote": "Giá trị theo tỷ giá tiêu chuẩn, áp dụng cho phần lớn Earned Robux",
-
+    "devex.option.imposto.name": "thuế_mỹ",
+    "devex.option.imposto.description": "Thuế Hoa Kỳ mà Roblox khấu trừ từ DevEx (tùy quốc gia và biểu mẫu thuế của bạn)",
+    "devex.option.vendas.name": "doanh_thu_mỹ",
+    "devex.option.vendas.description": "Phần trăm Robux của bạn đến từ người chơi Hoa Kỳ (mặc định 100%)",
+    "devex.taxChoice.0": "0% · nhà sáng tạo Hoa Kỳ có W-9 hoặc hiệp định thuế 0%",
+    "devex.taxChoice.10": "10% trên doanh thu Hoa Kỳ · hiệp định thuế",
+    "devex.taxChoice.15": "15% trên doanh thu Hoa Kỳ · hiệp định thuế",
+    "devex.taxChoice.30": "30% trên doanh thu Hoa Kỳ · không có hiệp định (vd: Brazil)",
+    "devex.taxChoice.backup24": "24% trên toàn bộ · thiếu hoặc sai thông tin thuế",
+    "devex.taxOnUsSales": "Thuế Hoa Kỳ bị khấu trừ: `{rate}` trên `{share}` thu nhập (người chơi Hoa Kỳ)",
+    "devex.taxOnTotal": "Thuế Hoa Kỳ bị khấu trừ: `{rate}` trên toàn bộ khoản rút (thiếu thông tin thuế)",
+    "devex.taxReminder": "Roblox hiện khấu trừ 0% đến 30% thuế Hoa Kỳ trên thu nhập từ người chơi Hoa Kỳ (Brazil: 30%, không có hiệp định), dùng `{option}` để tính vào",
     "procurar.name": "tìm_kiếm",
     "procurar.description": "Tìm một người chơi trên Roblox!",
     "procurar.option.player.name": "người_chơi",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Đang chơi",
     "procurar.presence.studio": "Trong Studio",
     "procurar.error": "Đã xảy ra lỗi khi lấy thông tin, hãy thử lại sau",
-
     "roupa.name": "quần_áo",
     "roupa.description": "Lấy ảnh 2D của một món quần áo cổ điển trên Roblox",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE chưa được cấu hình trên máy chủ",
     "roupa.failed": "Không thể lấy món quần áo này",
     "roupa.reason": "Lý do",
-
     "doar.name": "ủng_hộ",
     "doar.description": "Các cách ủng hộ Lockou",
     "doar.title": "Ủng hộ Lockou",
     "doar.subtitle": "Bấm các nút bên dưới để sao chép khóa Pix",
-
     "ocr.name": "ocr",
     "ocr.description": "Đọc chữ từ ảnh hoặc PDF",
     "ocr.option.imagem.name": "hình_ảnh",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Đã đạt giới hạn yêu cầu của OCR.space, hãy thử lại sau",
     "ocr.apiNoReason": "API không cho biết lý do",
     "ocr.apiHttp": "API trả về HTTP {status}",
-
     "localizar.name": "định_vị",
     "localizar.description": "Thử tìm nơi chụp ảnh bằng GPS hoặc AI",
     "localizar.option.imagem.name": "hình_ảnh",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini trả về phản hồi không đọc được",
     "localizar.error.incomplete": "Gemini trả về dữ liệu vị trí không đầy đủ",
     "localizar.error.noAnalysis": "Gemini không trả về phân tích nào cho ảnh này",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Tạo thanh toán Pix",
     "gerarpix.option.valor.name": "số_tiền",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix sao chép và dán",
     "gerarpix.paymentDescription": "Mô tả thanh toán",
     "gerarpix.error": "Đã xảy ra lỗi khi tạo thanh toán Pix, hãy thử lại sau",
-
     "autorizar.name": "cấp_quyền",
     "autorizar.description": "Quản lý quyền dùng các lệnh nhạy cảm",
     "autorizar.sub.adicionar.name": "thêm",

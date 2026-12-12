@@ -11,18 +11,15 @@
     "common.downloadFailed": "アップロードされた画像をダウンロードできませんでした",
     "common.waitTitle": "少々お待ちください",
     "common.busyImage": "別の画像を処理中です、少し待ってからもう一度試してください",
-
     "ping.name": "ping",
     "ping.description": "Botのpingをチェック！",
     "ping.reply": "こんにちは **{user}** さん、私のpingは `{ping}ms` です",
-
     "porcentagem.name": "パーセント",
     "porcentagem.description": "30%の手数料を引いた後に希望額を受け取るためのRoblox Gamepassの価格を計算",
     "porcentagem.option.valor.name": "金額",
     "porcentagem.option.valor.description": "受け取りたいRobuxの数",
     "porcentagem.invalid": "❌ 数値を入力してください",
     "porcentagem.title": "{value} を受け取るためのGamepassの価格",
-
     "avatar.name": "アバター",
     "avatar.description": "ユーザーのアバターを見る",
     "avatar.option.usuario.name": "ユーザー",
@@ -32,7 +29,6 @@
     "avatar.notFound": "そのIDのユーザーが見つかりませんでした",
     "avatar.title": "{user} のアバター",
     "avatar.error": "アバターの表示中にエラーが発生しました、後でもう一度試してください",
-
     "banner.name": "バナー",
     "banner.description": "ユーザーのバナーを見る",
     "banner.option.usuario.name": "ユーザー",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** はバナーを設定していません",
     "banner.title": "{user} のバナー",
     "banner.error": "バナーの表示中にエラーが発生しました、後でもう一度試してください",
-
     "converter.name": "通貨換算",
     "converter.description": "現在の為替レートで通貨を換算",
     "converter.option.moeda_local.name": "換算先",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "為替APIが制限中です、数秒後にもう一度試してください",
     "converter.noQuote": "この通貨の為替レートを取得できませんでした",
     "converter.error": "為替レートの取得中にエラーが発生しました",
-
     "devex.standardRate": "標準レート（0.0038）",
     "devex.us18Rate": "認証済みの米国18歳以上（0.0054）",
     "devex.legacyRate": "旧残高、2025年9月5日より前（0.0035）",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "最低額の30,000 Robuxに到達、換金できます",
     "devex.robuxMissing": "換金まであと",
     "devex.headlineNote": "ほとんどの獲得Robuxに適用される標準レートでの金額",
-
+    "devex.option.imposto.name": "米国税",
+    "devex.option.imposto.description": "Roblox が DevEx から源泉徴収する米国税（国と税務フォームによって異なる）",
+    "devex.option.vendas.name": "米国売上",
+    "devex.option.vendas.description": "Robux のうち米国プレイヤーからの割合（デフォルト 100%）",
+    "devex.taxChoice.0": "0% · W-9 提出済みの米国クリエイターまたは 0% の租税条約",
+    "devex.taxChoice.10": "10% 米国売上分 · 租税条約",
+    "devex.taxChoice.15": "15% 米国売上分 · 租税条約",
+    "devex.taxChoice.30": "30% 米国売上分 · 租税条約なし（例：ブラジル）",
+    "devex.taxChoice.backup24": "24% 全額 · 税務情報が未提出または無効",
+    "devex.taxOnUsSales": "源泉徴収される米国税：収益の `{share}` に `{rate}`（米国プレイヤー）",
+    "devex.taxOnTotal": "源泉徴収される米国税：支払い全額に `{rate}`（税務情報なし）",
+    "devex.taxReminder": "Roblox は現在、米国プレイヤーからの収益に 0%〜30% の米国税を源泉徴収しています（ブラジル：30%、条約なし）。`{option}` で計算に含められます",
     "procurar.name": "検索",
     "procurar.description": "Robloxでプレイヤーを検索！",
     "procurar.option.player.name": "プレイヤー",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "プレイ中",
     "procurar.presence.studio": "Studioで作業中",
     "procurar.error": "情報の取得中にエラーが発生しました、後でもう一度試してください",
-
     "roupa.name": "服",
     "roupa.description": "Robloxのクラシック衣装の2D画像を取得",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "サーバーにCOOKIEが設定されていません",
     "roupa.failed": "この衣装を取得できませんでした",
     "roupa.reason": "理由",
-
     "doar.name": "寄付",
     "doar.description": "Lockouへの寄付方法",
     "doar.title": "Lockouへの寄付",
     "doar.subtitle": "下のボタンをクリックしてPixキーをコピー",
-
     "ocr.name": "ocr",
     "ocr.description": "画像やPDFから文字を読み取る",
     "ocr.option.imagem.name": "画像",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "OCR.spaceのリクエスト上限に達しました、後でもう一度試してください",
     "ocr.apiNoReason": "APIから理由が返されませんでした",
     "ocr.apiHttp": "APIがHTTP {status} を返しました",
-
     "localizar.name": "場所特定",
     "localizar.description": "GPSやAIで写真の撮影場所を特定してみる",
     "localizar.option.imagem.name": "画像",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Geminiから読み取れない応答が返されました",
     "localizar.error.incomplete": "Geminiから返された位置データが不完全です",
     "localizar.error.noAnalysis": "Geminiがこの画像の分析結果を返しませんでした",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Pixの支払いを作成",
     "gerarpix.option.valor.name": "金額",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pixコピー＆ペースト",
     "gerarpix.paymentDescription": "支払いの説明",
     "gerarpix.error": "Pixの支払い作成中にエラーが発生しました、後でもう一度試してください",
-
     "autorizar.name": "権限",
     "autorizar.description": "重要なコマンドの権限を管理",
     "autorizar.sub.adicionar.name": "追加",

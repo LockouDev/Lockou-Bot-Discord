@@ -11,18 +11,15 @@
     "common.downloadFailed": "Nem sikerült letölteni a feltöltött képet",
     "common.waitTitle": "Egy pillanat",
     "common.busyImage": "Már egy másik képet dolgozok fel, várj egy kicsit, és próbáld újra",
-
     "ping.name": "ping",
     "ping.description": "Nézd meg a pingemet!",
     "ping.reply": "Szia **{user}**, a pingem `{ping}ms`",
-
     "porcentagem.name": "százalék",
     "porcentagem.description": "Tudd meg, mennyi legyen a Roblox Gamepass ára, hogy a 30%-os díj után megkapd az összeget",
     "porcentagem.option.valor.name": "érték",
     "porcentagem.option.valor.description": "Hány Robuxot szeretnél kapni",
     "porcentagem.invalid": "❌ Adj meg egy számértéket",
     "porcentagem.title": "Gamepass ára, hogy megkapd: {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Egy felhasználó avatarjának megtekintése",
     "avatar.option.usuario.name": "felhasználó",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Nem találtam felhasználót ezzel az ID-val",
     "avatar.title": "{user} avatarja",
     "avatar.error": "Hiba az avatar megjelenítésekor, próbáld újra később",
-
     "banner.name": "banner",
     "banner.description": "Egy felhasználó bannerének megtekintése",
     "banner.option.usuario.name": "felhasználó",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** nem rendelkezik bannerrel",
     "banner.title": "{user} bannere",
     "banner.error": "Hiba a banner megjelenítésekor, próbáld újra később",
-
     "converter.name": "átváltás",
     "converter.description": "Válts át egy pénznemet egy másikra az aktuális árfolyamon",
     "converter.option.moeda_local.name": "cél_pénznem",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "Az árfolyam-API elérte a korlátot, próbáld újra pár másodperc múlva",
     "converter.noQuote": "Nem sikerült lekérni ennek a pénznemnek az árfolyamát",
     "converter.error": "Hiba történt az árfolyam lekérése közben",
-
     "devex.standardRate": "Normál árfolyam (0,0038)",
     "devex.us18Rate": "Ellenőrzött USA 18+ (0,0054)",
     "devex.legacyRate": "Régi egyenleg, 2025. szeptember 5. előtt (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "A 30 000 Robux minimum megvan, mehet a kifizetés",
     "devex.robuxMissing": "hiányzik a kifizetéshez",
     "devex.headlineNote": "Érték normál árfolyamon, ez vonatkozik a legtöbb megkeresett Robuxra",
-
+    "devex.option.imposto.name": "usa_ado",
+    "devex.option.imposto.description": "Amerikai adó, amit a Roblox levon a DevExből (az országodtól és az adóűrlaptól függ)",
+    "devex.option.vendas.name": "usa_eladasok",
+    "devex.option.vendas.description": "A Robuxaid hány százaléka jött amerikai játékosoktól (alapértelmezés: 100%)",
+    "devex.taxChoice.0": "0% · Amerikai alkotó W-9-cel vagy 0%-os egyezménnyel",
+    "devex.taxChoice.10": "10% az amerikai eladásokra · adóegyezmény",
+    "devex.taxChoice.15": "15% az amerikai eladásokra · adóegyezmény",
+    "devex.taxChoice.30": "30% az amerikai eladásokra · nincs egyezmény (pl. Brazília)",
+    "devex.taxChoice.backup24": "24% mindenre · hiányzó vagy érvénytelen adóadatok",
+    "devex.taxOnUsSales": "Levont amerikai adó: `{rate}` a bevétel `{share}` részére (amerikai játékosok)",
+    "devex.taxOnTotal": "Levont amerikai adó: `{rate}` a teljes kifizetésre (hiányzó adóadatok)",
+    "devex.taxReminder": "A Roblox mostantól 0% és 30% közötti amerikai adót von le az amerikai játékosoktól származó bevételből (Brazília: 30%, nincs egyezmény), használd a `{option}` opciót a beszámításhoz",
     "procurar.name": "keresés",
     "procurar.description": "Keress meg egy játékost a Robloxon!",
     "procurar.option.player.name": "játékos",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Játszik",
     "procurar.presence.studio": "Studióban",
     "procurar.error": "Hiba történt az adatok lekérése közben, próbáld újra később",
-
     "roupa.name": "ruha",
     "roupa.description": "Klasszikus Roblox ruha 2D képének lekérése",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "A COOKIE nincs beállítva a szerveren",
     "roupa.failed": "Nem sikerült lekérni ezt a ruhát",
     "roupa.reason": "Ok",
-
     "doar.name": "adományozás",
     "doar.description": "Így támogathatod Lockout adománnyal",
     "doar.title": "Adományok Lockounak",
     "doar.subtitle": "Kattints a lenti gombokra a Pix kulcsok másolásához",
-
     "ocr.name": "ocr",
     "ocr.description": "Szöveg kiolvasása képből vagy PDF-ből",
     "ocr.option.imagem.name": "kép",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Elérted az OCR.space kéréskorlátját, próbáld újra később",
     "ocr.apiNoReason": "Az API nem adta meg az okát",
     "ocr.apiHttp": "Az API HTTP {status} választ adott",
-
     "localizar.name": "helymeghatározás",
     "localizar.description": "Próbáld kideríteni GPS vagy AI segítségével, hol készült egy fotó",
     "localizar.option.imagem.name": "kép",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "A Gemini olyan választ adott, amit nem lehetett beolvasni",
     "localizar.error.incomplete": "A Gemini hiányos helyadatokat adott vissza",
     "localizar.error.noAnalysis": "A Gemini nem adott elemzést ehhez a képhez",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Pix fizetés létrehozása",
     "gerarpix.option.valor.name": "összeg",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix másolás és beillesztés",
     "gerarpix.paymentDescription": "Fizetés leírása",
     "gerarpix.error": "Hiba történt a Pix fizetés létrehozása közben, próbáld újra később",
-
     "autorizar.name": "engedélyezés",
     "autorizar.description": "Érzékeny parancsok jogosultságainak kezelése",
     "autorizar.sub.adicionar.name": "hozzáadás",

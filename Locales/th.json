@@ -11,18 +11,15 @@
     "common.downloadFailed": "ไม่สามารถดาวน์โหลดรูปที่ส่งมาได้",
     "common.waitTitle": "รอสักครู่นะ",
     "common.busyImage": "ตอนนี้กำลังประมวลผลรูปอื่นอยู่ รอสักครู่แล้วลองใหม่นะ",
-
     "ping.name": "ping",
     "ping.description": "เช็กปิงของฉัน!",
     "ping.reply": "สวัสดี **{user}** ปิงของฉันคือ `{ping}ms`",
-
     "porcentagem.name": "เปอร์เซ็นต์",
     "porcentagem.description": "หาราคา Gamepass ของ Roblox ที่ต้องตั้งเพื่อให้ได้รับตามจำนวนหลังหักค่าธรรมเนียม 30%",
     "porcentagem.option.valor.name": "จำนวน",
     "porcentagem.option.valor.description": "จำนวน Robux ที่คุณอยากได้รับ",
     "porcentagem.invalid": "❌ กรุณาใส่ค่าที่เป็นตัวเลข",
     "porcentagem.title": "ราคา Gamepass เพื่อให้ได้รับ {value}",
-
     "avatar.name": "อวตาร",
     "avatar.description": "ดูอวตารของผู้ใช้",
     "avatar.option.usuario.name": "ผู้ใช้",
@@ -32,7 +29,6 @@
     "avatar.notFound": "ไม่พบผู้ใช้ที่มี ID นี้",
     "avatar.title": "อวตารของ {user}",
     "avatar.error": "แสดงอวตารไม่สำเร็จ ลองใหม่ภายหลังนะ",
-
     "banner.name": "แบนเนอร์",
     "banner.description": "ดูแบนเนอร์ของผู้ใช้",
     "banner.option.usuario.name": "ผู้ใช้",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** ไม่มีแบนเนอร์",
     "banner.title": "แบนเนอร์ของ {user}",
     "banner.error": "แสดงแบนเนอร์ไม่สำเร็จ ลองใหม่ภายหลังนะ",
-
     "converter.name": "แปลงเงิน",
     "converter.description": "แปลงสกุลเงินหนึ่งเป็นอีกสกุลด้วยอัตราแลกเปลี่ยนปัจจุบัน",
     "converter.option.moeda_local.name": "สกุลเงินปลายทาง",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "API อัตราแลกเปลี่ยนถูกจำกัดการใช้งาน ลองใหม่ในอีกไม่กี่วินาที",
     "converter.noQuote": "ไม่สามารถดึงอัตราแลกเปลี่ยนของสกุลเงินนี้ได้",
     "converter.error": "เกิดข้อผิดพลาดขณะดึงอัตราแลกเปลี่ยน",
-
     "devex.standardRate": "อัตรามาตรฐาน (0.0038)",
     "devex.us18Rate": "สหรัฐฯ 18+ ที่ยืนยันแล้ว (0.0054)",
     "devex.legacyRate": "ยอดคงเหลือเดิม ก่อน 5 ก.ย. 2025 (0.0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "ถึงขั้นต่ำ 30,000 Robux แล้ว พร้อมถอนได้เลย",
     "devex.robuxMissing": "ที่ยังขาดสำหรับการถอน",
     "devex.headlineNote": "มูลค่าตามอัตรามาตรฐาน ซึ่งใช้กับ Earned Robux ส่วนใหญ่",
-
+    "devex.option.imposto.name": "ภาษีสหรัฐ",
+    "devex.option.imposto.description": "ภาษีสหรัฐที่ Roblox หักจาก DevEx (ขึ้นอยู่กับประเทศและแบบฟอร์มภาษีของคุณ)",
+    "devex.option.vendas.name": "ยอดขายสหรัฐ",
+    "devex.option.vendas.description": "เปอร์เซ็นต์ของ Robux ที่มาจากผู้เล่นในสหรัฐ (ค่าเริ่มต้น 100%)",
+    "devex.taxChoice.0": "0% · ครีเอเตอร์ในสหรัฐที่มี W-9 หรือสนธิสัญญา 0%",
+    "devex.taxChoice.10": "10% จากยอดขายสหรัฐ · สนธิสัญญาภาษี",
+    "devex.taxChoice.15": "15% จากยอดขายสหรัฐ · สนธิสัญญาภาษี",
+    "devex.taxChoice.30": "30% จากยอดขายสหรัฐ · ไม่มีสนธิสัญญา (เช่น บราซิล)",
+    "devex.taxChoice.backup24": "24% จากทั้งหมด · ข้อมูลภาษีขาดหายหรือไม่ถูกต้อง",
+    "devex.taxOnUsSales": "ภาษีสหรัฐที่ถูกหัก: `{rate}` จาก `{share}` ของรายได้ (ผู้เล่นสหรัฐ)",
+    "devex.taxOnTotal": "ภาษีสหรัฐที่ถูกหัก: `{rate}` จากยอดถอนทั้งหมด (ไม่มีข้อมูลภาษี)",
+    "devex.taxReminder": "ตอนนี้ Roblox หักภาษีสหรัฐ 0% ถึง 30% จากรายได้ของผู้เล่นในสหรัฐ (บราซิล: 30%, ไม่มีสนธิสัญญา) ใช้ `{option}` เพื่อรวมไว้ในการคำนวณ",
     "procurar.name": "ค้นหา",
     "procurar.description": "ค้นหาผู้เล่นใน Roblox!",
     "procurar.option.player.name": "ผู้เล่น",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "กำลังเล่น",
     "procurar.presence.studio": "อยู่ใน Studio",
     "procurar.error": "เกิดข้อผิดพลาดขณะดึงข้อมูล ลองใหม่ภายหลังนะ",
-
     "roupa.name": "เสื้อผ้า",
     "roupa.description": "ดึงรูป 2D ของเสื้อผ้าแบบคลาสสิกใน Roblox",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "ยังไม่ได้ตั้งค่า COOKIE บนเซิร์ฟเวอร์",
     "roupa.failed": "ดึงเสื้อผ้าชิ้นนี้ไม่สำเร็จ",
     "roupa.reason": "สาเหตุ",
-
     "doar.name": "บริจาค",
     "doar.description": "ช่องทางบริจาคให้ Lockou",
     "doar.title": "บริจาคให้ Lockou",
     "doar.subtitle": "กดปุ่มด้านล่างเพื่อคัดลอกคีย์ Pix",
-
     "ocr.name": "ocr",
     "ocr.description": "อ่านข้อความจากรูปภาพหรือ PDF",
     "ocr.option.imagem.name": "รูปภาพ",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "ถึงขีดจำกัดคำขอของ OCR.space แล้ว ลองใหม่ภายหลังนะ",
     "ocr.apiNoReason": "API ไม่ได้บอกสาเหตุ",
     "ocr.apiHttp": "API ตอบกลับ HTTP {status}",
-
     "localizar.name": "หาสถานที่",
     "localizar.description": "ลองหาว่ารูปถ่ายที่ไหนด้วย GPS หรือ AI",
     "localizar.option.imagem.name": "รูปภาพ",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini ตอบกลับมาในรูปแบบที่อ่านไม่ได้",
     "localizar.error.incomplete": "Gemini ส่งข้อมูลตำแหน่งกลับมาไม่ครบ",
     "localizar.error.noAnalysis": "Gemini ไม่ได้ส่งผลวิเคราะห์ของรูปนี้กลับมา",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "สร้างการชำระเงิน Pix",
     "gerarpix.option.valor.name": "ยอดเงิน",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix คัดลอกและวาง",
     "gerarpix.paymentDescription": "รายละเอียดการชำระเงิน",
     "gerarpix.error": "เกิดข้อผิดพลาดขณะสร้างการชำระเงิน Pix ลองใหม่ภายหลังนะ",
-
     "autorizar.name": "สิทธิ์",
     "autorizar.description": "จัดการสิทธิ์ของคำสั่งที่สำคัญ",
     "autorizar.sub.adicionar.name": "เพิ่ม",

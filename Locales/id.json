@@ -11,18 +11,15 @@
     "common.downloadFailed": "Gambar yang dikirim tidak bisa diunduh",
     "common.waitTitle": "Tunggu sebentar",
     "common.busyImage": "Aku sedang memproses gambar lain, tunggu sebentar lalu coba lagi",
-
     "ping.name": "ping",
     "ping.description": "Cek ping-ku!",
     "ping.reply": "Halo **{user}**, ping-ku `{ping}ms`",
-
     "porcentagem.name": "persentase",
     "porcentagem.description": "Cari harga Gamepass Roblox agar menerima jumlah tertentu setelah potongan 30%",
     "porcentagem.option.valor.name": "nilai",
     "porcentagem.option.valor.description": "Berapa Robux yang ingin kamu terima",
     "porcentagem.invalid": "❌ Masukkan nilai berupa angka",
     "porcentagem.title": "Harga Gamepass untuk menerima {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Lihat avatar seorang pengguna",
     "avatar.option.usuario.name": "pengguna",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Aku tidak menemukan pengguna dengan ID itu",
     "avatar.title": "Avatar {user}",
     "avatar.error": "Gagal menampilkan avatar, coba lagi nanti",
-
     "banner.name": "banner",
     "banner.description": "Lihat banner seorang pengguna",
     "banner.option.usuario.name": "pengguna",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** tidak punya banner",
     "banner.title": "Banner {user}",
     "banner.error": "Gagal menampilkan banner, coba lagi nanti",
-
     "converter.name": "konversi",
     "converter.description": "Konversi satu mata uang ke mata uang lain dengan kurs terkini",
     "converter.option.moeda_local.name": "mata_uang_tujuan",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "API kurs sedang dibatasi, coba lagi dalam beberapa detik",
     "converter.noQuote": "Tidak bisa mendapatkan kurs untuk mata uang ini",
     "converter.error": "Terjadi kesalahan saat mengambil kurs",
-
     "devex.standardRate": "Kurs standar (0,0038)",
     "devex.us18Rate": "AS 18+ terverifikasi (0,0054)",
     "devex.legacyRate": "Saldo lama, sebelum 5 Sep 2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Minimum 30.000 Robux tercapai, siap dicairkan",
     "devex.robuxMissing": "lagi untuk dicairkan",
     "devex.headlineNote": "Nilai dengan kurs standar, yang berlaku untuk sebagian besar Earned Robux",
-
+    "devex.option.imposto.name": "pajak_as",
+    "devex.option.imposto.description": "Pajak AS yang dipotong Roblox dari DevEx (tergantung negara dan formulir pajakmu)",
+    "devex.option.vendas.name": "penjualan_as",
+    "devex.option.vendas.description": "Persentase Robux-mu yang berasal dari pemain AS (bawaan 100%)",
+    "devex.taxChoice.0": "0% · Kreator AS dengan W-9 atau perjanjian 0%",
+    "devex.taxChoice.10": "10% atas penjualan AS · perjanjian pajak",
+    "devex.taxChoice.15": "15% atas penjualan AS · perjanjian pajak",
+    "devex.taxChoice.30": "30% atas penjualan AS · tanpa perjanjian (mis. Brasil)",
+    "devex.taxChoice.backup24": "24% atas semuanya · info pajak tidak ada atau tidak valid",
+    "devex.taxOnUsSales": "Pajak AS yang dipotong: `{rate}` atas `{share}` pendapatan (pemain AS)",
+    "devex.taxOnTotal": "Pajak AS yang dipotong: `{rate}` atas seluruh pencairan (info pajak tidak ada)",
+    "devex.taxReminder": "Roblox kini memotong pajak AS 0% hingga 30% atas pendapatan dari pemain AS (Brasil: 30%, tanpa perjanjian), gunakan `{option}` untuk menyertakannya",
     "procurar.name": "cari",
     "procurar.description": "Cari pemain di Roblox!",
     "procurar.option.player.name": "pemain",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Sedang bermain",
     "procurar.presence.studio": "Di Studio",
     "procurar.error": "Terjadi kesalahan saat mengambil informasi, coba lagi nanti",
-
     "roupa.name": "pakaian",
     "roupa.description": "Ambil gambar 2D dari pakaian klasik Roblox",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE belum diatur di server",
     "roupa.failed": "Tidak bisa mengambil pakaian ini",
     "roupa.reason": "Alasan",
-
     "doar.name": "donasi",
     "doar.description": "Cara berdonasi untuk Lockou",
     "doar.title": "Donasi untuk Lockou",
     "doar.subtitle": "Klik tombol di bawah untuk menyalin kunci Pix",
-
     "ocr.name": "ocr",
     "ocr.description": "Baca teks dari gambar atau PDF",
     "ocr.option.imagem.name": "gambar",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Batas permintaan OCR.space tercapai, coba lagi nanti",
     "ocr.apiNoReason": "API tidak memberi tahu alasannya",
     "ocr.apiHttp": "API mengembalikan HTTP {status}",
-
     "localizar.name": "lokasi",
     "localizar.description": "Coba temukan lokasi pengambilan foto lewat GPS atau AI",
     "localizar.option.imagem.name": "gambar",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini mengembalikan respons yang tidak bisa dibaca",
     "localizar.error.incomplete": "Gemini mengembalikan data lokasi yang tidak lengkap",
     "localizar.error.noAnalysis": "Gemini tidak mengembalikan analisis untuk gambar ini",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Buat pembayaran Pix",
     "gerarpix.option.valor.name": "jumlah",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix salin tempel",
     "gerarpix.paymentDescription": "Deskripsi pembayaran",
     "gerarpix.error": "Terjadi kesalahan saat membuat pembayaran Pix, coba lagi nanti",
-
     "autorizar.name": "izin",
     "autorizar.description": "Kelola izin untuk perintah sensitif",
     "autorizar.sub.adicionar.name": "tambah",

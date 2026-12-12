@@ -11,18 +11,15 @@
     "common.downloadFailed": "Gönderilen görsel indirilemedi",
     "common.waitTitle": "Bir saniye bekle",
     "common.busyImage": "Şu anda başka bir görseli işliyorum, biraz bekleyip tekrar dene",
-
     "ping.name": "ping",
     "ping.description": "Pingimi gör!",
     "ping.reply": "Selam **{user}**, pingim `{ping}ms`",
-
     "porcentagem.name": "yüzde",
     "porcentagem.description": "%30 kesintiden sonra istediğin tutarı almak için Roblox Gamepass fiyatını bul",
     "porcentagem.option.valor.name": "değer",
     "porcentagem.option.valor.description": "Kaç Robux almak istiyorsun",
     "porcentagem.invalid": "❌ Lütfen sayısal bir değer gir",
     "porcentagem.title": "{value} almak için Gamepass fiyatı",
-
     "avatar.name": "avatar",
     "avatar.description": "Bir kullanıcının avatarını gör",
     "avatar.option.usuario.name": "kullanıcı",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Bu ID'ye sahip bir kullanıcı bulamadım",
     "avatar.title": "{user} adlı kullanıcının avatarı",
     "avatar.error": "Avatar gösterilirken hata oluştu, daha sonra tekrar dene",
-
     "banner.name": "banner",
     "banner.description": "Bir kullanıcının bannerını gör",
     "banner.option.usuario.name": "kullanıcı",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** adlı kullanıcının bannerı yok",
     "banner.title": "{user} adlı kullanıcının bannerı",
     "banner.error": "Banner gösterilirken hata oluştu, daha sonra tekrar dene",
-
     "converter.name": "çevir",
     "converter.description": "Güncel kurla bir para birimini diğerine çevir",
     "converter.option.moeda_local.name": "hedef_para_birimi",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "Kur API'si istek sınırına ulaştı, birkaç saniye sonra tekrar dene",
     "converter.noQuote": "Bu para biriminin kuru alınamadı",
     "converter.error": "Kur alınırken bir hata oluştu",
-
     "devex.standardRate": "Standart oran (0,0038)",
     "devex.us18Rate": "Doğrulanmış ABD 18+ (0,0054)",
     "devex.legacyRate": "Eski bakiye, 5 Eylül 2025 öncesi (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "30.000 Robux minimumuna ulaşıldı, nakde çevirmeye hazır",
     "devex.robuxMissing": "nakde çevirmek için kaldı",
     "devex.headlineNote": "Kazanılan Robux'un çoğu için geçerli olan standart orandaki değer",
-
+    "devex.option.imposto.name": "abd_vergisi",
+    "devex.option.imposto.description": "Roblox'un DevEx'ten kestiği ABD vergisi (ülkene ve vergi formuna bağlı)",
+    "devex.option.vendas.name": "abd_satışları",
+    "devex.option.vendas.description": "Robux'larının ABD'li oyunculardan gelen yüzdesi (varsayılan 100%)",
+    "devex.taxChoice.0": "0% · W-9'lu ABD'li geliştirici veya 0% vergi anlaşması",
+    "devex.taxChoice.10": "10% ABD satışlarından · vergi anlaşması",
+    "devex.taxChoice.15": "15% ABD satışlarından · vergi anlaşması",
+    "devex.taxChoice.30": "30% ABD satışlarından · anlaşma yok (ör. Brezilya)",
+    "devex.taxChoice.backup24": "24% tümünden · vergi bilgisi eksik veya geçersiz",
+    "devex.taxOnUsSales": "Kesilen ABD vergisi: kazancın `{share}` kadarına `{rate}` (ABD'li oyuncular)",
+    "devex.taxOnTotal": "Kesilen ABD vergisi: ödemenin tamamına `{rate}` (vergi bilgisi eksik)",
+    "devex.taxReminder": "Roblox artık ABD'li oyunculardan gelen kazançlardan 0% ile 30% arası ABD vergisi kesiyor (Brezilya: 30%, anlaşma yok), dahil etmek için `{option}` kullan",
     "procurar.name": "ara",
     "procurar.description": "Roblox'ta bir oyuncu ara!",
     "procurar.option.player.name": "oyuncu",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Oyunda",
     "procurar.presence.studio": "Studio'da",
     "procurar.error": "Bilgiler alınırken bir hata oluştu, daha sonra tekrar dene",
-
     "roupa.name": "kıyafet",
     "roupa.description": "Klasik bir Roblox kıyafetinin 2D görselini al",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE sunucuda ayarlanmamış",
     "roupa.failed": "Bu kıyafet alınamadı",
     "roupa.reason": "Sebep",
-
     "doar.name": "bağış",
     "doar.description": "Lockou'ya bağış yapmanın yolları",
     "doar.title": "Lockou'ya bağışlar",
     "doar.subtitle": "Pix anahtarlarını kopyalamak için aşağıdaki butonlara tıkla",
-
     "ocr.name": "ocr",
     "ocr.description": "Bir görseldeki veya PDF'teki metni oku",
     "ocr.option.imagem.name": "görsel",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "OCR.space istek sınırına ulaşıldı, daha sonra tekrar dene",
     "ocr.apiNoReason": "API bir sebep belirtmedi",
     "ocr.apiHttp": "API, HTTP {status} döndürdü",
-
     "localizar.name": "konum_bul",
     "localizar.description": "Bir fotoğrafın nerede çekildiğini GPS veya yapay zekâ ile bulmaya çalış",
     "localizar.option.imagem.name": "görsel",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini okunamayan bir yanıt döndürdü",
     "localizar.error.incomplete": "Gemini eksik konum verisi döndürdü",
     "localizar.error.noAnalysis": "Gemini bu görsel için bir analiz döndürmedi",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Pix ödemesi oluştur",
     "gerarpix.option.valor.name": "tutar",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix kopyala yapıştır",
     "gerarpix.paymentDescription": "Ödeme açıklaması",
     "gerarpix.error": "Pix ödemesi oluşturulurken bir hata oluştu, daha sonra tekrar dene",
-
     "autorizar.name": "yetkilendir",
     "autorizar.description": "Hassas komutların izinlerini yönet",
     "autorizar.sub.adicionar.name": "ekle",

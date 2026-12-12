@@ -11,18 +11,15 @@
     "common.downloadFailed": "Lähetettyä kuvaa ei voitu ladata",
     "common.waitTitle": "Hetkinen",
     "common.busyImage": "Käsittelen jo toista kuvaa, odota hetki ja yritä uudelleen",
-
     "ping.name": "ping",
     "ping.description": "Tarkista pingini!",
     "ping.reply": "Moi **{user}**, pingini on `{ping}ms`",
-
     "porcentagem.name": "prosentti",
     "porcentagem.description": "Selvitä Roblox-Gamepassin hinta, jolla saat haluamasi summan 30 %:n maksun jälkeen",
     "porcentagem.option.valor.name": "arvo",
     "porcentagem.option.valor.description": "Kuinka monta Robuxia haluat saada",
     "porcentagem.invalid": "❌ Anna numeerinen arvo",
     "porcentagem.title": "Gamepassin hinta, jotta saat {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Näytä käyttäjän avatar",
     "avatar.option.usuario.name": "käyttäjä",
@@ -32,7 +29,6 @@
     "avatar.notFound": "En löytänyt käyttäjää tällä ID:llä",
     "avatar.title": "Käyttäjän {user} avatar",
     "avatar.error": "Avatarin näyttäminen epäonnistui, yritä myöhemmin uudelleen",
-
     "banner.name": "banneri",
     "banner.description": "Näytä käyttäjän banneri",
     "banner.option.usuario.name": "käyttäjä",
@@ -43,7 +39,6 @@
     "banner.none": "Käyttäjällä **{user}** ei ole banneria",
     "banner.title": "Käyttäjän {user} banneri",
     "banner.error": "Bannerin näyttäminen epäonnistui, yritä myöhemmin uudelleen",
-
     "converter.name": "muunna",
     "converter.description": "Muunna valuutta toiseksi nykyisellä vaihtokurssilla",
     "converter.option.moeda_local.name": "kohdevaluutta",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "Valuuttakurssi-API:n pyyntöraja täyttyi, yritä uudelleen muutaman sekunnin kuluttua",
     "converter.noQuote": "Tämän valuutan vaihtokurssia ei saatu haettua",
     "converter.error": "Vaihtokurssin haussa tapahtui virhe",
-
     "devex.standardRate": "Vakiokurssi (0,0038)",
     "devex.us18Rate": "Vahvistettu USA 18+ (0,0054)",
     "devex.legacyRate": "Vanha saldo, ennen 5.9.2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "30 000 Robuxin minimi saavutettu, nostovalmis",
     "devex.robuxMissing": "puuttuu nostoon",
     "devex.headlineNote": "Arvo vakiokurssilla, joka koskee useimpia ansaittuja Robuxeja",
-
+    "devex.option.imposto.name": "usa_vero",
+    "devex.option.imposto.description": "Yhdysvaltain vero, jonka Roblox pidättää DevEx-maksusta (riippuu maastasi ja verolomakkeesta)",
+    "devex.option.vendas.name": "usa_myynti",
+    "devex.option.vendas.description": "Kuinka suuri osa Robuxeistasi tuli yhdysvaltalaisilta pelaajilta (oletus 100%)",
+    "devex.taxChoice.0": "0% · yhdysvaltalainen tekijä W-9:llä tai 0% verosopimus",
+    "devex.taxChoice.10": "10% USA:n myynnistä · verosopimus",
+    "devex.taxChoice.15": "15% USA:n myynnistä · verosopimus",
+    "devex.taxChoice.30": "30% USA:n myynnistä · ei verosopimusta (esim. Brasilia)",
+    "devex.taxChoice.backup24": "24% kaikesta · verotiedot puuttuvat tai ovat virheelliset",
+    "devex.taxOnUsSales": "Pidätetty USA:n vero: `{rate}` ansioiden osuudesta `{share}` (yhdysvaltalaiset pelaajat)",
+    "devex.taxOnTotal": "Pidätetty USA:n vero: `{rate}` koko maksusta (verotiedot puuttuvat)",
+    "devex.taxReminder": "Roblox pidättää nyt 0%–30% USA:n veroa yhdysvaltalaisten pelaajien tuomista ansioista (Brasilia: 30%, ei verosopimusta), lisää se valinnalla `{option}`",
     "procurar.name": "etsi",
     "procurar.description": "Etsi pelaajaa Robloxista!",
     "procurar.option.player.name": "pelaaja",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Pelaa",
     "procurar.presence.studio": "Studiossa",
     "procurar.error": "Tietojen haussa tapahtui virhe, yritä myöhemmin uudelleen",
-
     "roupa.name": "vaate",
     "roupa.description": "Hae klassisen Roblox-vaatteen 2D-kuva",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE ei ole määritetty palvelimella",
     "roupa.failed": "Tätä vaatetta ei saatu haettua",
     "roupa.reason": "Syy",
-
     "doar.name": "lahjoita",
     "doar.description": "Tapoja lahjoittaa Lockoulle",
     "doar.title": "Lahjoitukset Lockoulle",
     "doar.subtitle": "Kopioi Pix-avaimet alla olevista painikkeista",
-
     "ocr.name": "ocr",
     "ocr.description": "Lue teksti kuvasta tai PDF:stä",
     "ocr.option.imagem.name": "kuva",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "OCR.spacen pyyntöraja täyttyi, yritä myöhemmin uudelleen",
     "ocr.apiNoReason": "API ei kertonut syytä",
     "ocr.apiHttp": "API palautti HTTP {status}",
-
     "localizar.name": "paikanna",
     "localizar.description": "Yritä selvittää GPS:n tai tekoälyn avulla, missä kuva on otettu",
     "localizar.option.imagem.name": "kuva",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini palautti vastauksen, jota ei voitu lukea",
     "localizar.error.incomplete": "Gemini palautti puutteelliset sijaintitiedot",
     "localizar.error.noAnalysis": "Gemini ei palauttanut analyysia tästä kuvasta",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Luo Pix-maksu",
     "gerarpix.option.valor.name": "summa",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix kopioi ja liitä",
     "gerarpix.paymentDescription": "Maksun kuvaus",
     "gerarpix.error": "Pix-maksun luomisessa tapahtui virhe, yritä myöhemmin uudelleen",
-
     "autorizar.name": "valtuuta",
     "autorizar.description": "Hallitse arkaluontoisten komentojen käyttöoikeuksia",
     "autorizar.sub.adicionar.name": "lisää",

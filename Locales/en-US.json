@@ -11,18 +11,15 @@
     "common.downloadFailed": "Could not download the uploaded image",
     "common.waitTitle": "Hold on a moment",
     "common.busyImage": "I'm already processing another image, wait a moment and try again",
-
     "ping.name": "ping",
     "ping.description": "Check my ping!",
     "ping.reply": "Hi **{user}**, my ping is `{ping}ms`",
-
     "porcentagem.name": "percentage",
     "porcentagem.description": "Find the Roblox Gamepass price to receive a value after the 30% fee",
     "porcentagem.option.valor.name": "value",
     "porcentagem.option.valor.description": "How many Robux you want to receive",
     "porcentagem.invalid": "❌ Please enter a numeric value",
     "porcentagem.title": "Gamepass price to receive {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "See a user's avatar",
     "avatar.option.usuario.name": "user",
@@ -32,7 +29,6 @@
     "avatar.notFound": "I couldn't find any user with that ID",
     "avatar.title": "{user}'s avatar",
     "avatar.error": "Error showing the avatar, try again later",
-
     "banner.name": "banner",
     "banner.description": "See a user's banner",
     "banner.option.usuario.name": "user",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** doesn't have a banner",
     "banner.title": "{user}'s banner",
     "banner.error": "Error showing the banner, try again later",
-
     "converter.name": "convert",
     "converter.description": "Convert one currency to another using the current exchange rate",
     "converter.option.moeda_local.name": "to_currency",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "The exchange rate API is rate limited, try again in a few seconds",
     "converter.noQuote": "Could not get the exchange rate for this currency",
     "converter.error": "An error occurred while fetching the exchange rate",
-
     "devex.standardRate": "Standard rate (0.0038)",
     "devex.us18Rate": "Verified US 18+ (0.0054)",
     "devex.legacyRate": "Legacy balance, before Sep 5, 2025 (0.0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "30,000 Robux minimum reached, ready to cash out",
     "devex.robuxMissing": "left to cash out",
     "devex.headlineNote": "Value at the standard rate, which applies to most Earned Robux",
-
+    "devex.option.imposto.name": "us_tax",
+    "devex.option.imposto.description": "U.S. tax Roblox withholds from DevEx (depends on your country and tax form)",
+    "devex.option.vendas.name": "us_sales",
+    "devex.option.vendas.description": "Percentage of your Robux that came from US players (default 100%)",
+    "devex.taxChoice.0": "0% · US creator with W-9 or 0% treaty",
+    "devex.taxChoice.10": "10% on US sales · tax treaty",
+    "devex.taxChoice.15": "15% on US sales · tax treaty",
+    "devex.taxChoice.30": "30% on US sales · no treaty (e.g. Brazil)",
+    "devex.taxChoice.backup24": "24% on everything · missing or invalid tax info",
+    "devex.taxOnUsSales": "U.S. tax withheld: `{rate}` on `{share}` of earnings (US players)",
+    "devex.taxOnTotal": "U.S. tax withheld: `{rate}` on the whole payout (missing tax info)",
+    "devex.taxReminder": "Roblox now withholds 0% to 30% U.S. tax on earnings from US players (Brazil: 30%, no treaty), use `{option}` to include it",
     "procurar.name": "search",
     "procurar.description": "Search for a player on Roblox!",
     "procurar.option.player.name": "player",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Playing",
     "procurar.presence.studio": "In Studio",
     "procurar.error": "An error occurred while fetching the information, try again later",
-
     "roupa.name": "clothing",
     "roupa.description": "Get the 2D image of a classic Roblox clothing item",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE is not configured on the server",
     "roupa.failed": "Couldn't fetch this clothing item",
     "roupa.reason": "Reason",
-
     "doar.name": "donate",
     "doar.description": "Ways to donate to Lockou",
     "doar.title": "Donations to Lockou",
     "doar.subtitle": "Click the buttons below to copy the Pix keys",
-
     "ocr.name": "ocr",
     "ocr.description": "Read the text from an image or PDF",
     "ocr.option.imagem.name": "image",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "OCR.space request limit reached, try again later",
     "ocr.apiNoReason": "The API didn't say why",
     "ocr.apiHttp": "The API returned HTTP {status}",
-
     "localizar.name": "locate",
     "localizar.description": "Try to find where a photo was taken using GPS or AI",
     "localizar.option.imagem.name": "image",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini returned a response that couldn't be read",
     "localizar.error.incomplete": "Gemini returned incomplete location data",
     "localizar.error.noAnalysis": "Gemini didn't return an analysis for this image",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Generate a Pix payment",
     "gerarpix.option.valor.name": "amount",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix copy and paste",
     "gerarpix.paymentDescription": "Payment description",
     "gerarpix.error": "An error occurred while generating the Pix payment, try again later",
-
     "autorizar.name": "authorize",
     "autorizar.description": "Manage permissions for sensitive commands",
     "autorizar.sub.adicionar.name": "add",

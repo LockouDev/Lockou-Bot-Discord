@@ -6,11 +6,13 @@ import {
     ApplicationIntegrationType,
     MessageFlags,
 } from 'discord.js';
-import { T, TryT } from '../../Services/I18n';
+import { Localizations, Localize, T, TryT } from '../../Services/I18n';
 
 
 const ExchangeCache: Map<string, { rate: number, timestamp: number }> = new Map();
 const CACHE_DURATION = 1000 * 60 * 60 * 24; // 1 Dia
+
+const TaxChoices = ['0', '10', '15', '30', 'backup24'] as const;
 
 const CurrencyFlags: Record<string, string> = {
     brl: '🇧🇷', usd: '🇺🇸', eur: '🇪🇺', gbp: '🇬🇧', jpy: '🇯🇵', aud: '🇦🇺', cad: '🇨🇦', chf: '🇨🇭',
@@ -661,7 +663,24 @@ const Command = {
                     'zh-TW': '套用額外外匯費用 (FX Fee)',
                     ko: '추가 FX 수수료 적용',
                 })
-        ),
+        )
+        .addStringOption(Option =>
+            Localize(Option
+                .setName('imposto_eua')
+                .setDescription('Imposto dos EUA que o Roblox retém do DevEx (depende do seu país e formulário)'), 'devex.option.imposto')
+                .addChoices(
+                    ...TaxChoices.map((Choice) => ({
+                        name: T('pt-BR', `devex.taxChoice.${Choice}`),
+                        value: Choice,
+                        name_localizations: Localizations(`devex.taxChoice.${Choice}`),
+                    })),
+                ))
+        .addIntegerOption(Option =>
+            Localize(Option
+                .setName('vendas_eua')
+                .setDescription('Porcentagem dos seus Robux que veio de jogadores dos EUA (padrão 100%)'), 'devex.option.vendas')
+                .setMinValue(0)
+                .setMaxValue(100)),
 
     async run(Client: any, Interaction: any) {
 
@@ -669,6 +688,8 @@ const Command = {
         const Valor = Interaction.options.getInteger('valor');
         const ApplyTaxa = Interaction.options.getBoolean('taxa') || false;
         const ApplyFxFee = Interaction.options.getBoolean('fx_fee') || false;
+        const TaxChoice: string | null = Interaction.options.getString('imposto_eua');
+        const UsSharePercent: number = Interaction.options.getInteger('vendas_eua') ?? 100;
         const Locale = Interaction.locale || 'en-US';
         const IsInteractionAlreadyAcknowledged = (Error: any): boolean => {
             return Error?.code === 40060 || Error?.rawError?.code === 40060;
@@ -770,8 +791,18 @@ const Command = {
                 { Key: 'legacyRate', Value: 0.0035 },
             ];
 
+            // Imposto dos EUA retido pelo Roblox antes do pagamento:
+            // 0% a 30% só sobre a parte vinda de jogadores dos EUA, ou 24% sobre tudo sem informação fiscal válida
+            const TaxRate = TaxChoice === 'backup24' ? 0.24 : TaxChoice ? Number(TaxChoice) / 100 : 0;
+
             const Convert = (Rate: number): number => {
                 let ConvertedValue = Valor * Rate;
+
+                if (TaxRate > 0) {
+                    // A taxa EUA 18+ só existe para compras de jogadores dos EUA, então ela é 100% americana
+                    const UsShare = TaxChoice === 'backup24' || Rate === 0.0054 ? 1 : UsSharePercent / 100;
+                    ConvertedValue -= ConvertedValue * UsShare * TaxRate;
+                }
 
                 if (ApplyTaxa) ConvertedValue -= 5;
 
@@ -805,10 +836,11 @@ const Command = {
             const Flag = CurrencyFlags[Cambio] ?? '💱';
             const RateFormatter = new Intl.NumberFormat(Locale, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 
+            // Uma linha curta por taxa, para não quebrar no celular
             const FormatResult = (Rate: number): string => {
                 const Local = Convert(Rate);
                 const Line = `**${Formatter.format(Local)}**`;
-                return IsUsd ? Line : `${Line}\n-# ${UsdFormatter.format(Local / ExchangeRate)}`;
+                return IsUsd ? Line : `${Line} · ${UsdFormatter.format(Local / ExchangeRate)}`;
             };
 
             const RateStyles: Record<string, { Icon: string; Short: string }> = {
@@ -818,23 +850,23 @@ const Command = {
             };
 
             const Fields = Rates.map((Rate) => ({
-                name: `${RateStyles[Rate.Key].Icon} ${GetTranslation(Locale, RateStyles[Rate.Key].Short)} · \`${Rate.Value.toLocaleString(Locale, { minimumFractionDigits: 4 })}\``,
+                name: `${RateStyles[Rate.Key].Icon} ${GetTranslation(Locale, RateStyles[Rate.Key].Short)} · ${Rate.Value.toLocaleString(Locale, { minimumFractionDigits: 4 })}`,
                 value: FormatResult(Rate.Value),
-                inline: true,
+                inline: false,
             }));
 
             const Details: string[] = [];
 
             if (!IsUsd) {
-                Details.push(`💱 ${GetTranslation(Locale, 'exchangeRateLabel')}: \`1 USD = ${Flag} ${RateFormatter.format(ExchangeRate)} ${Cambio.toUpperCase()}\``);
+                Details.push(`💱 ${GetTranslation(Locale, 'exchangeRateLabel')}: 1 USD = **${RateFormatter.format(ExchangeRate)} ${Cambio.toUpperCase()}**`);
             }
 
             if (ApplyTaxa) {
-                Details.push(`🧾 ${GetTranslation(Locale, 'tax')}: \`${UsdFormatter.format(-5)}\``);
+                Details.push(`🧾 ${GetTranslation(Locale, 'tax')}: **${UsdFormatter.format(-5)}**`);
             }
 
             if (ApplyFxFee && !IsUsd) {
-                Details.push(`🏦 ${GetTranslation(Locale, 'fxFee')}: \`2,5% / 1,9%\``);
+                Details.push(`🏦 ${GetTranslation(Locale, 'fxFee')}: **${(2.5).toLocaleString(Locale)}% / ${(1.9).toLocaleString(Locale)}%**`);
             }
 
             const MinimumRobux = 30000;
@@ -846,13 +878,25 @@ const Command = {
                 const Progress = Math.max(0, Math.min(1, Valor / MinimumRobux));
                 const Filled = Math.round(Progress * 10);
                 const Bar = '🟩'.repeat(Filled) + '⬛'.repeat(10 - Filled);
-                MinimumLine = `⚠️ ${GetTranslation(Locale, 'belowMinimum')}\n${Bar} **${Math.floor(Progress * 100)}%** · ${RobuxEmoji} ${(MinimumRobux - Valor).toLocaleString(Locale)} ${GetTranslation(Locale, 'robuxMissing')}`;
+                MinimumLine = [
+                    `⚠️ ${GetTranslation(Locale, 'belowMinimum')}`,
+                    `${Bar} **${Math.floor(Progress * 100)}%**`,
+                    `${RobuxEmoji} **${(MinimumRobux - Valor).toLocaleString(Locale)}** ${GetTranslation(Locale, 'robuxMissing')}`,
+                ].join('\n');
+            }
+
+            if (TaxChoice === 'backup24') {
+                Details.push(`🏛️ ${T(Locale, 'devex.taxOnTotal', { rate: '24%' })}`);
+            } else if (TaxRate > 0) {
+                Details.push(`🏛️ ${T(Locale, 'devex.taxOnUsSales', { rate: `${TaxChoice}%`, share: `${UsSharePercent}%` })}`);
+            } else if (!TaxChoice) {
+                Details.push(`🏛️ ${T(Locale, 'devex.taxReminder', { option: `/devex ${T(Locale, 'devex.option.imposto.name')}` })}`);
             }
 
             Details.push(MinimumLine);
 
             const Description = [
-                `${RobuxEmoji} **${Valor.toLocaleString(Locale)}** ${GetTranslation(Locale, 'earnedRobux')}  ➜  ${Flag} **${Cambio.toUpperCase()}**`,
+                `${RobuxEmoji} **${Valor.toLocaleString(Locale)}** ${GetTranslation(Locale, 'earnedRobux')} ➜ ${Flag} **${Cambio.toUpperCase()}**`,
                 `# ${Formatter.format(Convert(0.0038))}`,
                 `-# ${GetTranslation(Locale, 'headlineNote')}`,
             ].join('\n');
@@ -860,7 +904,6 @@ const Command = {
             const Embed = new EmbedBuilder()
                 .setColor(Valor >= MinimumRobux ? 0x00B06F : 0xF5A623)
                 .setAuthor({ name: GetTranslation(Locale, 'devExCalculator'), iconURL: RobuxIcon })
-                .setThumbnail(RobuxIcon)
                 .setDescription(Description)
                 .addFields(
                     ...Fields,

@@ -11,18 +11,15 @@
     "common.downloadFailed": "De geüploade afbeelding kon niet worden gedownload",
     "common.waitTitle": "Even geduld",
     "common.busyImage": "Ik ben al met een andere afbeelding bezig, wacht even en probeer het opnieuw",
-
     "ping.name": "ping",
     "ping.description": "Bekijk mijn ping!",
     "ping.reply": "Hoi **{user}**, mijn ping is `{ping}ms`",
-
     "porcentagem.name": "percentage",
     "porcentagem.description": "Bereken de Gamepass-prijs om na de Roblox-kosten van 30% een bedrag te ontvangen",
     "porcentagem.option.valor.name": "bedrag",
     "porcentagem.option.valor.description": "Hoeveel Robux je wilt ontvangen",
     "porcentagem.invalid": "❌ Vul een getal in",
     "porcentagem.title": "Gamepass-prijs om {value} te ontvangen",
-
     "avatar.name": "avatar",
     "avatar.description": "Bekijk de avatar van een gebruiker",
     "avatar.option.usuario.name": "gebruiker",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Ik kon geen gebruiker met dat ID vinden",
     "avatar.title": "Avatar van {user}",
     "avatar.error": "Fout bij het tonen van de avatar, probeer het later opnieuw",
-
     "banner.name": "banner",
     "banner.description": "Bekijk de banner van een gebruiker",
     "banner.option.usuario.name": "gebruiker",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** heeft geen banner",
     "banner.title": "Banner van {user}",
     "banner.error": "Fout bij het tonen van de banner, probeer het later opnieuw",
-
     "converter.name": "omrekenen",
     "converter.description": "Reken een valuta om naar een andere met de actuele wisselkoers",
     "converter.option.moeda_local.name": "naar_valuta",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "De wisselkoers-API is overbelast, probeer het over een paar seconden opnieuw",
     "converter.noQuote": "Kon de wisselkoers voor deze valuta niet ophalen",
     "converter.error": "Er is een fout opgetreden bij het ophalen van de wisselkoers",
-
     "devex.standardRate": "Standaardkoers (0,0038)",
     "devex.us18Rate": "Geverifieerd VS 18+ (0,0054)",
     "devex.legacyRate": "Oud saldo, van vóór 5 sep 2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Minimum van 30.000 Robux bereikt, klaar om uit te betalen",
     "devex.robuxMissing": "nog nodig om uit te betalen",
     "devex.headlineNote": "Waarde tegen de standaardkoers, die geldt voor de meeste verdiende Robux",
-
+    "devex.option.imposto.name": "vs_belasting",
+    "devex.option.imposto.description": "Amerikaanse belasting die Roblox inhoudt op DevEx (hangt af van je land en belastingformulier)",
+    "devex.option.vendas.name": "vs_verkopen",
+    "devex.option.vendas.description": "Percentage van je Robux dat van Amerikaanse spelers kwam (standaard 100%)",
+    "devex.taxChoice.0": "0% · Amerikaanse creator met W-9 of 0%-verdrag",
+    "devex.taxChoice.10": "10% op Amerikaanse verkopen · belastingverdrag",
+    "devex.taxChoice.15": "15% op Amerikaanse verkopen · belastingverdrag",
+    "devex.taxChoice.30": "30% op Amerikaanse verkopen · geen verdrag (bijv. Brazilië)",
+    "devex.taxChoice.backup24": "24% op alles · ontbrekende of ongeldige belastinggegevens",
+    "devex.taxOnUsSales": "Ingehouden Amerikaanse belasting: `{rate}` op `{share}` van de inkomsten (Amerikaanse spelers)",
+    "devex.taxOnTotal": "Ingehouden Amerikaanse belasting: `{rate}` op de hele uitbetaling (ontbrekende belastinggegevens)",
+    "devex.taxReminder": "Roblox houdt nu 0% tot 30% Amerikaanse belasting in op inkomsten van Amerikaanse spelers (Brazilië: 30%, geen verdrag), gebruik `{option}` om dit mee te rekenen",
     "procurar.name": "zoeken",
     "procurar.description": "Zoek een speler op Roblox!",
     "procurar.option.player.name": "speler",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Aan het spelen",
     "procurar.presence.studio": "In Studio",
     "procurar.error": "Er is een fout opgetreden bij het ophalen van de informatie, probeer het later opnieuw",
-
     "roupa.name": "kleding",
     "roupa.description": "Haal de 2D-afbeelding op van een klassiek Roblox-kledingstuk",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE is niet ingesteld op de server",
     "roupa.failed": "Kon dit kledingstuk niet ophalen",
     "roupa.reason": "Reden",
-
     "doar.name": "doneren",
     "doar.description": "Manieren om aan Lockou te doneren",
     "doar.title": "Donaties aan Lockou",
     "doar.subtitle": "Klik op de knoppen hieronder om de Pix-sleutels te kopiëren",
-
     "ocr.name": "ocr",
     "ocr.description": "Lees de tekst uit een afbeelding of pdf",
     "ocr.option.imagem.name": "afbeelding",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Limiet voor aanvragen bij OCR.space bereikt, probeer het later opnieuw",
     "ocr.apiNoReason": "De API gaf geen reden",
     "ocr.apiHttp": "De API gaf HTTP {status} terug",
-
     "localizar.name": "lokaliseren",
     "localizar.description": "Probeer te achterhalen waar een foto is gemaakt met GPS of AI",
     "localizar.option.imagem.name": "afbeelding",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini gaf een antwoord terug dat niet gelezen kon worden",
     "localizar.error.incomplete": "Gemini gaf onvolledige locatiegegevens terug",
     "localizar.error.noAnalysis": "Gemini gaf geen analyse voor deze afbeelding",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Maak een Pix-betaling aan",
     "gerarpix.option.valor.name": "bedrag",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix kopiëren en plakken",
     "gerarpix.paymentDescription": "Omschrijving van de betaling",
     "gerarpix.error": "Er is een fout opgetreden bij het aanmaken van de Pix-betaling, probeer het later opnieuw",
-
     "autorizar.name": "autoriseren",
     "autorizar.description": "Beheer de rechten voor gevoelige opdrachten",
     "autorizar.sub.adicionar.name": "toevoegen",

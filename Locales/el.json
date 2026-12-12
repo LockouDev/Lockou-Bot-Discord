@@ -11,18 +11,15 @@
     "common.downloadFailed": "Δεν ήταν δυνατή η λήψη της εικόνας που ανέβηκε",
     "common.waitTitle": "Περίμενε λίγο",
     "common.busyImage": "Επεξεργάζομαι ήδη άλλη εικόνα, περίμενε λίγο και δοκίμασε ξανά",
-
     "ping.name": "ping",
     "ping.description": "Δες το ping μου!",
     "ping.reply": "Γεια σου **{user}**, το ping μου είναι `{ping} ms`",
-
     "porcentagem.name": "ποσοστό",
     "porcentagem.description": "Βρες την τιμή του Roblox Gamepass για να λάβεις ένα ποσό μετά την προμήθεια 30%",
     "porcentagem.option.valor.name": "τιμή",
     "porcentagem.option.valor.description": "Πόσα Robux θέλεις να λάβεις",
     "porcentagem.invalid": "❌ Δώσε μια αριθμητική τιμή",
     "porcentagem.title": "Τιμή Gamepass για να λάβεις {value}",
-
     "avatar.name": "άβαταρ",
     "avatar.description": "Δες το avatar ενός χρήστη",
     "avatar.option.usuario.name": "χρήστης",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Δεν βρήκα κανέναν χρήστη με αυτό το ID",
     "avatar.title": "Το avatar του χρήστη {user}",
     "avatar.error": "Σφάλμα κατά την εμφάνιση του avatar, δοκίμασε ξανά αργότερα",
-
     "banner.name": "μπάνερ",
     "banner.description": "Δες το banner ενός χρήστη",
     "banner.option.usuario.name": "χρήστης",
@@ -43,7 +39,6 @@
     "banner.none": "Ο χρήστης **{user}** δεν έχει banner",
     "banner.title": "Το banner του χρήστη {user}",
     "banner.error": "Σφάλμα κατά την εμφάνιση του banner, δοκίμασε ξανά αργότερα",
-
     "converter.name": "μετατροπή",
     "converter.description": "Μετάτρεψε ένα νόμισμα σε άλλο με την τρέχουσα ισοτιμία",
     "converter.option.moeda_local.name": "σε_νόμισμα",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "Το API ισοτιμιών έφτασε το όριο αιτημάτων, δοκίμασε ξανά σε λίγα δευτερόλεπτα",
     "converter.noQuote": "Δεν ήταν δυνατή η λήψη της ισοτιμίας για αυτό το νόμισμα",
     "converter.error": "Παρουσιάστηκε σφάλμα κατά τη λήψη της ισοτιμίας",
-
     "devex.standardRate": "Βασική ισοτιμία (0,0038)",
     "devex.us18Rate": "Επαληθευμένοι ΗΠΑ 18+ (0,0054)",
     "devex.legacyRate": "Παλιό υπόλοιπο, πριν από τις 5 Σεπτεμβρίου 2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Το ελάχιστο των 30.000 Robux επιτεύχθηκε, έτοιμο για εξαργύρωση",
     "devex.robuxMissing": "λείπουν για εξαργύρωση",
     "devex.headlineNote": "Αξία με τη βασική ισοτιμία, που ισχύει για τα περισσότερα Earned Robux",
-
+    "devex.option.imposto.name": "φόρος_ηπα",
+    "devex.option.imposto.description": "Φόρος ΗΠΑ που παρακρατά το Roblox από το DevEx (εξαρτάται από τη χώρα και τη φορολογική φόρμα σου)",
+    "devex.option.vendas.name": "πωλήσεις_ηπα",
+    "devex.option.vendas.description": "Ποσοστό των Robux σου που προήλθε από παίκτες στις ΗΠΑ (προεπιλογή 100%)",
+    "devex.taxChoice.0": "0% · δημιουργός από ΗΠΑ με W-9 ή συνθήκη 0%",
+    "devex.taxChoice.10": "10% στις πωλήσεις ΗΠΑ · φορολογική συνθήκη",
+    "devex.taxChoice.15": "15% στις πωλήσεις ΗΠΑ · φορολογική συνθήκη",
+    "devex.taxChoice.30": "30% στις πωλήσεις ΗΠΑ · χωρίς συνθήκη (π.χ. Βραζιλία)",
+    "devex.taxChoice.backup24": "24% σε όλα · ελλιπή ή άκυρα φορολογικά στοιχεία",
+    "devex.taxOnUsSales": "Παρακράτηση φόρου ΗΠΑ: `{rate}` στο `{share}` των κερδών (παίκτες ΗΠΑ)",
+    "devex.taxOnTotal": "Παρακράτηση φόρου ΗΠΑ: `{rate}` σε όλη την πληρωμή (λείπουν φορολογικά στοιχεία)",
+    "devex.taxReminder": "Το Roblox παρακρατά πλέον 0% έως 30% φόρο ΗΠΑ στα κέρδη από παίκτες στις ΗΠΑ (Βραζιλία: 30%, χωρίς συνθήκη), χρησιμοποίησε `{option}` για να τον συμπεριλάβεις",
     "procurar.name": "αναζήτηση",
     "procurar.description": "Ψάξε έναν παίκτη στο Roblox!",
     "procurar.option.player.name": "παίκτης",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Παίζει",
     "procurar.presence.studio": "Στο Studio",
     "procurar.error": "Παρουσιάστηκε σφάλμα κατά τη λήψη των πληροφοριών, δοκίμασε ξανά αργότερα",
-
     "roupa.name": "ρούχο",
     "roupa.description": "Πάρε την 2D εικόνα ενός κλασικού ρούχου του Roblox",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "Το COOKIE δεν έχει ρυθμιστεί στον server",
     "roupa.failed": "Δεν ήταν δυνατή η λήψη αυτού του ρούχου",
     "roupa.reason": "Αιτία",
-
     "doar.name": "δωρεά",
     "doar.description": "Τρόποι να κάνεις δωρεά στον Lockou",
     "doar.title": "Δωρεές στον Lockou",
     "doar.subtitle": "Πάτα τα κουμπιά παρακάτω για να αντιγράψεις τα κλειδιά Pix",
-
     "ocr.name": "ocr",
     "ocr.description": "Διάβασε το κείμενο από μια εικόνα ή ένα PDF",
     "ocr.option.imagem.name": "εικόνα",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Συμπληρώθηκε το όριο αιτημάτων του OCR.space, δοκίμασε ξανά αργότερα",
     "ocr.apiNoReason": "Το API δεν ανέφερε τον λόγο",
     "ocr.apiHttp": "Το API επέστρεψε HTTP {status}",
-
     "localizar.name": "εντοπισμός",
     "localizar.description": "Προσπάθησε να βρεις πού τραβήχτηκε μια φωτογραφία με GPS ή AI",
     "localizar.option.imagem.name": "φωτογραφία",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Το Gemini επέστρεψε μια απάντηση που δεν μπορούσε να διαβαστεί",
     "localizar.error.incomplete": "Το Gemini επέστρεψε ελλιπή δεδομένα τοποθεσίας",
     "localizar.error.noAnalysis": "Το Gemini δεν επέστρεψε ανάλυση για αυτή την εικόνα",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Δημιούργησε μια πληρωμή Pix",
     "gerarpix.option.valor.name": "ποσό",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix αντιγραφή και επικόλληση",
     "gerarpix.paymentDescription": "Περιγραφή πληρωμής",
     "gerarpix.error": "Παρουσιάστηκε σφάλμα κατά τη δημιουργία της πληρωμής Pix, δοκίμασε ξανά αργότερα",
-
     "autorizar.name": "άδειες",
     "autorizar.description": "Διαχειρίσου τις άδειες για ευαίσθητες εντολές",
     "autorizar.sub.adicionar.name": "προσθήκη",

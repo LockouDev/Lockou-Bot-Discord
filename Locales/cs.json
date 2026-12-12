@@ -11,18 +11,15 @@
     "common.downloadFailed": "Nahraný obrázek se nepodařilo stáhnout",
     "common.waitTitle": "Moment",
     "common.busyImage": "Už zpracovávám jiný obrázek, chvilku počkej a zkus to znovu",
-
     "ping.name": "ping",
     "ping.description": "Zjisti můj ping!",
     "ping.reply": "Ahoj **{user}**, můj ping je `{ping}ms`",
-
     "porcentagem.name": "procenta",
     "porcentagem.description": "Zjisti cenu Gamepassu v Robloxu, abys po 30% poplatku dostal požadovanou částku",
     "porcentagem.option.valor.name": "hodnota",
     "porcentagem.option.valor.description": "Kolik Robux chceš dostat",
     "porcentagem.invalid": "❌ Zadej číselnou hodnotu",
     "porcentagem.title": "Cena Gamepassu pro získání {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Zobraz avatar uživatele",
     "avatar.option.usuario.name": "uživatel",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Nenašel jsem žádného uživatele s tímto ID",
     "avatar.title": "Avatar uživatele {user}",
     "avatar.error": "Chyba při zobrazení avataru, zkus to později",
-
     "banner.name": "banner",
     "banner.description": "Zobraz banner uživatele",
     "banner.option.usuario.name": "uživatel",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** nemá banner",
     "banner.title": "Banner uživatele {user}",
     "banner.error": "Chyba při zobrazení banneru, zkus to později",
-
     "converter.name": "převést",
     "converter.description": "Převeď jednu měnu na jinou podle aktuálního kurzu",
     "converter.option.moeda_local.name": "na_měnu",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "Kurzové API dosáhlo limitu, zkus to znovu za pár sekund",
     "converter.noQuote": "Kurz této měny se nepodařilo získat",
     "converter.error": "Při získávání kurzu došlo k chybě",
-
     "devex.standardRate": "Standardní kurz (0,0038)",
     "devex.us18Rate": "Ověření USA 18+ (0,0054)",
     "devex.legacyRate": "Starý zůstatek, před 5. září 2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Minimum 30 000 Robux splněno, můžeš vybírat",
     "devex.robuxMissing": "chybí do výběru",
     "devex.headlineNote": "Hodnota podle standardního kurzu, který platí pro většinu vydělaných Robux",
-
+    "devex.option.imposto.name": "daň_usa",
+    "devex.option.imposto.description": "Americká daň, kterou Roblox strhává z DevEx (závisí na tvé zemi a daňovém formuláři)",
+    "devex.option.vendas.name": "prodeje_usa",
+    "devex.option.vendas.description": "Podíl tvých Robuxů od hráčů z USA (výchozí 100%)",
+    "devex.taxChoice.0": "0% · tvůrce z USA s W-9 nebo daňová smlouva s 0%",
+    "devex.taxChoice.10": "10% z prodejů v USA · daňová smlouva",
+    "devex.taxChoice.15": "15% z prodejů v USA · daňová smlouva",
+    "devex.taxChoice.30": "30% z prodejů v USA · bez smlouvy (např. Brazílie)",
+    "devex.taxChoice.backup24": "24% ze všeho · chybějící nebo neplatné daňové údaje",
+    "devex.taxOnUsSales": "Stržená daň USA: `{rate}` z `{share}` výdělků (hráči z USA)",
+    "devex.taxOnTotal": "Stržená daň USA: `{rate}` z celé výplaty (chybí daňové údaje)",
+    "devex.taxReminder": "Roblox nyní strhává 0% až 30% daň USA z výdělků od hráčů z USA (Brazílie: 30%, bez smlouvy), použij `{option}` pro započítání",
     "procurar.name": "hledat",
     "procurar.description": "Vyhledej hráče na Robloxu!",
     "procurar.option.player.name": "hráč",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Hraje",
     "procurar.presence.studio": "Ve Studiu",
     "procurar.error": "Při získávání informací došlo k chybě, zkus to později",
-
     "roupa.name": "oblečení",
     "roupa.description": "Získej 2D obrázek klasického oblečení z Robloxu",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE není na serveru nastavené",
     "roupa.failed": "Toto oblečení se nepodařilo získat",
     "roupa.reason": "Důvod",
-
     "doar.name": "darovat",
     "doar.description": "Jak podpořit Lockoua darem",
     "doar.title": "Dary pro Lockoua",
     "doar.subtitle": "Klikni na tlačítka níže a zkopíruj si klíče Pix",
-
     "ocr.name": "ocr",
     "ocr.description": "Přečti text z obrázku nebo PDF",
     "ocr.option.imagem.name": "obrázek",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Byl dosažen limit požadavků OCR.space, zkus to později",
     "ocr.apiNoReason": "API neuvedlo důvod",
     "ocr.apiHttp": "API vrátilo HTTP {status}",
-
     "localizar.name": "lokalizovat",
     "localizar.description": "Zkus zjistit, kde byla fotka pořízena, pomocí GPS nebo AI",
     "localizar.option.imagem.name": "obrázek",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini vrátilo odpověď, kterou nejde přečíst",
     "localizar.error.incomplete": "Gemini vrátilo neúplné údaje o poloze",
     "localizar.error.noAnalysis": "Gemini k tomuto obrázku nevrátilo žádnou analýzu",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Vytvoř platbu Pix",
     "gerarpix.option.valor.name": "částka",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix kopírovat a vložit",
     "gerarpix.paymentDescription": "Popis platby",
     "gerarpix.error": "Při vytváření platby Pix došlo k chybě, zkus to později",
-
     "autorizar.name": "autorizovat",
     "autorizar.description": "Spravuj oprávnění k citlivým příkazům",
     "autorizar.sub.adicionar.name": "přidat",

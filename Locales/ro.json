@@ -11,18 +11,15 @@
     "common.downloadFailed": "Nu am putut descărca imaginea trimisă",
     "common.waitTitle": "Așteaptă puțin",
     "common.busyImage": "Procesez deja altă imagine, așteaptă puțin și încearcă din nou",
-
     "ping.name": "ping",
     "ping.description": "Vezi ping-ul meu!",
     "ping.reply": "Salut **{user}**, ping-ul meu este `{ping}ms`",
-
     "porcentagem.name": "procent",
     "porcentagem.description": "Află prețul Gamepass-ului pe Roblox ca să primești o sumă după comisionul de 30%",
     "porcentagem.option.valor.name": "valoare",
     "porcentagem.option.valor.description": "Câți Robux vrei să primești",
     "porcentagem.invalid": "❌ Introdu o valoare numerică",
     "porcentagem.title": "Prețul Gamepass-ului ca să primești {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Vezi avatarul unui utilizator",
     "avatar.option.usuario.name": "utilizator",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Nu am găsit niciun utilizator cu acest ID",
     "avatar.title": "Avatarul lui {user}",
     "avatar.error": "Eroare la afișarea avatarului, încearcă mai târziu",
-
     "banner.name": "banner",
     "banner.description": "Vezi bannerul unui utilizator",
     "banner.option.usuario.name": "utilizator",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** nu are banner",
     "banner.title": "Bannerul lui {user}",
     "banner.error": "Eroare la afișarea bannerului, încearcă mai târziu",
-
     "converter.name": "convertește",
     "converter.description": "Convertește o monedă în alta la cursul de schimb actual",
     "converter.option.moeda_local.name": "moneda_tinta",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "API-ul cursului de schimb a atins limita, încearcă din nou în câteva secunde",
     "converter.noQuote": "Nu am putut obține cursul de schimb pentru această monedă",
     "converter.error": "A apărut o eroare la obținerea cursului de schimb",
-
     "devex.standardRate": "Rată standard (0,0038)",
     "devex.us18Rate": "SUA 18+ verificat (0,0054)",
     "devex.legacyRate": "Sold vechi, înainte de 5 sept. 2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Minimul de 30.000 de Robux a fost atins, gata de retragere",
     "devex.robuxMissing": "rămași până la retragere",
     "devex.headlineNote": "Valoare la rata standard, care se aplică pentru majoritatea Robux câștigați",
-
+    "devex.option.imposto.name": "impozit_sua",
+    "devex.option.imposto.description": "Impozit SUA reținut de Roblox din DevEx (depinde de țara ta și de formularul fiscal)",
+    "devex.option.vendas.name": "vanzari_sua",
+    "devex.option.vendas.description": "Procentul din Robux-ii tăi venit de la jucători din SUA (implicit 100%)",
+    "devex.taxChoice.0": "0% · Creator din SUA cu W-9 sau tratat de 0%",
+    "devex.taxChoice.10": "10% din vânzările din SUA · tratat fiscal",
+    "devex.taxChoice.15": "15% din vânzările din SUA · tratat fiscal",
+    "devex.taxChoice.30": "30% din vânzările din SUA · fără tratat (ex.: Brazilia)",
+    "devex.taxChoice.backup24": "24% din tot · informații fiscale lipsă sau invalide",
+    "devex.taxOnUsSales": "Impozit SUA reținut: `{rate}` din `{share}` din câștiguri (jucători din SUA)",
+    "devex.taxOnTotal": "Impozit SUA reținut: `{rate}` din toată plata (informații fiscale lipsă)",
+    "devex.taxReminder": "Roblox reține acum între 0% și 30% impozit SUA din câștigurile de la jucători din SUA (Brazilia: 30%, fără tratat), folosește `{option}` ca să-l incluzi",
     "procurar.name": "caută",
     "procurar.description": "Caută un jucător pe Roblox!",
     "procurar.option.player.name": "jucător",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Se joacă",
     "procurar.presence.studio": "În Studio",
     "procurar.error": "A apărut o eroare la obținerea informațiilor, încearcă mai târziu",
-
     "roupa.name": "haine",
     "roupa.description": "Obține imaginea 2D a unei haine clasice din Roblox",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE nu este configurat pe server",
     "roupa.failed": "Nu am putut obține această haină",
     "roupa.reason": "Motiv",
-
     "doar.name": "donează",
     "doar.description": "Moduri de a dona lui Lockou",
     "doar.title": "Donații pentru Lockou",
     "doar.subtitle": "Apasă pe butoanele de mai jos ca să copiezi cheile Pix",
-
     "ocr.name": "ocr",
     "ocr.description": "Citește textul dintr-o imagine sau dintr-un PDF",
     "ocr.option.imagem.name": "imagine",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Limita de cereri OCR.space a fost atinsă, încearcă mai târziu",
     "ocr.apiNoReason": "API-ul nu a spus motivul",
     "ocr.apiHttp": "API-ul a returnat HTTP {status}",
-
     "localizar.name": "localizează",
     "localizar.description": "Încearcă să afle unde a fost făcută o fotografie folosind GPS sau AI",
     "localizar.option.imagem.name": "imagine",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini a returnat un răspuns care nu a putut fi citit",
     "localizar.error.incomplete": "Gemini a returnat date de locație incomplete",
     "localizar.error.noAnalysis": "Gemini nu a returnat nicio analiză pentru această imagine",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Generează o plată Pix",
     "gerarpix.option.valor.name": "suma",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix copiază și lipește",
     "gerarpix.paymentDescription": "Descrierea plății",
     "gerarpix.error": "A apărut o eroare la generarea plății Pix, încearcă mai târziu",
-
     "autorizar.name": "autorizează",
     "autorizar.description": "Gestionează permisiunile comenzilor sensibile",
     "autorizar.sub.adicionar.name": "adaugă",

@@ -11,18 +11,15 @@
     "common.downloadFailed": "Nepavyko atsisiųsti įkelto vaizdo",
     "common.waitTitle": "Palauk akimirką",
     "common.busyImage": "Jau apdoroju kitą vaizdą, palauk akimirką ir bandyk dar kartą",
-
     "ping.name": "ping",
     "ping.description": "Patikrink mano ping!",
     "ping.reply": "Labas, **{user}**, mano ping yra `{ping} ms`",
-
     "porcentagem.name": "procentai",
     "porcentagem.description": "Sužinok, kokia Roblox Gamepass kaina, kad gautum sumą po 30 % mokesčio",
     "porcentagem.option.valor.name": "vertė",
     "porcentagem.option.valor.description": "Kiek Robux nori gauti",
     "porcentagem.invalid": "❌ Įvesk skaitinę vertę",
     "porcentagem.title": "Gamepass kaina, kad gautum {value}",
-
     "avatar.name": "avataras",
     "avatar.description": "Pažiūrėk naudotojo avatarą",
     "avatar.option.usuario.name": "naudotojas",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Neradau jokio naudotojo su šiuo ID",
     "avatar.title": "{user} avataras",
     "avatar.error": "Nepavyko parodyti avataro, bandyk vėliau",
-
     "banner.name": "baneris",
     "banner.description": "Pažiūrėk naudotojo banerį",
     "banner.option.usuario.name": "naudotojas",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** neturi banerio",
     "banner.title": "{user} baneris",
     "banner.error": "Nepavyko parodyti banerio, bandyk vėliau",
-
     "converter.name": "konvertuoti",
     "converter.description": "Konvertuok vieną valiutą į kitą pagal dabartinį kursą",
     "converter.option.moeda_local.name": "į_valiutą",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "Valiutų kursų API pasiekė užklausų ribą, bandyk po kelių sekundžių",
     "converter.noQuote": "Nepavyko gauti šios valiutos kurso",
     "converter.error": "Gaunant valiutos kursą įvyko klaida",
-
     "devex.standardRate": "Standartinis kursas (0,0038)",
     "devex.us18Rate": "Patvirtinti JAV 18+ (0,0054)",
     "devex.legacyRate": "Senas likutis, iki 2025 m. rugsėjo 5 d. (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "30 000 Robux minimumas pasiektas, galima išsimokėti",
     "devex.robuxMissing": "trūksta iki išmokos",
     "devex.headlineNote": "Vertė pagal standartinį kursą, kuris taikomas daugumai uždirbtų Robux",
-
+    "devex.option.imposto.name": "jav_mokestis",
+    "devex.option.imposto.description": "JAV mokestis, kurį Roblox išskaičiuoja iš DevEx (priklauso nuo tavo šalies ir mokesčių formos)",
+    "devex.option.vendas.name": "jav_pardavimai",
+    "devex.option.vendas.description": "Kiek procentų tavo Robux gauta iš JAV žaidėjų (numatyta 100%)",
+    "devex.taxChoice.0": "0% · JAV kūrėjas su W-9 arba 0% sutartimi",
+    "devex.taxChoice.10": "10% nuo JAV pardavimų · mokesčių sutartis",
+    "devex.taxChoice.15": "15% nuo JAV pardavimų · mokesčių sutartis",
+    "devex.taxChoice.30": "30% nuo JAV pardavimų · be sutarties (pvz., Brazilija)",
+    "devex.taxChoice.backup24": "24% nuo visko · trūksta mokesčių duomenų arba jie neteisingi",
+    "devex.taxOnUsSales": "Išskaičiuotas JAV mokestis: `{rate}` nuo `{share}` pajamų (JAV žaidėjai)",
+    "devex.taxOnTotal": "Išskaičiuotas JAV mokestis: `{rate}` nuo visos išmokos (trūksta mokesčių duomenų)",
+    "devex.taxReminder": "Roblox dabar išskaičiuoja nuo 0% iki 30% JAV mokesčio nuo pajamų iš JAV žaidėjų (Brazilija: 30%, be sutarties), naudok `{option}`, kad jį įtrauktum",
     "procurar.name": "ieškoti",
     "procurar.description": "Surask žaidėją Roblox!",
     "procurar.option.player.name": "žaidėjas",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Žaidžia",
     "procurar.presence.studio": "Studio",
     "procurar.error": "Gaunant informaciją įvyko klaida, bandyk vėliau",
-
     "roupa.name": "drabužis",
     "roupa.description": "Gauk klasikinio Roblox drabužio 2D vaizdą",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE serveryje nesukonfigūruotas",
     "roupa.failed": "Nepavyko gauti šio drabužio",
     "roupa.reason": "Priežastis",
-
     "doar.name": "paremti",
     "doar.description": "Būdai paremti Lockou",
     "doar.title": "Parama Lockou",
     "doar.subtitle": "Spausk mygtukus žemiau, kad nukopijuotum Pix raktus",
-
     "ocr.name": "ocr",
     "ocr.description": "Nuskaityk tekstą iš vaizdo ar PDF",
     "ocr.option.imagem.name": "vaizdas",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Pasiekta OCR.space užklausų riba, bandyk vėliau",
     "ocr.apiNoReason": "API nenurodė priežasties",
     "ocr.apiHttp": "API grąžino HTTP {status}",
-
     "localizar.name": "rasti_vietą",
     "localizar.description": "Pabandyk nustatyti, kur nuotrauka padaryta, naudojant GPS ar DI",
     "localizar.option.imagem.name": "nuotrauka",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini grąžino atsakymą, kurio nepavyko nuskaityti",
     "localizar.error.incomplete": "Gemini grąžino neišsamius vietos duomenis",
     "localizar.error.noAnalysis": "Gemini negrąžino šio vaizdo analizės",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Sukurk Pix mokėjimą",
     "gerarpix.option.valor.name": "suma",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix kopijuoti ir įklijuoti",
     "gerarpix.paymentDescription": "Mokėjimo aprašymas",
     "gerarpix.error": "Kuriant Pix mokėjimą įvyko klaida, bandyk vėliau",
-
     "autorizar.name": "leidimai",
     "autorizar.description": "Tvarkyk jautrių komandų leidimus",
     "autorizar.sub.adicionar.name": "pridėti",

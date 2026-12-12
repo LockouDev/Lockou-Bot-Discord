@@ -11,18 +11,15 @@
     "common.downloadFailed": "Kunne ikke laste ned bildet som ble lastet opp",
     "common.waitTitle": "Vent litt",
     "common.busyImage": "Jeg holder allerede på med et annet bilde, vent litt og prøv igjen",
-
     "ping.name": "ping",
     "ping.description": "Sjekk pingen min!",
     "ping.reply": "Hei **{user}**, pingen min er `{ping}ms`",
-
     "porcentagem.name": "prosent",
     "porcentagem.description": "Finn Gamepass-prisen for å motta et beløp etter Roblox-gebyret på 30 %",
     "porcentagem.option.valor.name": "beløp",
     "porcentagem.option.valor.description": "Hvor mange Robux du vil motta",
     "porcentagem.invalid": "❌ Skriv inn et tall",
     "porcentagem.title": "Gamepass-pris for å motta {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Se avataren til en bruker",
     "avatar.option.usuario.name": "bruker",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Jeg fant ingen bruker med den ID-en",
     "avatar.title": "Avataren til {user}",
     "avatar.error": "Feil ved visning av avataren, prøv igjen senere",
-
     "banner.name": "banner",
     "banner.description": "Se banneret til en bruker",
     "banner.option.usuario.name": "bruker",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** har ikke noe banner",
     "banner.title": "Banneret til {user}",
     "banner.error": "Feil ved visning av banneret, prøv igjen senere",
-
     "converter.name": "konverter",
     "converter.description": "Konverter én valuta til en annen med dagens valutakurs",
     "converter.option.moeda_local.name": "til_valuta",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "Valuta-API-et er overbelastet, prøv igjen om noen sekunder",
     "converter.noQuote": "Kunne ikke hente valutakursen for denne valutaen",
     "converter.error": "Det oppstod en feil under henting av valutakursen",
-
     "devex.standardRate": "Standardkurs (0,0038)",
     "devex.us18Rate": "Verifisert USA 18+ (0,0054)",
     "devex.legacyRate": "Gammel saldo, før 5. sep. 2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Minimumet på 30 000 Robux er nådd, klar for utbetaling",
     "devex.robuxMissing": "gjenstår før utbetaling",
     "devex.headlineNote": "Verdi etter standardkursen, som gjelder for de fleste opptjente Robux",
-
+    "devex.option.imposto.name": "usa_skatt",
+    "devex.option.imposto.description": "Amerikansk skatt som Roblox holder tilbake fra DevEx (avhenger av landet ditt og skatteskjema)",
+    "devex.option.vendas.name": "usa_salg",
+    "devex.option.vendas.description": "Andelen av Robux-ene dine som kom fra amerikanske spillere (standard 100%)",
+    "devex.taxChoice.0": "0% · Amerikansk skaper med W-9 eller 0%-avtale",
+    "devex.taxChoice.10": "10% av salg i USA · skatteavtale",
+    "devex.taxChoice.15": "15% av salg i USA · skatteavtale",
+    "devex.taxChoice.30": "30% av salg i USA · ingen avtale (f.eks. Brasil)",
+    "devex.taxChoice.backup24": "24% av alt · manglende eller ugyldig skatteinformasjon",
+    "devex.taxOnUsSales": "Amerikansk skatt holdt tilbake: `{rate}` av `{share}` av inntektene (amerikanske spillere)",
+    "devex.taxOnTotal": "Amerikansk skatt holdt tilbake: `{rate}` av hele utbetalingen (manglende skatteinformasjon)",
+    "devex.taxReminder": "Roblox holder nå tilbake 0% til 30% amerikansk skatt på inntekter fra amerikanske spillere (Brasil: 30%, ingen avtale), bruk `{option}` for å ta den med",
     "procurar.name": "søk",
     "procurar.description": "Søk etter en spiller på Roblox!",
     "procurar.option.player.name": "spiller",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Spiller",
     "procurar.presence.studio": "I Studio",
     "procurar.error": "Det oppstod en feil under henting av informasjonen, prøv igjen senere",
-
     "roupa.name": "klær",
     "roupa.description": "Hent 2D-bildet av et klassisk Roblox-plagg",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE er ikke satt opp på serveren",
     "roupa.failed": "Kunne ikke hente dette plagget",
     "roupa.reason": "Årsak",
-
     "doar.name": "doner",
     "doar.description": "Måter å donere til Lockou på",
     "doar.title": "Donasjoner til Lockou",
     "doar.subtitle": "Klikk på knappene nedenfor for å kopiere Pix-nøklene",
-
     "ocr.name": "ocr",
     "ocr.description": "Les teksten fra et bilde eller en PDF",
     "ocr.option.imagem.name": "bilde",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Grensen for forespørsler til OCR.space er nådd, prøv igjen senere",
     "ocr.apiNoReason": "API-et sa ikke hvorfor",
     "ocr.apiHttp": "API-et returnerte HTTP {status}",
-
     "localizar.name": "lokaliser",
     "localizar.description": "Prøv å finne ut hvor et bilde ble tatt med GPS eller AI",
     "localizar.option.imagem.name": "bilde",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini sendte et svar som ikke kunne leses",
     "localizar.error.incomplete": "Gemini sendte ufullstendige posisjonsdata",
     "localizar.error.noAnalysis": "Gemini sendte ingen analyse av dette bildet",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Lag en Pix-betaling",
     "gerarpix.option.valor.name": "beløp",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix kopier og lim inn",
     "gerarpix.paymentDescription": "Beskrivelse av betalingen",
     "gerarpix.error": "Det oppstod en feil under opprettelsen av Pix-betalingen, prøv igjen senere",
-
     "autorizar.name": "autoriser",
     "autorizar.description": "Administrer tillatelser for sensitive kommandoer",
     "autorizar.sub.adicionar.name": "legg_til",

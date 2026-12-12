@@ -11,18 +11,15 @@
     "common.downloadFailed": "无法下载上传的图片",
     "common.waitTitle": "请稍等一下",
     "common.busyImage": "我正在处理另一张图片，请稍后再试",
-
     "ping.name": "ping",
     "ping.description": "查看我的延迟！",
     "ping.reply": "你好 **{user}**，我的延迟是 `{ping}ms`",
-
     "porcentagem.name": "百分比",
     "porcentagem.description": "计算扣除 30% 手续费后想到手某个数额所需的 Roblox Gamepass 价格",
     "porcentagem.option.valor.name": "数额",
     "porcentagem.option.valor.description": "你想到手多少 Robux",
     "porcentagem.invalid": "❌ 请输入一个数字",
     "porcentagem.title": "到手 {value} 所需的 Gamepass 价格",
-
     "avatar.name": "头像",
     "avatar.description": "查看用户的头像",
     "avatar.option.usuario.name": "用户",
@@ -32,7 +29,6 @@
     "avatar.notFound": "找不到这个 ID 对应的用户",
     "avatar.title": "{user} 的头像",
     "avatar.error": "显示头像时出错，请稍后再试",
-
     "banner.name": "横幅",
     "banner.description": "查看用户的横幅",
     "banner.option.usuario.name": "用户",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** 没有设置横幅",
     "banner.title": "{user} 的横幅",
     "banner.error": "显示横幅时出错，请稍后再试",
-
     "converter.name": "换算",
     "converter.description": "按当前汇率把一种货币换算成另一种",
     "converter.option.moeda_local.name": "目标货币",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "汇率 API 请求受限，请过几秒再试",
     "converter.noQuote": "无法获取这种货币的汇率",
     "converter.error": "获取汇率时出错了",
-
     "devex.standardRate": "标准汇率（0.0038）",
     "devex.us18Rate": "已验证的美国 18+（0.0054）",
     "devex.legacyRate": "旧余额，2025年9月5日之前（0.0035）",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "已达到 30,000 Robux 的最低额，可以提现了",
     "devex.robuxMissing": "距离可提现还差",
     "devex.headlineNote": "按标准汇率计算，适用于大部分赚取的 Robux",
-
+    "devex.option.imposto.name": "美国税",
+    "devex.option.imposto.description": "Roblox 从 DevEx 中预扣的美国税（取决于你的国家和税表）",
+    "devex.option.vendas.name": "美国销售",
+    "devex.option.vendas.description": "你的 Robux 中来自美国玩家的百分比（默认 100%）",
+    "devex.taxChoice.0": "0% · 持 W-9 的美国创作者或 0% 税收协定",
+    "devex.taxChoice.10": "10% 美国销售部分 · 税收协定",
+    "devex.taxChoice.15": "15% 美国销售部分 · 税收协定",
+    "devex.taxChoice.30": "30% 美国销售部分 · 无税收协定（如巴西）",
+    "devex.taxChoice.backup24": "24% 全部收入 · 税务信息缺失或无效",
+    "devex.taxOnUsSales": "预扣美国税：`{share}` 的收入扣 `{rate}`（美国玩家）",
+    "devex.taxOnTotal": "预扣美国税：整笔提现扣 `{rate}`（缺少税务信息）",
+    "devex.taxReminder": "Roblox 现在会对来自美国玩家的收入预扣 0% 至 30% 的美国税（巴西：30%，无协定），使用 `{option}` 将其计入",
     "procurar.name": "搜索",
     "procurar.description": "在 Roblox 上搜索玩家！",
     "procurar.option.player.name": "玩家",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "游戏中",
     "procurar.presence.studio": "在 Studio 中",
     "procurar.error": "获取信息时出错了，请稍后再试",
-
     "roupa.name": "服装",
     "roupa.description": "获取 Roblox 经典服装的 2D 图片",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "服务器上没有配置 COOKIE",
     "roupa.failed": "无法获取这件服装",
     "roupa.reason": "原因",
-
     "doar.name": "捐赠",
     "doar.description": "给 Lockou 捐赠的方式",
     "doar.title": "给 Lockou 捐赠",
     "doar.subtitle": "点击下面的按钮复制 Pix 密钥",
-
     "ocr.name": "ocr",
     "ocr.description": "识别图片或 PDF 中的文字",
     "ocr.option.imagem.name": "图片",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "已达到 OCR.space 的请求上限，请稍后再试",
     "ocr.apiNoReason": "API 没有说明原因",
     "ocr.apiHttp": "API 返回了 HTTP {status}",
-
     "localizar.name": "定位",
     "localizar.description": "通过 GPS 或 AI 尝试找出照片的拍摄地点",
     "localizar.option.imagem.name": "图片",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini 返回了无法读取的回复",
     "localizar.error.incomplete": "Gemini 返回的位置数据不完整",
     "localizar.error.noAnalysis": "Gemini 没有返回这张图片的分析结果",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "生成 Pix 付款",
     "gerarpix.option.valor.name": "金额",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix 复制粘贴码",
     "gerarpix.paymentDescription": "付款描述",
     "gerarpix.error": "生成 Pix 付款时出错了，请稍后再试",
-
     "autorizar.name": "授权",
     "autorizar.description": "管理敏感命令的权限",
     "autorizar.sub.adicionar.name": "添加",

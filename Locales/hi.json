@@ -11,18 +11,15 @@
     "common.downloadFailed": "भेजी गई इमेज डाउनलोड नहीं हो सकी",
     "common.waitTitle": "थोड़ा रुकिए",
     "common.busyImage": "मैं अभी एक दूसरी इमेज प्रोसेस कर रहा हूँ, थोड़ा रुककर फिर से कोशिश करें",
-
     "ping.name": "ping",
     "ping.description": "मेरा पिंग देखें!",
     "ping.reply": "हाय **{user}**, मेरा पिंग `{ping}ms` है",
-
     "porcentagem.name": "प्रतिशत",
     "porcentagem.description": "30% फ़ीस कटने के बाद तय रकम पाने के लिए Roblox Gamepass की कीमत जानें",
     "porcentagem.option.valor.name": "मूल्य",
     "porcentagem.option.valor.description": "आप कितने Robux पाना चाहते हैं",
     "porcentagem.invalid": "❌ कृपया कोई संख्या डालें",
     "porcentagem.title": "{value} पाने के लिए Gamepass की कीमत",
-
     "avatar.name": "अवतार",
     "avatar.description": "किसी यूज़र का अवतार देखें",
     "avatar.option.usuario.name": "यूज़र",
@@ -32,7 +29,6 @@
     "avatar.notFound": "मुझे इस ID वाला कोई यूज़र नहीं मिला",
     "avatar.title": "{user} का अवतार",
     "avatar.error": "अवतार दिखाने में एरर आया, बाद में फिर से कोशिश करें",
-
     "banner.name": "बैनर",
     "banner.description": "किसी यूज़र का बैनर देखें",
     "banner.option.usuario.name": "यूज़र",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** का कोई बैनर नहीं है",
     "banner.title": "{user} का बैनर",
     "banner.error": "बैनर दिखाने में एरर आया, बाद में फिर से कोशिश करें",
-
     "converter.name": "बदलें",
     "converter.description": "मौजूदा एक्सचेंज रेट से एक करेंसी को दूसरी में बदलें",
     "converter.option.moeda_local.name": "किस_करेंसी_में",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "एक्सचेंज रेट API की लिमिट पूरी हो गई है, कुछ सेकंड बाद फिर से कोशिश करें",
     "converter.noQuote": "इस करेंसी का एक्सचेंज रेट नहीं मिल सका",
     "converter.error": "एक्सचेंज रेट लाते समय एक एरर आया",
-
     "devex.standardRate": "स्टैंडर्ड रेट (0.0038)",
     "devex.us18Rate": "वेरिफ़ाइड US 18+ (0.0054)",
     "devex.legacyRate": "पुराना बैलेंस, 5 सितंबर 2025 से पहले (0.0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "30,000 Robux का न्यूनतम पूरा हुआ, कैश आउट के लिए तैयार",
     "devex.robuxMissing": "और चाहिए कैश आउट के लिए",
     "devex.headlineNote": "स्टैंडर्ड रेट पर मूल्य, जो ज़्यादातर Earned Robux पर लागू होता है",
-
+    "devex.option.imposto.name": "अमेरिकी_टैक्स",
+    "devex.option.imposto.description": "Roblox द्वारा DevEx से काटा जाने वाला अमेरिकी टैक्स (आपके देश और टैक्स फ़ॉर्म पर निर्भर)",
+    "devex.option.vendas.name": "अमेरिकी_बिक्री",
+    "devex.option.vendas.description": "आपके Robux का कितना प्रतिशत अमेरिकी खिलाड़ियों से आया (डिफ़ॉल्ट 100%)",
+    "devex.taxChoice.0": "0% · W-9 वाले अमेरिकी क्रिएटर या 0% टैक्स संधि",
+    "devex.taxChoice.10": "10% अमेरिकी बिक्री पर · टैक्स संधि",
+    "devex.taxChoice.15": "15% अमेरिकी बिक्री पर · टैक्स संधि",
+    "devex.taxChoice.30": "30% अमेरिकी बिक्री पर · कोई संधि नहीं (जैसे ब्राज़ील)",
+    "devex.taxChoice.backup24": "24% पूरी राशि पर · टैक्स जानकारी नहीं या अमान्य",
+    "devex.taxOnUsSales": "काटा गया अमेरिकी टैक्स: कमाई के `{share}` पर `{rate}` (अमेरिकी खिलाड़ी)",
+    "devex.taxOnTotal": "काटा गया अमेरिकी टैक्स: पूरे भुगतान पर `{rate}` (टैक्स जानकारी नहीं)",
+    "devex.taxReminder": "Roblox अब अमेरिकी खिलाड़ियों से हुई कमाई पर 0% से 30% अमेरिकी टैक्स काटता है (ब्राज़ील: 30%, कोई संधि नहीं), इसे जोड़ने के लिए `{option}` इस्तेमाल करें",
     "procurar.name": "खोजें",
     "procurar.description": "Roblox पर किसी खिलाड़ी को खोजें!",
     "procurar.option.player.name": "खिलाड़ी",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "खेल रहा है",
     "procurar.presence.studio": "Studio में",
     "procurar.error": "जानकारी लाते समय एक एरर आया, बाद में फिर से कोशिश करें",
-
     "roupa.name": "कपड़े",
     "roupa.description": "Roblox के किसी क्लासिक कपड़े की 2D इमेज पाएँ",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "सर्वर पर COOKIE सेट नहीं है",
     "roupa.failed": "यह कपड़ा नहीं लाया जा सका",
     "roupa.reason": "कारण",
-
     "doar.name": "दान",
     "doar.description": "Lockou को दान देने के तरीके",
     "doar.title": "Lockou के लिए दान",
     "doar.subtitle": "Pix कीज़ कॉपी करने के लिए नीचे दिए बटन पर क्लिक करें",
-
     "ocr.name": "ocr",
     "ocr.description": "किसी इमेज या PDF से टेक्स्ट पढ़ें",
     "ocr.option.imagem.name": "इमेज",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "OCR.space की रिक्वेस्ट लिमिट पूरी हो गई, बाद में फिर से कोशिश करें",
     "ocr.apiNoReason": "API ने कारण नहीं बताया",
     "ocr.apiHttp": "API ने HTTP {status} लौटाया",
-
     "localizar.name": "लोकेशन",
     "localizar.description": "GPS या AI से पता लगाने की कोशिश करें कि फ़ोटो कहाँ ली गई थी",
     "localizar.option.imagem.name": "इमेज",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini ने ऐसा जवाब दिया जो पढ़ा नहीं जा सका",
     "localizar.error.incomplete": "Gemini ने अधूरा लोकेशन डेटा लौटाया",
     "localizar.error.noAnalysis": "Gemini ने इस इमेज का कोई विश्लेषण नहीं लौटाया",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Pix पेमेंट बनाएँ",
     "gerarpix.option.valor.name": "राशि",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix कॉपी और पेस्ट",
     "gerarpix.paymentDescription": "पेमेंट का विवरण",
     "gerarpix.error": "Pix पेमेंट बनाते समय एक एरर आया, बाद में फिर से कोशिश करें",
-
     "autorizar.name": "अनुमति",
     "autorizar.description": "संवेदनशील कमांड्स की अनुमतियाँ मैनेज करें",
     "autorizar.sub.adicionar.name": "जोड़ें",

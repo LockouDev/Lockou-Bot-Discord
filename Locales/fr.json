@@ -11,18 +11,15 @@
     "common.downloadFailed": "Impossible de télécharger l'image envoyée",
     "common.waitTitle": "Un instant",
     "common.busyImage": "Je traite déjà une autre image, patiente un peu et réessaie",
-
     "ping.name": "ping",
     "ping.description": "Regarde mon ping !",
     "ping.reply": "Salut **{user}**, mon ping est de `{ping}ms`",
-
     "porcentagem.name": "pourcentage",
     "porcentagem.description": "Trouve le prix du Gamepass Roblox pour recevoir un montant après la taxe de 30 %",
     "porcentagem.option.valor.name": "valeur",
     "porcentagem.option.valor.description": "Combien de Robux tu veux recevoir",
     "porcentagem.invalid": "❌ Indique une valeur numérique",
     "porcentagem.title": "Prix du Gamepass pour recevoir {value}",
-
     "avatar.name": "avatar",
     "avatar.description": "Affiche l'avatar d'un utilisateur",
     "avatar.option.usuario.name": "utilisateur",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Je n'ai trouvé aucun utilisateur avec cet ID",
     "avatar.title": "Avatar de {user}",
     "avatar.error": "Erreur lors de l'affichage de l'avatar, réessaie plus tard",
-
     "banner.name": "bannière",
     "banner.description": "Affiche la bannière d'un utilisateur",
     "banner.option.usuario.name": "utilisateur",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** n'a pas de bannière",
     "banner.title": "Bannière de {user}",
     "banner.error": "Erreur lors de l'affichage de la bannière, réessaie plus tard",
-
     "converter.name": "convertir",
     "converter.description": "Convertit une devise en une autre au taux de change actuel",
     "converter.option.moeda_local.name": "devise_cible",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "L'API des taux de change est limitée, réessaie dans quelques secondes",
     "converter.noQuote": "Impossible d'obtenir le taux de change de cette devise",
     "converter.error": "Une erreur s'est produite lors de la récupération du taux de change",
-
     "devex.standardRate": "Taux standard (0,0038)",
     "devex.us18Rate": "États-Unis 18+ vérifié (0,0054)",
     "devex.legacyRate": "Ancien solde, avant le 5 sept. 2025 (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Minimum de 30 000 Robux atteint, prêt à retirer",
     "devex.robuxMissing": "restants avant de pouvoir retirer",
     "devex.headlineNote": "Valeur au taux standard, qui s'applique à la plupart des Robux gagnés",
-
+    "devex.option.imposto.name": "impot_usa",
+    "devex.option.imposto.description": "Impôt américain retenu par Roblox sur le DevEx (selon ton pays et ton formulaire fiscal)",
+    "devex.option.vendas.name": "ventes_usa",
+    "devex.option.vendas.description": "Pourcentage de tes Robux venant de joueurs américains (100% par défaut)",
+    "devex.taxChoice.0": "0% · Créateur américain avec W-9 ou convention à 0%",
+    "devex.taxChoice.10": "10% sur les ventes aux USA · convention fiscale",
+    "devex.taxChoice.15": "15% sur les ventes aux USA · convention fiscale",
+    "devex.taxChoice.30": "30% sur les ventes aux USA · sans convention (ex. : Brésil)",
+    "devex.taxChoice.backup24": "24% sur tout · infos fiscales manquantes ou invalides",
+    "devex.taxOnUsSales": "Impôt américain retenu : `{rate}` sur `{share}` des gains (joueurs américains)",
+    "devex.taxOnTotal": "Impôt américain retenu : `{rate}` sur tout le paiement (infos fiscales manquantes)",
+    "devex.taxReminder": "Roblox retient désormais de 0% à 30% d'impôt américain sur les gains venant de joueurs américains (Brésil : 30%, sans convention), utilise `{option}` pour l'inclure",
     "procurar.name": "rechercher",
     "procurar.description": "Recherche un joueur sur Roblox !",
     "procurar.option.player.name": "joueur",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "En jeu",
     "procurar.presence.studio": "Dans Studio",
     "procurar.error": "Une erreur s'est produite lors de la récupération des infos, réessaie plus tard",
-
     "roupa.name": "vêtement",
     "roupa.description": "Récupère l'image 2D d'un vêtement classique Roblox",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE n'est pas configuré sur le serveur",
     "roupa.failed": "Impossible de récupérer ce vêtement",
     "roupa.reason": "Raison",
-
     "doar.name": "faire-un-don",
     "doar.description": "Les moyens de faire un don à Lockou",
     "doar.title": "Dons à Lockou",
     "doar.subtitle": "Clique sur les boutons ci-dessous pour copier les clés Pix",
-
     "ocr.name": "ocr",
     "ocr.description": "Lit le texte d'une image ou d'un PDF",
     "ocr.option.imagem.name": "image",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Limite de requêtes OCR.space atteinte, réessaie plus tard",
     "ocr.apiNoReason": "L'API n'a pas donné de raison",
     "ocr.apiHttp": "L'API a renvoyé HTTP {status}",
-
     "localizar.name": "localiser",
     "localizar.description": "Essaie de trouver où une photo a été prise grâce au GPS ou à l'IA",
     "localizar.option.imagem.name": "image",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini a renvoyé une réponse illisible",
     "localizar.error.incomplete": "Gemini a renvoyé des données de position incomplètes",
     "localizar.error.noAnalysis": "Gemini n'a renvoyé aucune analyse pour cette image",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Génère un paiement Pix",
     "gerarpix.option.valor.name": "montant",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix copier-coller",
     "gerarpix.paymentDescription": "Description du paiement",
     "gerarpix.error": "Une erreur s'est produite lors de la génération du paiement Pix, réessaie plus tard",
-
     "autorizar.name": "autoriser",
     "autorizar.description": "Gère les permissions des commandes sensibles",
     "autorizar.sub.adicionar.name": "ajouter",

@@ -75,6 +75,13 @@
 - Para testar outro idioma no Discord: trocar o idioma do app (ex.: inglês → `/search`)
 - `/devex` não tem nome traduzido (continua `/devex` em todos os idiomas, de propósito)
 
+## /devex: imposto dos EUA e layout novo (2026-12-12)
+- Fonte: create.roblox.com/docs/pt-br/production/monetization/tax-information. DevEx é royalty; criador de fora dos EUA com formulário válido paga 0% a 30% só sobre a parte vinda de jogadores dos EUA (Brasil 30%, sem tratado); sem informação fiscal válida 24% sobre o saque inteiro; criador dos EUA com W-9 válido 0%
+- Opções novas: `imposto_eua` (0, 10, 15, 30, backup24) e `vendas_eua` (0-100, padrão 100). A taxa EUA 18+ sempre conta 100% como venda dos EUA. Imposto aplicado antes da taxa de -5 USD e da FX Fee
+- Sem `imposto_eua`, o embed mostra um lembrete do imposto
+- Layout: sem thumbnail, 3 taxas em campos não inline (uma linha curta cada, valor local · valor em dólar), barra de progresso numa linha própria, câmbio sem bandeira dentro de código. Feito para não quebrar no celular
+- Textos novos (`devex.option.*`, `devex.taxChoice.*`, `devex.tax*`) nos 32 idiomas
+
 ## Pendências
 - Dono testar no Discord: `/gerarpix` (cobrança real), `/devex` (embed novo), `/banner`, `/converter`, `/roupa` e os comandos com o Discord em outro idioma
 - Confirmar se a taxa fixa de -5 USD e a FX Fee do `/devex` ainda valem

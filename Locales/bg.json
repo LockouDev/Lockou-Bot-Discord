@@ -11,18 +11,15 @@
     "common.downloadFailed": "Не успях да изтегля каченото изображение",
     "common.waitTitle": "Изчакай малко",
     "common.busyImage": "Вече обработвам друго изображение, изчакай малко и опитай пак",
-
     "ping.name": "ping",
     "ping.description": "Провери моя пинг!",
     "ping.reply": "Здрасти, **{user}**, пингът ми е `{ping} ms`",
-
     "porcentagem.name": "процент",
     "porcentagem.description": "Виж каква цена на Roblox Gamepass ти трябва, за да получиш сума след таксата от 30%",
     "porcentagem.option.valor.name": "стойност",
     "porcentagem.option.valor.description": "Колко Robux искаш да получиш",
     "porcentagem.invalid": "❌ Въведи числова стойност",
     "porcentagem.title": "Цена на Gamepass, за да получиш {value}",
-
     "avatar.name": "аватар",
     "avatar.description": "Виж аватара на потребител",
     "avatar.option.usuario.name": "потребител",
@@ -32,7 +29,6 @@
     "avatar.notFound": "Не намерих потребител с това ID",
     "avatar.title": "Аватар на {user}",
     "avatar.error": "Грешка при показването на аватара, опитай пак по-късно",
-
     "banner.name": "банер",
     "banner.description": "Виж банера на потребител",
     "banner.option.usuario.name": "потребител",
@@ -43,7 +39,6 @@
     "banner.none": "**{user}** няма банер",
     "banner.title": "Банер на {user}",
     "banner.error": "Грешка при показването на банера, опитай пак по-късно",
-
     "converter.name": "конвертиране",
     "converter.description": "Конвертирай една валута в друга по текущия курс",
     "converter.option.moeda_local.name": "към_валута",
@@ -59,7 +54,6 @@
     "converter.rateLimited": "API-то за курсове достигна лимита на заявки, опитай пак след няколко секунди",
     "converter.noQuote": "Не успях да взема курса за тази валута",
     "converter.error": "Възникна грешка при взимането на курса",
-
     "devex.standardRate": "Стандартен курс (0,0038)",
     "devex.us18Rate": "Потвърдени САЩ 18+ (0,0054)",
     "devex.legacyRate": "Стар баланс, преди 5 септември 2025 г. (0,0035)",
@@ -74,7 +68,18 @@
     "devex.minimumReached": "Минимумът от 30 000 Robux е достигнат, готово за изплащане",
     "devex.robuxMissing": "остават до изплащане",
     "devex.headlineNote": "Стойност по стандартния курс, който важи за повечето спечелени Robux",
-
+    "devex.option.imposto.name": "данък_сащ",
+    "devex.option.imposto.description": "Данък на САЩ, който Roblox удържа от DevEx (зависи от държавата и данъчния ти формуляр)",
+    "devex.option.vendas.name": "продажби_сащ",
+    "devex.option.vendas.description": "Процент от твоите Robux, дошъл от играчи от САЩ (по подразбиране 100%)",
+    "devex.taxChoice.0": "0% · създател от САЩ с W-9 или спогодба с 0%",
+    "devex.taxChoice.10": "10% върху продажбите в САЩ · данъчна спогодба",
+    "devex.taxChoice.15": "15% върху продажбите в САЩ · данъчна спогодба",
+    "devex.taxChoice.30": "30% върху продажбите в САЩ · без спогодба (напр. Бразилия)",
+    "devex.taxChoice.backup24": "24% върху всичко · липсваща или невалидна данъчна информация",
+    "devex.taxOnUsSales": "Удържан данък на САЩ: `{rate}` върху `{share}` от приходите (играчи от САЩ)",
+    "devex.taxOnTotal": "Удържан данък на САЩ: `{rate}` върху цялото изплащане (липсва данъчна информация)",
+    "devex.taxReminder": "Roblox вече удържа от 0% до 30% данък на САЩ върху приходите от играчи от САЩ (Бразилия: 30%, без спогодба), използвай `{option}`, за да го включиш",
     "procurar.name": "търсене",
     "procurar.description": "Потърси играч в Roblox!",
     "procurar.option.player.name": "играч",
@@ -100,7 +105,6 @@
     "procurar.presence.playing": "Играе",
     "procurar.presence.studio": "В Studio",
     "procurar.error": "Възникна грешка при взимането на информацията, опитай пак по-късно",
-
     "roupa.name": "дреха",
     "roupa.description": "Вземи 2D изображението на класическа дреха от Roblox",
     "roupa.option.id.name": "id",
@@ -119,12 +123,10 @@
     "roupa.cookieMissing": "COOKIE не е настроен на сървъра",
     "roupa.failed": "Не успях да взема тази дреха",
     "roupa.reason": "Причина",
-
     "doar.name": "дарение",
     "doar.description": "Начини да направиш дарение на Lockou",
     "doar.title": "Дарения за Lockou",
     "doar.subtitle": "Натисни бутоните по-долу, за да копираш Pix ключовете",
-
     "ocr.name": "ocr",
     "ocr.description": "Прочети текста от изображение или PDF",
     "ocr.option.imagem.name": "изображение",
@@ -144,7 +146,6 @@
     "ocr.rateLimited": "Достигнат е лимитът на заявки към OCR.space, опитай пак по-късно",
     "ocr.apiNoReason": "API-то не каза защо",
     "ocr.apiHttp": "API-то върна HTTP {status}",
-
     "localizar.name": "локализирай",
     "localizar.description": "Опитай да разбереш къде е направена снимка чрез GPS или ИИ",
     "localizar.option.imagem.name": "снимка",
@@ -185,7 +186,6 @@
     "localizar.error.badResponse": "Gemini върна отговор, който не може да се прочете",
     "localizar.error.incomplete": "Gemini върна непълни данни за местоположението",
     "localizar.error.noAnalysis": "Gemini не върна анализ за това изображение",
-
     "gerarpix.name": "pix",
     "gerarpix.description": "Създай плащане чрез Pix",
     "gerarpix.option.valor.name": "сума",
@@ -199,7 +199,6 @@
     "gerarpix.copyPaste": "Pix копирай и постави",
     "gerarpix.paymentDescription": "Описание на плащането",
     "gerarpix.error": "Възникна грешка при създаването на Pix плащането, опитай пак по-късно",
-
     "autorizar.name": "разрешения",
     "autorizar.description": "Управлявай разрешенията за чувствителни команди",
     "autorizar.sub.adicionar.name": "добави",
