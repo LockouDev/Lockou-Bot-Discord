@@ -1,17 +1,18 @@
-﻿import {
+import {
     InteractionContextType,
     SlashCommandBuilder,
     EmbedBuilder,
     AttachmentBuilder,
-    ApplicationIntegrationType
+    ApplicationIntegrationType,
+    MessageFlags,
 } from 'discord.js';
+import { Localize, T } from '../../Services/I18n';
 
 const Command = {
 
-    data: new SlashCommandBuilder()
-
+    data: Localize(new SlashCommandBuilder()
         .setName('porcentagem')
-        .setDescription('Veja o resultado de uma porcentagem em 70% para colocar em uma Gamepass do Roblox')
+        .setDescription('Descubra o preço da Gamepass do Roblox para receber um valor depois da taxa de 30%'), 'porcentagem')
         .setIntegrationTypes(
             ApplicationIntegrationType.GuildInstall,
             ApplicationIntegrationType.UserInstall
@@ -22,9 +23,9 @@ const Command = {
             InteractionContextType.PrivateChannel
         )
         .addStringOption(Option =>
-            Option
+            Localize(Option
                 .setName('valor')
-                .setDescription('Valor para converter com a porcentagem')
+                .setDescription('Quantos Robux você quer receber'), 'porcentagem.option.valor')
                 .setRequired(true)),
 
     async run(Client: any, Interaction: any) {
@@ -36,8 +37,8 @@ const Command = {
 
             return Interaction.reply({
 
-                content: '❌ Por favor, insira um valor numérico',
-                ephemeral: true,
+                content: T(Interaction.locale, 'porcentagem.invalid'),
+                flags: MessageFlags.Ephemeral,
 
             });
 
@@ -48,8 +49,8 @@ const Command = {
         const Embed = new EmbedBuilder()
 
             .setColor('#98F768')
-            .setTitle(`70% de ${Valor}`)
-            .setDescription(`${Resultado}`);
+            .setTitle(T(Interaction.locale, 'porcentagem.title', { value: Valor.toLocaleString(Interaction.locale) }))
+            .setDescription(`<:Robux:1311957287178469447> **${Resultado.toLocaleString(Interaction.locale)}**`);
 
         await Interaction.reply({ embeds: [Embed] });
 

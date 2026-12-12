@@ -1,4 +1,5 @@
 import type SharpType from 'sharp';
+import { LocalizedError } from './I18n';
 
 // O sharp ocupa ~16 MB, então só é carregado quando alguém usa /ocr ou /localizar
 let SharpModule: typeof SharpType | null = null;
@@ -42,12 +43,12 @@ export async function downloadImage(url: string): Promise<Buffer> {
     const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
 
     if (!response.ok || !response.body) {
-        throw new Error('Não foi possível baixar a imagem enviada');
+        throw new LocalizedError('common.downloadFailed');
     }
 
     if (Number(response.headers.get('Content-Length')) > MAX_IMAGE_BYTES) {
         await response.body.cancel();
-        throw new Error('Envie um arquivo de até 10 MB');
+        throw new LocalizedError('common.fileTooBig');
     }
 
     const reader = response.body.getReader();
@@ -66,7 +67,7 @@ export async function downloadImage(url: string): Promise<Buffer> {
 
             if (size > MAX_IMAGE_BYTES) {
                 await reader.cancel();
-                throw new Error('Envie um arquivo de até 10 MB');
+                throw new LocalizedError('common.fileTooBig');
             }
 
             chunks.push(chunk.value);

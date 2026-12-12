@@ -20,7 +20,7 @@ const Root = Path.resolve(import.meta.dir, '..');
 const Config: DeployConfig = JSON.parse(Fs.readFileSync(Path.join(Root, 'deploy.json'), 'utf-8'));
 
 // O que vai para o servidor. Registro/ fica de fora porque guarda as autorizações reais do servidor
-const ManagedDirs = ['Commands', 'Events', 'Handler', 'Services', 'Utils'];
+const ManagedDirs = ['Commands', 'Events', 'Handler', 'Services', 'Utils', 'Locales'];
 const ManagedFiles = ['index.ts', 'config.ts', 'ecosystem.config.cjs', 'package.json', 'tsconfig.json', 'requirements.txt', '.env'];
 const IgnoredParts = new Set(['__pycache__', 'node_modules']);
 const IgnoredExtensions = new Set(['.pyc']);

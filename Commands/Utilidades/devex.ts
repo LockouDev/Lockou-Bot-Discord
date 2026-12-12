@@ -1,4 +1,4 @@
-﻿import 'dotenv/config';
+import 'dotenv/config';
 import {
     InteractionContextType,
     SlashCommandBuilder,
@@ -6,6 +6,7 @@ import {
     ApplicationIntegrationType,
     MessageFlags,
 } from 'discord.js';
+import { T, TryT } from '../../Services/I18n';
 
 
 const ExchangeCache: Map<string, { rate: number, timestamp: number }> = new Map();
@@ -77,20 +78,6 @@ const Translations: Record<string, Record<string, string>> = {
         tax: 'Tax',
         enabled: 'Enabled',
         devExCalculator: 'Roblox DevEx Calculator',
-        standardRate: 'Standard rate (0.0038)',
-        us18Rate: 'Verified US 18+ (0.0054)',
-        legacyRate: 'Legacy balance, before Sep 5, 2025 (0.0035)',
-        minimumNote: 'Minimum to cash out: 30,000 Earned Robux',
-        belowMinimum: 'Below the 30,000 Earned Robux minimum to cash out',
-        us18Note: 'US 18+: only purchases by age-verified US players in eligible experiences',
-        standardShort: 'Standard',
-        us18Short: 'US 18+',
-        legacyShort: 'Legacy',
-        earnedRobux: 'Earned Robux',
-        exchangeRateLabel: 'Exchange rate',
-        minimumReached: '30,000 Robux minimum reached, ready to cash out',
-        robuxMissing: 'left to cash out',
-        headlineNote: 'Value at the standard rate, which applies to most Earned Robux',
     },
     'es-ES': {
         exchangeSelected: 'Cambio Seleccionado:',
@@ -223,20 +210,6 @@ const Translations: Record<string, Record<string, string>> = {
         tax: 'Taxa',
         enabled: 'Ativada',
         devExCalculator: 'Calculadora DevEx do Roblox',
-        standardRate: 'Taxa padrão (0,0038)',
-        us18Rate: 'EUA 18+ verificados (0,0054)',
-        legacyRate: 'Saldo antigo, antes de 05/09/2025 (0,0035)',
-        minimumNote: 'Mínimo para sacar: 30.000 Robux Ganhos',
-        belowMinimum: 'Abaixo do mínimo de 30.000 Robux Ganhos para sacar',
-        us18Note: 'EUA 18+: só compras de jogadores dos EUA com idade verificada em jogos elegíveis',
-        standardShort: 'Padrão',
-        us18Short: 'EUA 18+',
-        legacyShort: 'Antiga',
-        earnedRobux: 'Robux Ganhos',
-        exchangeRateLabel: 'Câmbio usado',
-        minimumReached: 'Mínimo de 30.000 Robux atingido, já dá para sacar',
-        robuxMissing: 'faltando para sacar',
-        headlineNote: 'Valor na taxa padrão, a que vale para a maioria dos Robux Ganhos',
     },
     ro: {
         exchangeSelected: 'Schimb Valutar Selectat:',
@@ -436,7 +409,12 @@ function GetTranslation(Locale: string, Key: string): string {
 
     const Lang = Locale.split('-')[0];
 
-    return Translations[Locale]?.[Key] || Translations[Lang]?.[Key] || Translations['en-US'][Key] || Key;
+    return Translations[Locale]?.[Key]
+        || TryT(Locale, `devex.${Key}`)
+        || Translations[Lang]?.[Key]
+        || T(Locale, `devex.${Key}`) !== `devex.${Key}` && T(Locale, `devex.${Key}`)
+        || Translations['en-US'][Key]
+        || Key;
 
 }
 

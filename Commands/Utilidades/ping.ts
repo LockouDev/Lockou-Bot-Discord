@@ -1,4 +1,4 @@
-﻿import {
+import {
     ApplicationIntegrationType,
     ColorResolvable,
     EmbedBuilder,
@@ -7,10 +7,11 @@
 } from 'discord.js';
 import Config from '../../config';
 
+import { Localize, T } from '../../Services/I18n';
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('ping')
-        .setDescription('Veja o meu ping!')
+        .setDescription('Veja o meu ping!'), 'ping')
         .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(
             InteractionContextType.Guild,
@@ -25,7 +26,7 @@ const Command = {
                 name: Client.user.username,
                 iconURL: Client.user.displayAvatarURL(),
             })
-            .setDescription(`Olá **${Interaction.user.username}**, meu ping está em \`${Client.ws.ping}ms\``);
+            .setDescription(T(Interaction.locale, 'ping.reply', { user: Interaction.user.username, ping: Client.ws.ping }));
 
         await Interaction.reply({ embeds: [Embed] });
     },

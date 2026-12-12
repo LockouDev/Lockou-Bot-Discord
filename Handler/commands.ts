@@ -1,4 +1,4 @@
-﻿import 'dotenv/config';
+import 'dotenv/config';
 import { REST, Routes, Collection } from 'discord.js';
 import { promises as Fs } from 'node:fs';
 import Path from 'node:path';
@@ -133,7 +133,10 @@ async function SyncCommands(
     try {
         console.log(`[COMMANDS] Sincronizando comandos ${Scope}...`);
 
-        const ExistingCommands = (await Rest.get(Route)) as Array<Record<string, any>>;
+        // with_localizations faz o Discord devolver as traduções para comparar
+        const ExistingCommands = (await Rest.get(Route, {
+            query: new URLSearchParams({ with_localizations: 'true' }),
+        })) as Array<Record<string, any>>;
         const ToRegister: CommandData[] = [];
         const ToUpdate: CommandData[] = [];
         const ToDelete = [...ExistingCommands];
@@ -181,10 +184,16 @@ function AreCommandsEqual(Current: CommandData, Next: CommandData): boolean {
     return JSON.stringify(NormalizeCommandData(Current)) === JSON.stringify(NormalizeCommandData(Next));
 }
 
+function NormalizeLocalizations(Value: Record<string, string> | null | undefined): Record<string, string> {
+    return Object.fromEntries(Object.entries(Value ?? {}).sort(([A], [B]) => A.localeCompare(B)));
+}
+
 function NormalizeCommandData(Command: CommandData): CommandData {
     return {
         name: Command.name,
         description: Command.description,
+        name_localizations: NormalizeLocalizations(Command.name_localizations),
+        description_localizations: NormalizeLocalizations(Command.description_localizations),
         options: NormalizeOptions(Command.options ?? []),
     };
 }
@@ -197,12 +206,18 @@ function NormalizeOptions(Options: CommandData[]): CommandData[] {
                 name: Option.name,
                 description: Option.description,
                 required: Boolean(Option.required),
+                name_localizations: NormalizeLocalizations(Option.name_localizations),
+                description_localizations: NormalizeLocalizations(Option.description_localizations),
             };
 
             if (Option.choices) {
-                Normalized.choices = [...Option.choices].sort((A, B) =>
-                    A.name.localeCompare(B.name),
-                );
+                Normalized.choices = [...Option.choices]
+                    .map((Choice) => ({
+                        name: Choice.name,
+                        value: Choice.value,
+                        name_localizations: NormalizeLocalizations(Choice.name_localizations),
+                    }))
+                    .sort((A, B) => A.name.localeCompare(B.name));
             }
 
             if (Option.options?.length > 0) {

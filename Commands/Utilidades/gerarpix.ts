@@ -9,6 +9,7 @@ import {
 } from 'discord.js';
 import Fs from 'node:fs';
 import Path from 'node:path';
+import { Localize, T } from '../../Services/I18n';
 
 type Authorization = {
     userId: string;
@@ -34,9 +35,9 @@ function LoadAuthorizations(): Authorization[] {
 }
 
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('gerarpix')
-        .setDescription('Gerar pix')
+        .setDescription('Gerar pix'), 'gerarpix')
         .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(
             InteractionContextType.Guild,
@@ -44,19 +45,20 @@ const Command = {
             InteractionContextType.PrivateChannel,
         )
         .addNumberOption((Option) =>
-            Option
+            Localize(Option
                 .setName('valor')
-                .setDescription('Valor em Real Brasileiro')
+                .setDescription('Valor em Real Brasileiro'), 'gerarpix.option.valor')
                 .setRequired(true),
         )
         .addStringOption((Option) =>
-            Option
+            Localize(Option
                 .setName('descricao')
-                .setDescription('Descrição do PIX')
+                .setDescription('Descrição do PIX'), 'gerarpix.option.descricao')
                 .setRequired(true),
         ),
 
     async run(_client: any, Interaction: any) {
+        const Locale: string = Interaction.locale;
         const BotOwnerId = process.env.BOT_OWNER;
         const Authorizations = LoadAuthorizations();
 
@@ -71,9 +73,9 @@ const Command = {
         if (!IsAuthorized) {
             const Embed = new EmbedBuilder()
                 .setColor('Red')
-                .setTitle('Acesso negado')
+                .setTitle(T(Locale, 'common.accessDenied'))
                 .setDescription(
-                    'Você não está autorizado(a) a usar este comando, solicite permissão ao dono do bot',
+                    T(Locale, 'common.notAuthorized'),
                 );
 
             await Interaction.reply({ embeds: [Embed], flags: MessageFlags.Ephemeral });
@@ -83,7 +85,7 @@ const Command = {
         const Amount = Interaction.options.getNumber('valor');
         if (!Amount || Amount <= 0) {
             await Interaction.reply({
-                content: 'O valor deve ser maior que zero',
+                content: T(Locale, 'gerarpix.positive'),
                 flags: MessageFlags.Ephemeral,
             });
             return;
@@ -92,7 +94,7 @@ const Command = {
         const Description = Interaction.options.getString('descricao');
         if (!Description) {
             await Interaction.reply({
-                content: 'Descrição inválida',
+                content: T(Locale, 'gerarpix.invalidDescription'),
                 flags: MessageFlags.Ephemeral,
             });
             return;
@@ -102,7 +104,7 @@ const Command = {
         const PayerEmail = process.env.MERCADO_PAGO_EMAIL;
         if (!AccessToken || !PayerEmail) {
             await Interaction.reply({
-                content: 'Credenciais do Mercado Pago não configuradas no .env',
+                content: T(Locale, 'gerarpix.credentialsMissing'),
                 flags: MessageFlags.Ephemeral,
             });
             return;
@@ -145,11 +147,11 @@ const Command = {
             const Attachment = new AttachmentBuilder(QrCodeBuffer, { name: 'qrcode.png' });
             const Embed = new EmbedBuilder()
                 .setColor('#4DB6AC')
-                .setTitle(`Valor: R$ ${Amount.toFixed(2)}`)
-                .setDescription(`PIX Copiar e Colar\n\`\`\`${CopyPasteCode}\`\`\``)
+                .setTitle(T(Locale, 'gerarpix.title', { amount: Amount.toLocaleString(Locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))
+                .setDescription(`${T(Locale, 'gerarpix.copyPaste')}\n\`\`\`${CopyPasteCode}\`\`\``)
                 .addFields([
                     {
-                        name: 'Descrição do Pagamento',
+                        name: T(Locale, 'gerarpix.paymentDescription'),
                         value: `\`\`${Description}\`\``,
                         inline: false,
                     },
@@ -161,13 +163,13 @@ const Command = {
             console.error('[GERARPIX] Falha ao gerar pagamento PIX:', Error);
             if (Interaction.deferred || Interaction.replied) {
                 await Interaction.editReply({
-                    content: 'Ocorreu um erro ao gerar o pagamento via PIX, tente novamente mais tarde',
+                    content: T(Locale, 'gerarpix.error'),
                 });
                 return;
             }
 
             await Interaction.reply({
-                content: 'Ocorreu um erro ao gerar o pagamento via PIX, tente novamente mais tarde',
+                content: T(Locale, 'gerarpix.error'),
                 flags: MessageFlags.Ephemeral,
             });
         }

@@ -1,4 +1,5 @@
-﻿import { InteractionContextType, EmbedBuilder, SlashCommandBuilder, ApplicationIntegrationType, MessageFlags } from 'discord.js';
+import { InteractionContextType, EmbedBuilder, SlashCommandBuilder, ApplicationIntegrationType, MessageFlags } from 'discord.js';
+import { Localize, T } from '../../Services/I18n';
 
 const RobloxCookie = process.env.COOKIE?.trim() ?? null;
 const UserAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36';
@@ -104,51 +105,52 @@ async function FetchLegacyCount(Url: string): Promise<number | null> {
   }
 }
 
-function FormatCount(Count: number | null | undefined, Enabled: boolean | undefined): string {
+function FormatCount(Locale: string, Count: number | null | undefined, Enabled: boolean | undefined): string {
   if (Enabled === false) {
-    return 'Oculto';
+    return T(Locale, 'procurar.hidden');
   }
 
   if (typeof Count !== 'number' || !Number.isFinite(Count)) {
     return 'N/A';
   }
 
-  return Count.toLocaleString('pt-BR');
+  return Count.toLocaleString(Locale);
 }
 
-function FormatSubscription(Header: ProfileHeader | null): string {
+function FormatSubscription(Locale: string, Header: ProfileHeader | null): string {
   if (!Header) {
     return 'N/A';
   }
 
   if (Header.isRobloxPlus) {
-    return `${ConfirmEmoji} Sim`;
+    return `${ConfirmEmoji} ${T(Locale, 'common.yes')}`;
   }
 
   if (Header.isPremium) {
-    return `${ConfirmEmoji} Premium antigo`;
+    return `${ConfirmEmoji} ${T(Locale, 'procurar.legacyPremium')}`;
   }
 
-  return `${DeclineEmoji} Não`;
+  return `${DeclineEmoji} ${T(Locale, 'common.no')}`;
 }
 
 const Command = {
 
-  data: new SlashCommandBuilder()
+  data: Localize(new SlashCommandBuilder()
     .setName('procurar')
-    .setDescription('Procurar um jogador no Roblox!')
+    .setDescription('Procurar um jogador no Roblox!'), 'procurar')
     .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
     .setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
     .addStringOption(Option =>
-      Option.setName('player')
-        .setDescription('Nickname do player')
+      Localize(Option.setName('player')
+        .setDescription('Nickname do player'), 'procurar.option.player')
         .setRequired(true)
     ),
 
   async run(_Client: any, Interaction: any): Promise<void> {
+    const Locale: string = Interaction.locale;
     const Player = Interaction.options.getString('player')?.trim();
     if (!Player) {
-      await Interaction.reply({ content: 'Nome de jogador inválido', flags: MessageFlags.Ephemeral });
+      await Interaction.reply({ content: T(Locale, 'procurar.invalidName'), flags: MessageFlags.Ephemeral });
       return;
     }
 
@@ -165,8 +167,8 @@ const Command = {
         await Interaction.editReply({
           embeds: [new EmbedBuilder()
             .setColor('#FB5151')
-            .setTitle('<:ContentDeleted:1315331180521979904> Usuário não encontrado')
-            .setDescription(`Parece que o jogador **${Player}** não existe no Roblox`)
+            .setTitle(`<:ContentDeleted:1315331180521979904> ${T(Locale, 'procurar.notFoundTitle')}`)
+            .setDescription(T(Locale, 'procurar.notFoundDescription', { player: Player }))
           ]
         });
         return;
@@ -206,31 +208,34 @@ const Command = {
       };
 
       const PresenceTexts: Record<number, string> = {
-        0: 'Offline', 1: 'Online', 2: 'Jogando', 3: 'No Studio'
+        0: T(Locale, 'procurar.presence.offline'),
+        1: T(Locale, 'procurar.presence.online'),
+        2: T(Locale, 'procurar.presence.playing'),
+        3: T(Locale, 'procurar.presence.studio'),
       };
 
       const PresenceIcon = PresenceIcons[PresenceType] ?? PresenceIcons[0];
-      const PresenceText = PresenceTexts[PresenceType] ?? 'Desconhecido';
+      const PresenceText = PresenceTexts[PresenceType] ?? T(Locale, 'common.unknown');
 
       const DisplayNameFormatted = Info.name === Info.displayName ? Info.name : `${Info.name} (${Info.displayName})`;
-      const BanStatus = Info.isBanned ? `${ConfirmEmoji} Sim` : `${DeclineEmoji} Não`;
+      const BanStatus = Info.isBanned ? `${ConfirmEmoji} ${T(Locale, 'common.yes')}` : `${DeclineEmoji} ${T(Locale, 'common.no')}`;
       const SubscriptionEmoji = !Header?.isRobloxPlus && Header?.isPremium ? PremiumEmoji : PlusEmoji;
       const AvatarUrl: string | undefined = Thumb?.data?.[0]?.imageUrl;
       const HeadshotUrl: string | undefined = Headshot?.data?.[0]?.imageUrl;
 
       const Embed = new EmbedBuilder()
         .setColor(Info.isBanned ? '#FB5151' : '#50FB5B')
-        .setAuthor({ name: `Perfil de ${Info.name}`, iconURL: 'https://img.icons8.com/ios11/200/FFFFFF/roblox.png' })
+        .setAuthor({ name: T(Locale, 'procurar.profileOf', { name: Info.name }), iconURL: 'https://img.icons8.com/ios11/200/FFFFFF/roblox.png' })
         .setTitle(`${PresenceIcon} ${DisplayNameFormatted}${Header?.isVerified ? ' ☑️' : ''}`)
         .setURL(`https://www.roblox.com/users/${UserId}/profile`)
         .setDescription(Info.description?.trim() || null)
         .addFields(
-          { name: '<:PlayerIcon:1315270644107182140> ID do Jogador', value: `\`${UserId}\``, inline: true },
-          { name: '<:ContentDeleted:1315331180521979904> Conta Banida', value: BanStatus, inline: true },
-          { name: `${SubscriptionEmoji} Roblox Plus`, value: FormatSubscription(Header), inline: true },
-          { name: '<:DateAccount:1315278306425438248> Data de Criação', value: `<t:${Math.floor(CreatedMs / 1000)}:d>`, inline: true },
-          { name: '<:CreatedAccount:1315277832871739413> Idade da Conta', value: `${Math.floor((Date.now() - CreatedMs) / 86400000).toLocaleString('pt-BR')} dias`, inline: true },
-          { name: `${PresenceIcon} Status`, value: PresenceText, inline: true },
+          { name: `<:PlayerIcon:1315270644107182140> ${T(Locale, 'procurar.playerId')}`, value: `\`${UserId}\``, inline: true },
+          { name: `<:ContentDeleted:1315331180521979904> ${T(Locale, 'procurar.banned')}`, value: BanStatus, inline: true },
+          { name: `${SubscriptionEmoji} ${T(Locale, 'procurar.robloxPlus')}`, value: FormatSubscription(Locale, Header), inline: true },
+          { name: `<:DateAccount:1315278306425438248> ${T(Locale, 'procurar.created')}`, value: `<t:${Math.floor(CreatedMs / 1000)}:d>`, inline: true },
+          { name: `<:CreatedAccount:1315277832871739413> ${T(Locale, 'procurar.accountAge')}`, value: T(Locale, 'procurar.days', { days: Math.floor((Date.now() - CreatedMs) / 86400000).toLocaleString(Locale) }), inline: true },
+          { name: `${PresenceIcon} ${T(Locale, 'procurar.status')}`, value: PresenceText, inline: true },
         )
         .setFooter({ text: DisplayNameFormatted, iconURL: HeadshotUrl })
         .setTimestamp();
@@ -241,9 +246,9 @@ const Command = {
 
       if (!Info.isBanned) {
         Embed.addFields(
-          { name: '<:Friends:1315278590685745205> Conexões', value: FormatCount(FriendsCount, Counts?.isFriendsCountEnabled), inline: true },
-          { name: '<:Followers:1315279069029601371> Seguidores', value: FormatCount(FollowersCount, Counts?.isFollowersCountEnabled), inline: true },
-          { name: '<:Following:1315280134244401204> Seguindo', value: FormatCount(FollowingsCount, Counts?.isFollowingsCountEnabled), inline: true },
+          { name: `<:Friends:1315278590685745205> ${T(Locale, 'procurar.connections')}`, value: FormatCount(Locale, FriendsCount, Counts?.isFriendsCountEnabled), inline: true },
+          { name: `<:Followers:1315279069029601371> ${T(Locale, 'procurar.followers')}`, value: FormatCount(Locale, FollowersCount, Counts?.isFollowersCountEnabled), inline: true },
+          { name: `<:Following:1315280134244401204> ${T(Locale, 'procurar.following')}`, value: FormatCount(Locale, FollowingsCount, Counts?.isFollowingsCountEnabled), inline: true },
         );
       }
 
@@ -251,7 +256,7 @@ const Command = {
     } catch (Error) {
       console.error('[PROCURAR] Erro ao buscar informações do jogador:', Error);
       await Interaction.editReply({
-        content: '<:Roblox:1314141291621126165> Ocorreu um erro ao buscar as informações, tente novamente mais tarde',
+        content: `<:Roblox:1314141291621126165> ${T(Locale, 'procurar.error')}`,
       });
     }
   }

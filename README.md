@@ -17,6 +17,7 @@ Perfis completos de jogadores, calculadora de DevEx com as taxas de 2026, roupas
 ![Gemini](https://img.shields.io/badge/Gemini-IA-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud-24%2F7-F80000?style=for-the-badge&logo=oracle&logoColor=white)
 ![PM2](https://img.shields.io/badge/PM2-online-2B037A?style=for-the-badge&logo=pm2&logoColor=white)
+![Idiomas](https://img.shields.io/badge/Idiomas-32-00B06F?style=for-the-badge&logo=googletranslate&logoColor=white)
 
 </div>
 
@@ -29,10 +30,42 @@ Perfis completos de jogadores, calculadora de DevEx com as taxas de 2026, roupas
 | ⚡ **Rápido de verdade** | Perfil completo de um jogador do Roblox em ~0,3 s, com uma única chamada à API de perfil |
 | 🪶 **Leve** | Roda com ~85 MB de RAM: só os comandos de barra, sem cache inútil, bibliotecas pesadas carregadas só quando alguém usa |
 | 🌍 **Em todo lugar** | Funciona em servidores, na DM do bot e instalado no perfil do usuário (User Install), até em grupos de mensagem |
-| 🗣️ **Fala a sua língua** | O `/devex` responde em 31 idiomas, de acordo com o idioma do seu Discord |
+| 🗣️ **Fala a sua língua** | Todos os comandos em 32 idiomas, com nomes, opções e respostas no idioma do Discord de cada pessoa |
 | 🛡️ **Não cai** | Reconecta sozinho se o Discord derrubar a sessão, ignora interações expiradas e responde automaticamente se um comando demorar |
 | 🔐 **Comandos protegidos** | Comandos sensíveis só funcionam para quem o dono autorizou |
 | 🚀 **Atualização instantânea** | Cada mudança vai para o servidor e reinicia o bot em ~8 segundos, com checagem de erro antes de enviar |
+
+---
+
+## 🌍 Fala 32 idiomas
+
+Cada pessoa vê o bot no idioma do próprio Discord, sem configurar nada: o nome dos comandos, as descrições, as opções e todas as respostas mudam sozinhos, e datas e números seguem o formato de cada país
+
+| Idioma | O `/procurar` vira | Jogador inexistente |
+|---|---|---|
+| 🇧🇷 Português | `/procurar` | Usuário não encontrado |
+| 🇺🇸 Inglês | `/search` | User not found |
+| 🇪🇸 Espanhol | `/buscar` | Usuario no encontrado |
+| 🇫🇷 Francês | `/rechercher` | Utilisateur introuvable |
+| 🇩🇪 Alemão | `/suchen` | Benutzer nicht gefunden |
+| 🇷🇺 Russo | `/поиск` | Пользователь не найден |
+| 🇯🇵 Japonês | `/検索` | ユーザーが見つかりません |
+| 🇰🇷 Coreano | `/검색` | 유저를 찾을 수 없어요 |
+| 🇨🇳 Chinês | `/搜索` | 未找到用户 |
+| 🇮🇳 Hindi | `/खोजें` | यूज़र नहीं मिला |
+
+<details>
+<summary><b>Ver os 32 idiomas</b></summary>
+
+<br>
+
+🇧🇷 Português · 🇺🇸 Inglês (EUA) · 🇬🇧 Inglês (Reino Unido) · 🇪🇸 Espanhol (Espanha) · 🌎 Espanhol (América Latina) · 🇫🇷 Francês · 🇮🇹 Italiano · 🇷🇴 Romeno · 🇩🇪 Alemão · 🇳🇱 Holandês · 🇩🇰 Dinamarquês · 🇳🇴 Norueguês · 🇸🇪 Sueco · 🇫🇮 Finlandês · 🇵🇱 Polonês · 🇨🇿 Tcheco · 🇭🇷 Croata · 🇭🇺 Húngaro · 🇱🇹 Lituano · 🇬🇷 Grego · 🇧🇬 Búlgaro · 🇷🇺 Russo · 🇺🇦 Ucraniano · 🇹🇷 Turco · 🇮🇩 Indonésio · 🇻🇳 Vietnamita · 🇮🇳 Hindi · 🇹🇭 Tailandês · 🇨🇳 Chinês simplificado · 🇹🇼 Chinês tradicional · 🇯🇵 Japonês · 🇰🇷 Coreano
+
+</details>
+
+- 💱 **Moedas com nome traduzido** no `/converter`, direto do próprio sistema de idiomas do Bun
+- 🧠 **A IA do `/localizar` responde no seu idioma**, com as pistas e a explicação traduzidas
+- 🛟 **Nunca fica sem resposta:** se faltar alguma tradução, o bot cai para um idioma próximo e depois para o inglês
 
 ---
 
@@ -69,7 +102,7 @@ Converte Robux Ganhos em dinheiro de verdade já com as taxas oficiais de 2026, 
 - 💱 **23 moedas** com cotação ao vivo: BRL, USD, EUR, GBP, JPY, AUD, CAD, CHF, CNY, SEK, NZD, MXN, SGD, HKD, NOK, KRW, TRY, INR, ZAR, PLN, DKK, VND e AED
 - 🧾 **Taxas opcionais:** desconto fixo de US$ 5 e FX Fee de câmbio (2,5% até US$ 4.999,99 e 1,9% acima disso)
 - ⚠️ **Avisa quando o valor está abaixo** do mínimo de 30.000 Robux Ganhos para sacar
-- 🗣️ **31 idiomas**, do português ao japonês, coreano, hindi e tailandês
+- 🗣️ **32 idiomas**, como todos os outros comandos do bot
 - 🧠 **Cotação guardada em cache** por 24 horas, para responder na hora
 
 ### `/porcentagem` · Preço certo da Gamepass

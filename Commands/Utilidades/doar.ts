@@ -11,11 +11,12 @@ import {
     ColorResolvable,
     ComponentType,
 } from 'discord.js';
+import { Localize, T } from '../../Services/I18n';
 
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('doar')
-        .setDescription('Lista de doações para o Lockou')
+        .setDescription('Lista de doações para o Lockou'), 'doar')
         .setIntegrationTypes(
             ApplicationIntegrationType.GuildInstall,
             ApplicationIntegrationType.UserInstall,
@@ -37,9 +38,9 @@ const Command = {
 
         const Embed = new EmbedBuilder()
             .setColor('#08bfb1')
-            .setTitle('Doações para o Lockou')
+            .setTitle(T(Interaction.locale, 'doar.title'))
             .setThumbnail('https://www.advocacianunes.com.br/wp-content/uploads/2022/04/logo-pix-icone-1024.png')
-            .setDescription('Clique nos botões abaixo para copiar as chaves Pix');
+            .setDescription(T(Interaction.locale, 'doar.subtitle'));
 
         const Buttons = new ActionRowBuilder<ButtonBuilder>().addComponents(
             new ButtonBuilder()

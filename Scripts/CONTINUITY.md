@@ -61,6 +61,16 @@
 - `Utils/authorizations.ts` virou `Services/Authorizations.ts` (no git); autorizar, ia.disabled e pagar.disabled importam de lá. Nada ativo importa mais `Utils/` (o resto são scripts soltos, continuam fora do git)
 - /devex: embed novo com autor + ícone do Robux, valor da taxa padrão em destaque (`#` na descrição), 3 taxas lado a lado com o valor em dólar embaixo (`-#`), câmbio usado com bandeira, descontos aplicados, barra de progresso até 30.000 Robux, cor verde (atingiu o mínimo) ou laranja (abaixo), rodapé curto e horário
 
+## Tradução para os 32 idiomas do Discord (2026-12-12)
+- `Locales/<idioma>.json` (32 arquivos, chaves iguais ao `en-US.json`, que é a fonte). `pt-BR.json` tem os textos originais
+- `Services/I18n.ts`: `T(locale, chave, {vars})` com fallback (en-GB→en-US, es-419→es-ES, zh-TW→zh-CN, depois en-US); `Localize(builder, prefixo)` aplica nome e descrição traduzidos em comando/opção/subcomando; `LocalizedError(chave)` para erros dos serviços, mostrados com `ErrorText(locale, erro)`
+- Todos os comandos usam `Interaction.locale`. Nomes dos comandos também traduzidos (ex.: /procurar vira /search em inglês). /converter traduz o nome das moedas com `Intl.DisplayNames`. /localizar pede ao Gemini para responder no idioma do usuário
+- /devex mantém o objeto `Translations` próprio (textos antigos e opções); os textos novos vêm de `devex.*` nos JSON
+- `Handler/commands.ts` agora compara também `name_localizations`/`description_localizations` (GET com `with_localizations=true`)
+- `bun Scripts/check-locales.ts` confere chaves, placeholders, nomes válidos para o Discord e descrições até 100 caracteres. Para texto novo: adicionar a chave no en-US e pt-BR e traduzir nos outros 30
+- Deploy agora envia a pasta `Locales/`
+- Testado no servidor: 13 comandos carregam, 17 testes passam, Discord aceitou todos ("Comando atualizado")
+
 ## Pendências
 - Dono testar no Discord: `/gerarpix` (cobrança real), `/devex`, `/banner`, `/converter`, `/roupa`
 - Confirmar se a taxa fixa de -5 USD e a FX Fee do `/devex` ainda valem

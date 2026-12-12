@@ -20,22 +20,33 @@ import {
     preparePhoto,
     type PhotoLocation,
 } from '../../Services/PhotoLocation';
+import { Localize, T } from '../../Services/I18n';
 
 config({ path: fileURLToPath(new URL('../../.env', import.meta.url)), quiet: true });
 
-export function buildLocationEmbed(result: PhotoLocation): EmbedBuilder {
+const ConfidenceKeys: Record<string, string> = {
+    baixa: 'localizar.confidence.low',
+    média: 'localizar.confidence.medium',
+    alta: 'localizar.confidence.high',
+};
+
+export function buildLocationEmbed(result: PhotoLocation, locale = 'pt-BR'): EmbedBuilder {
+    const explanation = result.source === 'gps'
+        ? T(locale, 'localizar.gpsExplanation')
+        : result.explanation || T(locale, 'localizar.noClues');
+
     const embed = new EmbedBuilder()
         .setColor(result.identified ? '#98F768' : '#E9B44C')
         .setTitle(result.source === 'gps'
-            ? 'Localização nos metadados'
-            : result.identified ? 'Localização provável' : 'Local não identificado')
-        .setDescription(escapeMarkdown(result.explanation).slice(0, 1_800));
+            ? T(locale, 'localizar.titleGps')
+            : result.identified ? T(locale, 'localizar.titleProbable') : T(locale, 'localizar.titleUnknown'))
+        .setDescription(escapeMarkdown(explanation).slice(0, 1_800));
 
     const fields = [
-        { name: 'País', value: result.country },
-        { name: 'Região', value: result.region },
-        { name: 'Cidade', value: result.city },
-        { name: 'Ponto de referência', value: result.landmark },
+        { name: T(locale, 'localizar.country'), value: result.country },
+        { name: T(locale, 'localizar.region'), value: result.region },
+        { name: T(locale, 'localizar.city'), value: result.city },
+        { name: T(locale, 'localizar.landmark'), value: result.landmark },
     ].filter((field): field is { name: string; value: string } => Boolean(field.value));
 
     if (fields.length) {
@@ -47,12 +58,16 @@ export function buildLocationEmbed(result: PhotoLocation): EmbedBuilder {
     }
 
     if (result.source === 'visual' && result.identified) {
-        embed.addFields({ name: 'Confiança estimada pela IA', value: result.confidence ?? 'baixa', inline: true });
+        embed.addFields({
+            name: T(locale, 'localizar.confidence'),
+            value: T(locale, ConfidenceKeys[result.confidence ?? 'baixa'] ?? 'localizar.confidence.low'),
+            inline: true,
+        });
     }
 
     if (result.clues.length) {
         embed.addFields({
-            name: 'Pistas na imagem',
+            name: T(locale, 'localizar.clues'),
             value: result.clues.map((clue) => `• ${escapeMarkdown(clue)}`).join('\n').slice(0, 1_024),
         });
     }
@@ -62,42 +77,43 @@ export function buildLocationEmbed(result: PhotoLocation): EmbedBuilder {
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coordinates)}`;
 
         embed.addFields({
-            name: result.source === 'gps' ? 'Coordenadas do arquivo' : 'Coordenadas aproximadas',
-            value: `\`${coordinates}\`\n[Abrir no mapa](${mapUrl})`,
+            name: result.source === 'gps' ? T(locale, 'localizar.coordsFile') : T(locale, 'localizar.coordsApprox'),
+            value: `\`${coordinates}\`\n[${T(locale, 'localizar.openMap')}](${mapUrl})`,
         });
     }
 
     return embed.setFooter({
         text: result.source === 'gps'
-            ? 'Origem: GPS do arquivo • Metadados podem ter sido alterados'
-            : 'Estimativa visual do Gemini • Pode estar incorreta',
+            ? T(locale, 'localizar.footerGps')
+            : T(locale, 'localizar.footerVisual'),
     });
 }
 
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('localizar')
-        .setDescription('Tenta identificar a localização de uma imagem por GPS ou IA')
+        .setDescription('Tenta identificar a localização de uma imagem por GPS ou IA'), 'localizar')
         .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(
             InteractionContextType.Guild,
             InteractionContextType.BotDM,
             InteractionContextType.PrivateChannel,
         )
-        .addAttachmentOption((option) => option
+        .addAttachmentOption((option) => Localize(option
             .setName('imagem')
-            .setDescription('Foto do cenário que você quer localizar, de até 10 MB')
+            .setDescription('Foto do cenário que você quer localizar, de até 10 MB'), 'localizar.option.imagem')
             .setRequired(true)),
 
     async run(_client: unknown, interaction: ChatInputCommandInteraction): Promise<void> {
+        const locale = interaction.locale ?? 'pt-BR';
         const attachment = interaction.options.getAttachment('imagem', true);
 
         if (attachment.size > MAX_IMAGE_BYTES || !/\.(jpe?g|png|webp|gif|tiff?|avif|heic)$/i.test(attachment.name ?? '')) {
             await interaction.reply({
                 embeds: [new EmbedBuilder()
                     .setColor('#FF4D5A')
-                    .setTitle('Não foi possível ler a imagem')
-                    .setDescription('Envie uma imagem JPG, PNG, WebP, GIF, TIFF, AVIF ou HEIC de até 10 MB')
+                    .setTitle(T(locale, 'localizar.badImageTitle'))
+                    .setDescription(T(locale, 'localizar.badImageDescription'))
                     .setImage(attachment.url)],
                 flags: MessageFlags.Ephemeral,
             });
@@ -110,8 +126,8 @@ const Command = {
             await interaction.reply({
                 embeds: [new EmbedBuilder()
                     .setColor('#E9B44C')
-                    .setTitle('Aguarde um momento')
-                    .setDescription('Já estou analisando outras imagens, aguarde um momento e tente novamente')
+                    .setTitle(T(locale, 'common.waitTitle'))
+                    .setDescription(T(locale, 'localizar.busy'))
                     .setImage(attachment.url)],
                 flags: MessageFlags.Ephemeral,
             });
@@ -137,14 +153,15 @@ const Command = {
                     prepared,
                     process.env.AI_KEY?.trim() ?? '',
                     process.env.GEO_MODEL?.trim() || DEFAULT_GEO_MODEL,
+                    locale,
                 );
-                embed = buildLocationEmbed(result);
+                embed = buildLocationEmbed(result, locale);
             } catch (error) {
-                const message = getLocationError(error);
+                const message = getLocationError(error, locale);
                 console.error('[LOCALIZAR]', message);
                 embed = new EmbedBuilder()
                     .setColor('#FF4D5A')
-                    .setTitle('Não foi possível localizar a imagem')
+                    .setTitle(T(locale, 'localizar.failTitle'))
                     .setDescription(message);
             }
 

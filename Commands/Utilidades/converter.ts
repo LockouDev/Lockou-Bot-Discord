@@ -5,6 +5,7 @@ import {
     InteractionContextType,
     SlashCommandBuilder,
 } from 'discord.js';
+import { DiscordLocales, Localize, T } from '../../Services/I18n';
 
 type Currency = { code: string; name: string };
 type CachedQuote = { ask: number; updatedAt: string; timestamp: number };
@@ -41,7 +42,7 @@ const QUOTE_CACHE_TTL_MS = 5 * 60 * 1000;
 
 const AddCurrencyChoices = (Option: any) => {
     for (const Currency of Currencies) {
-        Option.addChoices({ name: Currency.name, value: Currency.code });
+        Option.addChoices({ name: Currency.name, value: Currency.code, name_localizations: CurrencyLocalizations(Currency.code) });
     }
     return Option;
 };
@@ -69,19 +70,37 @@ function NormalizeApiData(Data: Record<string, any>): Record<string, any> {
     ) as Record<string, any>;
 }
 
-function FormatDate(Value: string): string {
+function FormatDate(Value: string, Locale: string): string {
     const Parsed = new Date(Value);
     if (Number.isNaN(Parsed.getTime())) {
         return Value;
     }
 
-    return Parsed.toLocaleString('pt-BR');
+    return Parsed.toLocaleString(Locale);
+}
+
+// Nome de cada moeda no idioma do usuário (criptomoedas ficam com o nome original)
+function CurrencyLocalizations(Code: string): Record<string, string> {
+    const Result: Record<string, string> = {};
+
+    for (const Locale of DiscordLocales) {
+        try {
+            const Name = new Intl.DisplayNames([Locale === 'no' ? 'nb' : Locale], { type: 'currency' }).of(Code);
+            if (Name && Name !== Code) {
+                Result[Locale] = Name.charAt(0).toLocaleUpperCase(Locale) + Name.slice(1);
+            }
+        } catch {
+            // idioma sem suporte no Intl
+        }
+    }
+
+    return Result;
 }
 
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('converter')
-        .setDescription('Converte uma moeda para outra usando cotação atual')
+        .setDescription('Converte uma moeda para outra usando a cotação atual'), 'converter')
         .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(
             InteractionContextType.Guild,
@@ -90,22 +109,23 @@ const Command = {
         )
         .addStringOption((Option) =>
             AddCurrencyChoices(
-                Option
+                Localize(Option
                     .setName('moeda_local')
-                    .setDescription('Moeda de destino')
+                    .setDescription('Moeda de destino'), 'converter.option.moeda_local')
                     .setRequired(true),
             ),
         )
         .addStringOption((Option) =>
             AddCurrencyChoices(
-                Option
+                Localize(Option
                     .setName('moeda_estrangeira')
-                    .setDescription('Moeda de origem')
+                    .setDescription('Moeda de origem'), 'converter.option.moeda_estrangeira')
                     .setRequired(true),
             ),
         ),
 
     async run(_client: any, Interaction: any) {
+        const Locale: string = Interaction.locale;
         const LocalCurrency = Interaction.options.getString('moeda_local');
         const SourceCurrency = Interaction.options.getString('moeda_estrangeira');
 
@@ -158,7 +178,7 @@ const Command = {
 
         if (!LocalCurrency || !SourceCurrency) {
             await Respond({
-                content: 'Selecione as moedas corretamente',
+                content: T(Locale, 'converter.selectCorrectly'),
             });
             return;
         }
@@ -171,10 +191,10 @@ const Command = {
         if (SourceCode === LocalCode) {
             const Embed = new EmbedBuilder()
                 .setColor('Green' as ColorResolvable)
-                .setTitle(`Conversão: ${SourceCode} -> ${LocalCode}`)
+                .setTitle(T(Locale, 'converter.title', { from: SourceCode, to: LocalCode }))
                 .addFields(
-                    { name: 'Valor atual', value: '1,00', inline: true },
-                    { name: 'Última atualização', value: new Date().toLocaleString('pt-BR'), inline: false },
+                    { name: T(Locale, 'converter.currentValue'), value: (1).toLocaleString(Locale, { minimumFractionDigits: 2 }), inline: true },
+                    { name: T(Locale, 'converter.lastUpdate'), value: new Date().toLocaleString(Locale), inline: false },
                 );
 
             await Respond({ embeds: [Embed] });
@@ -192,30 +212,30 @@ const Command = {
                 if (Cached) {
                     const Embed = new EmbedBuilder()
                         .setColor('Yellow' as ColorResolvable)
-                        .setTitle(`Conversão: ${SourceCode} -> ${LocalCode}`)
+                        .setTitle(T(Locale, 'converter.title', { from: SourceCode, to: LocalCode }))
                         .addFields(
                             {
-                                name: 'Valor atual',
-                                value: Cached.ask.toLocaleString('pt-BR', {
+                                name: T(Locale, 'converter.currentValue'),
+                                value: Cached.ask.toLocaleString(Locale, {
                                     minimumFractionDigits: 2,
                                     maximumFractionDigits: 6,
                                 }),
                                 inline: true,
                             },
                             {
-                                name: 'Última atualização',
-                                value: FormatDate(Cached.updatedAt),
+                                name: T(Locale, 'converter.lastUpdate'),
+                                value: FormatDate(Cached.updatedAt, Locale),
                                 inline: false,
                             },
                         )
-                        .setFooter({ text: 'API em rate limit, exibindo cotação em cache' });
+                        .setFooter({ text: T(Locale, 'converter.rateLimitedCache') });
 
                     await Respond({ embeds: [Embed] });
                     return;
                 }
 
                 await Respond({
-                    content: 'A API de cotação está em rate limit, tente novamente em alguns segundos',
+                    content: T(Locale, 'converter.rateLimited'),
                 });
                 return;
             }
@@ -233,30 +253,30 @@ const Command = {
                 if (Cached) {
                     const Embed = new EmbedBuilder()
                         .setColor('Yellow' as ColorResolvable)
-                        .setTitle(`Conversão: ${SourceCode} -> ${LocalCode}`)
+                        .setTitle(T(Locale, 'converter.title', { from: SourceCode, to: LocalCode }))
                         .addFields(
                             {
-                                name: 'Valor atual',
-                                value: Cached.ask.toLocaleString('pt-BR', {
+                                name: T(Locale, 'converter.currentValue'),
+                                value: Cached.ask.toLocaleString(Locale, {
                                     minimumFractionDigits: 2,
                                     maximumFractionDigits: 6,
                                 }),
                                 inline: true,
                             },
                             {
-                                name: 'Última atualização',
-                                value: FormatDate(Cached.updatedAt),
+                                name: T(Locale, 'converter.lastUpdate'),
+                                value: FormatDate(Cached.updatedAt, Locale),
                                 inline: false,
                             },
                         )
-                        .setFooter({ text: 'Resposta da API inválida, exibindo cotação em cache' });
+                        .setFooter({ text: T(Locale, 'converter.invalidCache') });
 
                     await Respond({ embeds: [Embed] });
                     return;
                 }
 
                 await Respond({
-                    content: 'Não foi possível obter a cotação desta moeda',
+                    content: T(Locale, 'converter.noQuote'),
                 });
                 return;
             }
@@ -264,7 +284,7 @@ const Command = {
             const Ask = Number(PairData.ask);
             if (!Number.isFinite(Ask)) {
                 await Respond({
-                    content: 'Não foi possível obter a cotação desta moeda',
+                    content: T(Locale, 'converter.noQuote'),
                 });
                 return;
             }
@@ -278,19 +298,19 @@ const Command = {
 
             const Embed = new EmbedBuilder()
                 .setColor('Green' as ColorResolvable)
-                .setTitle(`Conversão: ${SourceCode} -> ${LocalCode}`)
+                .setTitle(T(Locale, 'converter.title', { from: SourceCode, to: LocalCode }))
                 .addFields(
                     {
-                        name: 'Valor atual',
-                        value: Ask.toLocaleString('pt-BR', {
+                        name: T(Locale, 'converter.currentValue'),
+                        value: Ask.toLocaleString(Locale, {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 6,
                         }),
                         inline: true,
                     },
                     {
-                        name: 'Última atualização',
-                        value: FormatDate(UpdatedAtRaw),
+                        name: T(Locale, 'converter.lastUpdate'),
+                        value: FormatDate(UpdatedAtRaw, Locale),
                         inline: false,
                     },
                 );
@@ -299,7 +319,7 @@ const Command = {
         } catch (Error) {
             console.error('[CONVERTER] Erro ao consultar cotação:', Error);
             await Respond({
-                content: 'Ocorreu um erro ao consultar a cotação',
+                content: T(Locale, 'converter.error'),
             });
         }
     },

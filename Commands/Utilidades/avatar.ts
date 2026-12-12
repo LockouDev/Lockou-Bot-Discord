@@ -8,23 +8,24 @@ import {
     CacheType,
     User,
 } from 'discord.js';
+import { Localize, T } from '../../Services/I18n';
 
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('avatar')
-        .setDescription('Veja o avatar de um usuário')
+        .setDescription('Veja o avatar de um usuário'), 'avatar')
         .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
         .addUserOption((Option) =>
-            Option
+            Localize(Option
                 .setName('usuario')
-                .setDescription('Para ver o avatar do usuário')
+                .setDescription('Para ver o avatar do usuário'), 'avatar.option.usuario')
                 .setRequired(false),
         )
         .addStringOption((Option) =>
-            Option
+            Localize(Option
                 .setName('id')
-                .setDescription('ID do usuário para ver o avatar')
+                .setDescription('ID do usuário para ver o avatar'), 'avatar.option.id')
                 .setRequired(false),
         ),
 
@@ -89,7 +90,7 @@ const Command = {
                     User = await Client.users.fetch(Id);
                 } catch {
                     await Respond({
-                        content: 'Não encontrei nenhum usuário com esse ID',
+                        content: T(Interaction.locale, 'avatar.notFound'),
                     });
                     return;
                 }
@@ -107,7 +108,7 @@ const Command = {
             const ImageURL = User.displayAvatarURL(AvatarOptions);
             const Embed = new EmbedBuilder()
                 .setColor('#98F768')
-                .setTitle(`Avatar de ${User.username}`)
+                .setTitle(T(Interaction.locale, 'avatar.title', { user: User.username }))
                 .setURL(ImageURL)
                 .setImage(ImageURL);
 
@@ -115,7 +116,7 @@ const Command = {
         } catch (Error) {
             console.error('Erro no comando /avatar:', Error);
             await Respond({
-                content: 'Erro ao exibir o avatar, tente novamente mais tarde',
+                content: T(Interaction.locale, 'avatar.error'),
             });
         }
     },

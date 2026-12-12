@@ -3,6 +3,7 @@ import { Client, IntentsBitField, MessageFlags, Options, Partials } from 'discor
 import CommandsHandler from './Handler/commands';
 import EventsHandler from './Handler/events';
 import { RunUtf8Guard } from './Handler/Utf8Guard';
+import { T } from './Services/I18n';
 
 type SlashCommandModule = {
     data?: {
@@ -356,7 +357,7 @@ ClientInstance.on('interactionCreate', async (Interaction) => {
         console.warn(`[COMMAND] Comando nao encontrado no cache: ${Interaction.commandName}`);
         try {
             await Interaction.reply({
-                content: 'Algo deu errado ao executar esse comando',
+                content: T(Interaction.locale, 'common.commandNotFound'),
                 flags: MessageFlags.Ephemeral,
             });
         } catch (ReplyError) {
@@ -396,13 +397,13 @@ ClientInstance.on('interactionCreate', async (Interaction) => {
         try {
             if (Interaction.deferred || Interaction.replied) {
                 await Interaction.editReply({
-                    content: 'Ocorreu um erro ao executar este comando',
+                    content: T(Interaction.locale, 'common.genericError'),
                 });
                 return;
             }
 
             await Interaction.reply({
-                content: 'Ocorreu um erro ao executar este comando',
+                content: T(Interaction.locale, 'common.genericError'),
                 flags: MessageFlags.Ephemeral,
             });
         } catch (FallbackError) {

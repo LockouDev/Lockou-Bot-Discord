@@ -6,23 +6,24 @@ import {
     ApplicationIntegrationType,
     User,
 } from 'discord.js';
+import { Localize, T } from '../../Services/I18n';
 
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('banner')
-        .setDescription('Veja o banner de um usuário')
+        .setDescription('Veja o banner de um usuário'), 'banner')
         .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
         .addUserOption((Option) =>
-            Option
+            Localize(Option
                 .setName('usuario')
-                .setDescription('Usuário para ver o banner')
+                .setDescription('Usuário para ver o banner'), 'banner.option.usuario')
                 .setRequired(false),
         )
         .addStringOption((Option) =>
-            Option
+            Localize(Option
                 .setName('id')
-                .setDescription('ID do usuário para ver o banner')
+                .setDescription('ID do usuário para ver o banner'), 'banner.option.id')
                 .setRequired(false),
         ),
 
@@ -87,7 +88,7 @@ const Command = {
                     User = await Client.users.fetch(Id, { force: true });
                 } catch {
                     await Respond({
-                        content: 'Não encontrei nenhum usuário com esse ID',
+                        content: T(Interaction.locale, 'banner.notFound'),
                     });
                     return;
                 }
@@ -106,14 +107,14 @@ const Command = {
 
             if (!BannerUrl) {
                 await Respond({
-                    content: `O usuário **${User.username}** não possui banner`,
+                    content: T(Interaction.locale, 'banner.none', { user: User.username }),
                 });
                 return;
             }
 
             const Embed = new EmbedBuilder()
                 .setColor('#98F768')
-                .setTitle(`Banner de ${User.username}`)
+                .setTitle(T(Interaction.locale, 'banner.title', { user: User.username }))
                 .setURL(BannerUrl)
                 .setImage(BannerUrl);
 
@@ -121,7 +122,7 @@ const Command = {
         } catch (Error) {
             console.error('Erro no comando /banner:', Error);
             await Respond({
-                content: 'Erro ao exibir o banner, tente novamente mais tarde',
+                content: T(Interaction.locale, 'banner.error'),
             });
         }
     },

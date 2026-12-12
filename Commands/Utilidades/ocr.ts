@@ -18,6 +18,7 @@ import {
     downloadImage,
     tryAcquireImageJob,
 } from '../../Services/ImageProcessing';
+import { ErrorText, Localize, LocalizedError, T } from '../../Services/I18n';
 
 type OcrParsedResult = {
     ParsedText?: string | null;
@@ -56,7 +57,7 @@ function formatApiError(value: string | string[] | null | undefined): string {
         return value.join(' ');
     }
 
-    return value?.trim() || 'A API não informou o motivo';
+    return value?.trim() || '';
 }
 
 function getParsedText(result: OcrApiResponse): string {
@@ -71,9 +72,18 @@ function getParsedText(result: OcrApiResponse): string {
 
     const pageError = result.ParsedResults
         ?.map((page) => formatApiError(page.ErrorMessage ?? page.ErrorDetails))
-        .find((message) => message !== 'A API não informou o motivo');
+        .find((message) => message !== '');
 
-    throw new Error(pageError ?? formatApiError(result.ErrorMessage ?? result.ErrorDetails));
+    throwApiError(pageError ?? formatApiError(result.ErrorMessage ?? result.ErrorDetails));
+}
+
+// Mensagem que veio da própria OCR.space, ou um aviso traduzido quando ela não explica
+function throwApiError(message: string): never {
+    if (message) {
+        throw new Error(message);
+    }
+
+    throw new LocalizedError('ocr.apiNoReason');
 }
 
 function formatPreview(text: string): string {
@@ -105,7 +115,7 @@ async function prepareOcrFile(attachment: Attachment): Promise<{
     }
 
     if (getExtension(attachment) === 'pdf') {
-        throw new Error('PDFs acima de 1 MB precisam ser reduzidos antes do envio');
+        throw new LocalizedError('ocr.pdfTooBig');
     }
 
     try {
@@ -140,12 +150,12 @@ async function prepareOcrFile(attachment: Attachment): Promise<{
             };
         }
     } catch {
-        throw new Error('Não foi possível otimizar essa imagem, envie uma versão de até 12 megapixels');
+        throw new LocalizedError('ocr.optimizeFailed');
     } finally {
         originalBuffer.fill(0);
     }
 
-    throw new Error('A imagem continua maior que 1 MB mesmo após a otimização');
+    throw new LocalizedError('ocr.stillTooBig');
 }
 
 async function extractText(attachment: Attachment, apiKey: string): Promise<{
@@ -180,14 +190,18 @@ async function extractText(attachment: Attachment, apiKey: string): Promise<{
 
         if (!response.ok) {
             if (response.status === 429) {
-                throw new Error('Limite de requisições da OCR.space atingido, tente novamente mais tarde');
+                throw new LocalizedError('ocr.rateLimited');
             }
 
-            throw new Error(result ? formatApiError(result.ErrorMessage ?? result.ErrorDetails) : `A API retornou HTTP ${response.status}`);
+            if (!result) {
+                throw new LocalizedError('ocr.apiHttp', { status: response.status });
+            }
+
+            throwApiError(formatApiError(result.ErrorMessage ?? result.ErrorDetails));
         }
 
         if (!result || result.IsErroredOnProcessing) {
-            throw new Error(formatApiError(result?.ErrorMessage ?? result?.ErrorDetails));
+            throwApiError(formatApiError(result?.ErrorMessage ?? result?.ErrorDetails));
         }
 
         return {
@@ -200,9 +214,9 @@ async function extractText(attachment: Attachment, apiKey: string): Promise<{
 }
 
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('ocr')
-        .setDescription('Lê o texto de uma imagem ou PDF')
+        .setDescription('Lê o texto de uma imagem ou PDF'), 'ocr')
         .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(
             InteractionContextType.Guild,
@@ -210,19 +224,20 @@ const Command = {
             InteractionContextType.PrivateChannel,
         )
         .addAttachmentOption((option) =>
-            option
+            Localize(option
                 .setName('imagem')
-                .setDescription('Imagem ou PDF contendo o texto')
+                .setDescription('Imagem ou PDF contendo o texto'), 'ocr.option.imagem')
                 .setRequired(true),
         ),
 
     async run(_client: unknown, interaction: ChatInputCommandInteraction): Promise<void> {
+        const locale = interaction.locale ?? 'pt-BR';
         const attachment = interaction.options.getAttachment('imagem', true);
         const apiKey = process.env.OCR_KEY?.trim();
 
         if (!apiKey) {
             await interaction.reply({
-                content: 'OCR_KEY não está configurada no ambiente',
+                content: T(locale, 'ocr.keyMissing'),
                 flags: MessageFlags.Ephemeral,
             });
             return;
@@ -232,14 +247,14 @@ const Command = {
 
         if (!SUPPORTED_EXTENSIONS.has(extension)) {
             await interaction.reply({
-                content: 'Envie uma imagem PNG, JPG, GIF, BMP, TIFF ou um PDF',
+                content: T(locale, 'ocr.unsupported'),
                 flags: MessageFlags.Ephemeral,
             });
             return;
         }
 
         if (attachment.size > MAX_IMAGE_BYTES) {
-            await interaction.reply({ content: 'Envie um arquivo de até 10 MB', flags: MessageFlags.Ephemeral });
+            await interaction.reply({ content: T(locale, 'common.fileTooBig'), flags: MessageFlags.Ephemeral });
             return;
         }
 
@@ -247,7 +262,7 @@ const Command = {
 
         if (!releaseImageJob) {
             await interaction.reply({
-                content: 'Já estou processando outra imagem, aguarde um momento e tente novamente',
+                content: T(locale, 'common.busyImage'),
                 flags: MessageFlags.Ephemeral,
             });
             return;
@@ -264,31 +279,33 @@ const Command = {
 
             const embed = new EmbedBuilder()
                 .setColor('#98F768')
-                .setTitle('Texto identificado')
+                .setTitle(T(locale, 'ocr.title'))
                 .setDescription(formatPreview(parsedText))
                 .setFooter({
                     text: isLongText
-                        ? 'O texto completo está anexado em ocr-texto.txt'
+                        ? T(locale, 'ocr.fullAttached')
                         : result.wasCompressed
-                            ? 'A imagem foi otimizada antes da leitura'
-                            : `Arquivo: ${attachment.name ?? 'imagem'}`,
+                            ? T(locale, 'ocr.optimized')
+                            : T(locale, 'ocr.fileLabel', { name: attachment.name ?? T(locale, 'ocr.imageFallback') }),
                 });
 
             await interaction.editReply({ embeds: [embed], files });
         } catch (error) {
             console.error('[OCR] Erro ao ler arquivo:', error);
 
-            const message = error instanceof Error
-                ? error.name === 'AbortError'
-                    ? 'A leitura demorou demais e foi cancelada'
-                    : error.message
-                : 'Erro desconhecido';
+            const message = error instanceof LocalizedError
+                ? ErrorText(locale, error)
+                : error instanceof Error
+                    ? error.name === 'AbortError'
+                        ? T(locale, 'ocr.timeout')
+                        : error.message
+                    : T(locale, 'common.unknownError');
 
             await interaction.editReply({
                 embeds: [
                     new EmbedBuilder()
                         .setColor('#FF4D5A')
-                        .setTitle('Não foi possível ler o arquivo')
+                        .setTitle(T(locale, 'ocr.failTitle'))
                         .setDescription(message),
                 ],
             });

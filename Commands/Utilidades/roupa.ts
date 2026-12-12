@@ -5,7 +5,9 @@ import {
     InteractionContextType,
     SlashCommandBuilder,
     type ChatInputCommandInteraction,
+    MessageFlags,
 } from 'discord.js';
+import { ErrorText, Localize, LocalizedError, T } from '../../Services/I18n';
 
 type CatalogDetails = {
     AssetId: number;
@@ -18,20 +20,20 @@ type CatalogDetails = {
 
 const RobloxCookie = process.env.COOKIE?.trim() ?? null;
 
-function getAssetTypeLabel(assetTypeId: number): string {
+function getAssetTypeLabel(locale: string, assetTypeId: number): string {
     if (assetTypeId === 11) {
-        return 'Camisa';
+        return T(locale, 'roupa.type.shirt');
     }
 
     if (assetTypeId === 12) {
-        return 'Calça';
+        return T(locale, 'roupa.type.pants');
     }
 
     if (assetTypeId === 2) {
-        return 'Camiseta';
+        return T(locale, 'roupa.type.tshirt');
     }
 
-    return `Asset ${assetTypeId}`;
+    return T(locale, 'roupa.type.asset', { id: assetTypeId });
 }
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -59,7 +61,7 @@ async function getAssetText(assetId: number): Promise<string> {
     const response = await fetchAsset(assetId);
 
     if (!response.ok) {
-        throw new Error(`O Roblox devolveu ${response.status} para o asset ${assetId}`);
+        throw new LocalizedError('roupa.robloxStatus', { status: response.status, id: assetId });
     }
 
     return await response.text();
@@ -69,7 +71,7 @@ async function getAssetBuffer(assetId: number): Promise<Buffer> {
     const response = await fetchAsset(assetId);
 
     if (!response.ok) {
-        throw new Error(`O Roblox devolveu ${response.status} para o asset ${assetId}`);
+        throw new LocalizedError('roupa.robloxStatus', { status: response.status, id: assetId });
     }
 
     return Buffer.from(await response.arrayBuffer());
@@ -112,11 +114,13 @@ async function resolveClothingImage(catalogId: number): Promise<{
     templateBuffer: Buffer;
 }> {
     if (!RobloxCookie) {
-        throw new Error('COOKIE nao configurado no ambiente');
+        throw new LocalizedError('roupa.cookieMissing');
     }
 
     const [details, assetBody] = await Promise.all([
-        getJson<CatalogDetails>(`https://economy.roblox.com/v2/assets/${catalogId}/details`),
+        getJson<CatalogDetails>(`https://economy.roblox.com/v2/assets/${catalogId}/details`).catch(() => {
+            throw new LocalizedError('roupa.notClassic');
+        }),
         getAssetText(catalogId).catch((error) => {
             console.warn('[ROUPA] Falha ao baixar o XML da roupa:', error);
             return null;
@@ -124,17 +128,17 @@ async function resolveClothingImage(catalogId: number): Promise<{
     ]);
 
     if (![11, 12].includes(details.AssetTypeId)) {
-        throw new Error('Esse ID nao e de uma roupa classica (Shirt ou Pants)');
+        throw new LocalizedError('roupa.notClassic');
     }
 
     if (!assetBody) {
-        throw new Error('Nao foi possivel baixar os dados da roupa');
+        throw new LocalizedError('roupa.downloadFailed');
     }
 
     const templateAssetId = extractTemplateAssetId(assetBody, details.AssetTypeId);
 
     if (!templateAssetId) {
-        throw new Error('Nao foi possivel localizar o template da roupa');
+        throw new LocalizedError('roupa.templateNotFound');
     }
 
     const templateBuffer = await getAssetBuffer(templateAssetId);
@@ -147,9 +151,9 @@ async function resolveClothingImage(catalogId: number): Promise<{
 }
 
 const Command = {
-    data: new SlashCommandBuilder()
+    data: Localize(new SlashCommandBuilder()
         .setName('roupa')
-        .setDescription('Pega a imagem 2D de uma roupa clássica do Roblox')
+        .setDescription('Pega a imagem 2D de uma roupa clássica do Roblox'), 'roupa')
         .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
         .setContexts(
             InteractionContextType.Guild,
@@ -157,9 +161,9 @@ const Command = {
             InteractionContextType.PrivateChannel,
         )
         .addStringOption((Option) =>
-            Option
+            Localize(Option
                 .setName('id')
-                .setDescription('ID da roupa no catálogo do Roblox')
+                .setDescription('ID da roupa no catálogo do Roblox'), 'roupa.option.id')
                 .setRequired(true),
         ),
 
@@ -169,8 +173,8 @@ const Command = {
 
         if (!Number.isInteger(CatalogId) || CatalogId <= 0) {
             await Interaction.reply({
-                content: 'Informe um ID valido da roupa',
-                ephemeral: true,
+                content: T(Interaction.locale, 'roupa.invalidId'),
+                flags: MessageFlags.Ephemeral,
             });
             return;
         }
@@ -179,8 +183,8 @@ const Command = {
 
         try {
             const result = await resolveClothingImage(CatalogId);
-            const assetTypeLabel = getAssetTypeLabel(result.details.AssetTypeId);
-            const creatorName = result.details.Creator?.Name ?? 'Desconhecido';
+            const assetTypeLabel = getAssetTypeLabel(Interaction.locale, result.details.AssetTypeId);
+            const creatorName = result.details.Creator?.Name ?? T(Interaction.locale, 'common.unknown');
             const attachment = new AttachmentBuilder(result.templateBuffer, {
                 name: `roupa-${result.templateAssetId}.png`,
             });
@@ -190,8 +194,8 @@ const Command = {
                 .setTitle(result.details.Name)
                 .setURL(`https://www.roblox.com/catalog/${result.details.AssetId}`)
                 .setDescription(
-                    `Tipo: **${assetTypeLabel}**\n` +
-                    `Criador: **${creatorName}**\n` +
+                    `${T(Interaction.locale, 'roupa.typeLabel')}: **${assetTypeLabel}**\n` +
+                    `${T(Interaction.locale, 'roupa.creatorLabel')}: **${creatorName}**\n` +
                     `Template ID: \`${result.templateAssetId}\``,
                 )
                 .setImage(`attachment://roupa-${result.templateAssetId}.png`)
@@ -204,10 +208,10 @@ const Command = {
         } catch (error) {
             console.error('[ROUPA] Erro ao buscar roupa:', error);
 
-            const message = error instanceof Error ? error.message : 'Erro desconhecido';
+            const message = ErrorText(Interaction.locale, error);
 
             await Interaction.editReply({
-                content: `Nao foi possivel buscar essa roupa\nMotivo: ${message}`,
+                content: `${T(Interaction.locale, 'roupa.failed')}\n${T(Interaction.locale, 'roupa.reason')}: ${message}`,
             });
         }
     },
