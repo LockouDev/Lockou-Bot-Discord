@@ -9,16 +9,17 @@
 
 ## Git e GitHub
 - Repositório: `LockouDev/Lockou-Bot-Discord` (público; antigo nome `Kroman`). Remote local já aponta para o nome novo
-- Último commit: `fffb187` (Ajusta tabela e diagrama do README), tudo enviado, `master` local = `origin/master`
+- Últimos commits enviados: `0eff86f` (Authorizations fora do Utils + /devex bonito) e `195e68e` (32 idiomas + README). `master` local = `origin/master`
 - **Nunca** colocar `Co-Authored-By: Claude` nos commits (dono pediu; está na memória do projeto). Os 2 commits que tinham a linha foram reescritos e enviados com force push
 - O Git deste Windows não tem nome/e-mail configurados: commitar com `git -c user.name="Lockou" -c user.email="<e-mail do último commit>"` (pegar com `git log -1 --format=%ae`)
 - Não commitar IP da VPS nem caminho de chave (repo é público). `.env`, `deploy.json`, `Utils/` e `Registro/` estão no `.gitignore`
 - Contributors do GitHub ainda mostra "claude" e "northflank-cloud-build-run[bot]" por cache; a API de contribuidores já mostra só LockouDev (19). Se não sumir em ~1 semana, pedir ao suporte do GitHub para recalcular
 
 ## README (2026-12-12)
-- `README.md` em PT-BR, sem ponto final, decorado com avatar do bot, selos shields.io e emojis do bot via `cdn.discordapp.com/emojis/<id>.png` (todos testados, 32 imagens carregando)
-- Seções: Por que ele é insano (tabela Recurso / Na prática), Roblox (/procurar, /devex, /porcentagem, /roupa), IA e imagens (/localizar, /ocr), Utilidades, Comandos do dono, Por dentro (diagrama mermaid vertical)
+- `README.md` em PT-BR, sem ponto final, decorado com avatar do bot, selos shields.io (inclui "Idiomas 32") e emojis do bot via `cdn.discordapp.com/emojis/<id>.png` (33 imagens carregando)
+- Seções: Por que ele é insano (tabela Recurso / Na prática), Fala 32 idiomas (tabela do /procurar em 10 idiomas + lista completa em <details>), Roblox (/procurar, /devex, /porcentagem, /roupa), IA e imagens (/localizar, /ocr), Utilidades, Comandos do dono, Por dentro (diagrama mermaid vertical)
 - Não mostra Pix, IP nem comandos desativados
+- No Windows as bandeiras emoji aparecem como letras (BR, US); é limitação do Windows, não do README
 
 ## Deploy
 - `bun run deploy` envia só o que mudou (hash), apaga no servidor o que sumiu, checa sintaxe, roda `bun install` se package.json mudar e reinicia no pm2
@@ -55,7 +56,7 @@
 - Mostra sempre as 3 taxas: padrão 0,0038 ($114 por 30k), EUA 18+ verificados 0,0054 (só produtos/passes/assinaturas/servidores privados de jogadores dos EUA verificados, jogos elegíveis), saldo antigo 0,0035 (Robux ganhos antes de 05/09/2025)
 - Opção `old_conversion_rate` removida; `taxa` (-5 USD) e `fx_fee` mantidas (não confirmado se ainda valem)
 - Aviso quando o valor está abaixo do mínimo de 30.000 Robux Ganhos
-- Textos novos só em pt-BR e en-US; outros idiomas caem no en-US
+- Os textos novos agora estão nos 32 idiomas (chaves `devex.*` em `Locales/`)
 
 ## Utils e /devex visual (2026-12-12)
 - `Utils/authorizations.ts` virou `Services/Authorizations.ts` (no git); autorizar, ia.disabled e pagar.disabled importam de lá. Nada ativo importa mais `Utils/` (o resto são scripts soltos, continuam fora do git)
@@ -70,8 +71,11 @@
 - `bun Scripts/check-locales.ts` confere chaves, placeholders, nomes válidos para o Discord e descrições até 100 caracteres. Para texto novo: adicionar a chave no en-US e pt-BR e traduzir nos outros 30
 - Deploy agora envia a pasta `Locales/`
 - Testado no servidor: 13 comandos carregam, 17 testes passam, Discord aceitou todos ("Comando atualizado")
+- Traduções feitas por IA (6 agentes em paralelo), sem revisão de nativos; ajustar frase direto no JSON do idioma
+- Para testar outro idioma no Discord: trocar o idioma do app (ex.: inglês → `/search`)
+- `/devex` não tem nome traduzido (continua `/devex` em todos os idiomas, de propósito)
 
 ## Pendências
-- Dono testar no Discord: `/gerarpix` (cobrança real), `/devex`, `/banner`, `/converter`, `/roupa`
+- Dono testar no Discord: `/gerarpix` (cobrança real), `/devex` (embed novo), `/banner`, `/converter`, `/roupa` e os comandos com o Discord em outro idioma
 - Confirmar se a taxa fixa de -5 USD e a FX Fee do `/devex` ainda valem
 - Contributors do GitHub: conferir se o cache limpou
